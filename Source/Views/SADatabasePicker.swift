@@ -17,13 +17,22 @@ import SwiftUI
 
 /// One database row in the picker.
 struct SADatabasePickerEntry: Identifiable, Equatable {
-    /// The database name, which is also the popup item's title.
     let name: String
     /// Index of the separator-delimited group the item sits in (system
     /// databases first, then user databases), used to draw dividers.
     let section: Int
 
-    var id: String { name }
+    enum ID: Hashable {
+        case item(String)
+        case file(UUID)
+    }
+
+    var windowID: UUID?
+    var path: String?
+    var showsPath = false
+
+    var id: ID { windowID.map(ID.file) ?? .item(name) }
+    var rowHeight: CGFloat { showsPath ? 40 : 22 }
 }
 
 /// A header action from the popup ("Add Database...", "Refresh Databases").
@@ -37,49 +46,58 @@ final class SADatabasePickerModel: ObservableObject {
 
     let entries: [SADatabasePickerEntry]
     let commands: [SADatabasePickerCommand]
-    let currentDatabase: String?
+    let currentID: SADatabasePickerEntry.ID?
     let clearsSearchOnCancel: Bool
 
     @Published var query: String = "" {
         didSet {
             guard query != oldValue else { return }
             visibleEntries = Self.filter(entries, query: query)
-            highlightedName = Self.initialHighlight(in: visibleEntries,
+            highlightedID = Self.initialHighlight(in: visibleEntries,
                                                     query: query,
-                                                    currentDatabase: currentDatabase)
-            scrollTarget = highlightedName
+                                                    currentID: currentID)
+            scrollTarget = highlightedID
         }
     }
     @Published private(set) var visibleEntries: [SADatabasePickerEntry]
-    @Published var highlightedName: String?
+    @Published var highlightedID: SADatabasePickerEntry.ID?
     /// Row to scroll into view. Only keyboard moves and searches set it, so
     /// hovering a row near the edge doesn't scroll the list under the mouse.
-    @Published private(set) var scrollTarget: String?
+    @Published private(set) var scrollTarget: SADatabasePickerEntry.ID?
 
-    var onChooseDatabase: (String) -> Void = { _ in }
+    var onChooseDatabase: (SADatabasePickerEntry) -> Void = { _ in }
     var onCommand: (SADatabasePickerCommand) -> Void = { _ in }
     var onCancel: () -> Void = {}
 
     init(entries: [SADatabasePickerEntry],
          commands: [SADatabasePickerCommand],
-         currentDatabase: String?,
+         currentID: SADatabasePickerEntry.ID?,
          clearsSearchOnCancel: Bool = true) {
         self.entries = entries
         self.commands = commands
-        self.currentDatabase = currentDatabase
+        self.currentID = currentID
         self.clearsSearchOnCancel = clearsSearchOnCancel
         self.visibleEntries = entries
-        self.highlightedName = Self.initialHighlight(in: entries, query: "", currentDatabase: currentDatabase)
+        self.highlightedID = Self.initialHighlight(in: entries, query: "", currentID: currentID)
     }
 
     /// Reads the popup's menu as `SADatabaseListManager.configurePopup`
     /// lays it out: the placeholder at index 0 is skipped, items tagged
     /// `commandMenuItemTag` become commands, and every other titled item
     /// is a database — including ones `performSelection` appends later.
-    convenience init(menu: NSMenu?, currentDatabase: String?) {
-        var entries: [SADatabasePickerEntry] = []
+    convenience init(menu: NSMenu?, currentDatabase: String?,
+                     openFiles: [(windowID: UUID, path: String)] = [], currentWindowID: UUID? = nil) {
+        var entries = openFiles.map { file in
+            SADatabasePickerEntry(name: (file.path as NSString).lastPathComponent,
+                                  section: 0, windowID: file.windowID, path: file.path)
+        }
+        let counts = Dictionary(grouping: entries, by: { $0.name.lowercased() })
+        for index in entries.indices {
+            entries[index].showsPath = (counts[entries[index].name.lowercased()]?.count ?? 0) > 1
+        }
+        let currentFile = entries.first { $0.windowID == currentWindowID }
         var commands: [SADatabasePickerCommand] = []
-        var section = 0
+        var section = entries.isEmpty ? 0 : 1
 
         for (index, item) in (menu?.items ?? []).enumerated() where index > 0 && !item.isHidden {
             if item.isSeparatorItem {
@@ -89,11 +107,14 @@ final class SADatabasePickerModel: ObservableObject {
             } else if item.tag == SADatabaseListManager.commandMenuItemTag {
                 commands.append(SADatabasePickerCommand(title: item.title))
             } else if !item.title.isEmpty {
+                if item.title == "main", currentFile != nil { continue }
                 entries.append(SADatabasePickerEntry(name: item.title, section: section))
             }
         }
 
-        self.init(entries: entries, commands: commands, currentDatabase: currentDatabase)
+        let schemaID = currentDatabase.map(SADatabasePickerEntry.ID.item)
+        self.init(entries: entries, commands: commands,
+                  currentID: currentDatabase == "main" ? currentFile?.id ?? schemaID : schemaID)
     }
 
     /// Substring match ignoring case, diacritics and width — the same
@@ -102,7 +123,8 @@ final class SADatabasePickerModel: ObservableObject {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty else { return entries }
         return entries.filter {
-            $0.name.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]) != nil
+            let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+            return $0.name.range(of: needle, options: options) != nil || $0.path?.range(of: needle, options: options) != nil
         }
     }
 
@@ -110,40 +132,40 @@ final class SADatabasePickerModel: ObservableObject {
     /// on it; while searching, an exact match wins, then the first result.
     static func initialHighlight(in visible: [SADatabasePickerEntry],
                                  query: String,
-                                 currentDatabase: String?) -> String? {
+                                 currentID: SADatabasePickerEntry.ID?) -> SADatabasePickerEntry.ID? {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         if needle.isEmpty {
-            if let current = currentDatabase, visible.contains(where: { $0.name == current }) {
+            if let current = currentID, visible.contains(where: { $0.id == current }) {
                 return current
             }
-            return visible.first?.name
+            return visible.first?.id
         }
         let exact = visible.first {
             $0.name.compare(needle, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]) == .orderedSame
         }
-        return (exact ?? visible.first)?.name
+        return (exact ?? visible.first)?.id
     }
 
     /// Moves the highlight by `offset` rows, clamped to the visible list.
     func moveHighlight(by offset: Int) {
         guard !visibleEntries.isEmpty else {
-            highlightedName = nil
+            highlightedID = nil
             return
         }
-        let currentIndex = visibleEntries.firstIndex { $0.name == highlightedName }
+        let currentIndex = visibleEntries.firstIndex { $0.id == highlightedID }
         let target: Int
         if let currentIndex {
             target = min(max(currentIndex + offset, 0), visibleEntries.count - 1)
         } else {
             target = offset < 0 ? visibleEntries.count - 1 : 0
         }
-        highlightedName = visibleEntries[target].name
-        scrollTarget = highlightedName
+        highlightedID = visibleEntries[target].id
+        scrollTarget = highlightedID
     }
 
     func chooseHighlighted() {
-        guard let name = highlightedName, visibleEntries.contains(where: { $0.name == name }) else { return }
-        onChooseDatabase(name)
+        guard let entry = visibleEntries.first(where: { $0.id == highlightedID }) else { return }
+        onChooseDatabase(entry)
     }
 
     /// Database searches clear first; field searches dismiss immediately.
@@ -165,7 +187,6 @@ struct SADatabasePickerView: View {
     var searchPlaceholder = NSLocalizedString("Search Databases", comment: "database picker : search field placeholder")
     var noMatchesTitle = NSLocalizedString("No Matching Databases", comment: "database picker : shown when the search matches no database")
 
-    private static let rowHeight: CGFloat = 22
     private static let maxListHeight: CGFloat = 420
 
     var body: some View {
@@ -201,8 +222,9 @@ struct SADatabasePickerView: View {
     /// Sized to the full list (so short lists don't leave a gap) and kept
     /// fixed while searching so the popover doesn't jump under the cursor.
     private var listHeight: CGFloat {
-        let rows = max(model.entries.count, 3)
-        return min(CGFloat(rows) * Self.rowHeight + 8, Self.maxListHeight)
+        let height = model.entries.reduce(CGFloat.zero) { $0 + $1.rowHeight }
+        let dividers = zip(model.entries, model.entries.dropFirst()).filter { $0.section != $1.section }.count
+        return min(max(66, height + CGFloat(dividers) * 9) + 8, Self.maxListHeight)
     }
 }
 
@@ -221,17 +243,17 @@ private struct SADatabasePickerList: View {
                             Divider().padding(.vertical, 4)
                         }
                         Button {
-                            model.onChooseDatabase(entry.name)
+                            model.onChooseDatabase(entry)
                         } label: {
-                            SADatabasePickerRow(name: entry.name,
-                                                isCurrent: entry.name == model.currentDatabase,
-                                                isHighlighted: entry.name == model.highlightedName)
+                            SADatabasePickerRow(entry: entry,
+                                                isCurrent: entry.id == model.currentID,
+                                                isHighlighted: entry.id == model.highlightedID)
                                 .equatable()
                         }
                         .buttonStyle(.plain)
                         .id(entry.id)
                         .onHover { hovering in
-                            if hovering { model.highlightedName = entry.name }
+                            if hovering { model.highlightedID = entry.id }
                         }
                     }
                 }
@@ -245,8 +267,8 @@ private struct SADatabasePickerList: View {
             }
             .frame(height: listHeight)
             .onAppear {
-                if let name = model.highlightedName {
-                    proxy.scrollTo(name, anchor: .center)
+                if let id = model.highlightedID {
+                    proxy.scrollTo(id, anchor: .center)
                 }
             }
             .onChange(of: model.scrollTarget) { name in
@@ -260,7 +282,7 @@ private struct SADatabasePickerList: View {
 
 private struct SADatabasePickerRow: View, Equatable {
 
-    let name: String
+    let entry: SADatabasePickerEntry
     let isCurrent: Bool
     let isHighlighted: Bool
 
@@ -270,19 +292,27 @@ private struct SADatabasePickerRow: View, Equatable {
                 .font(.caption.weight(.semibold))
                 .opacity(isCurrent ? 1 : 0)
                 .accessibilityHidden(!isCurrent)
-            Text(name)
-                .lineLimit(1)
-                .truncationMode(.middle)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(entry.name)
+                if entry.showsPath, let path = entry.path {
+                    Text(path)
+                        .font(.caption)
+                        .foregroundStyle(isHighlighted ? Color(nsColor: .selectedMenuItemTextColor) : Color.secondary)
+                }
+            }
+            .lineLimit(1)
+            .truncationMode(.middle)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 6)
-        .frame(height: 22)
+        .frame(height: entry.rowHeight)
         .foregroundStyle(isHighlighted ? Color(nsColor: .selectedMenuItemTextColor) : Color.primary)
         .background(
             RoundedRectangle(cornerRadius: 4)
                 .fill(isHighlighted ? Color(nsColor: .selectedContentBackgroundColor) : Color.clear)
         )
         .contentShape(Rectangle())
+        .help(entry.path ?? entry.name)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 }

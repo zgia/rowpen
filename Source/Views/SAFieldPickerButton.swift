@@ -101,12 +101,12 @@ import SwiftUI
     func makePickerModel() -> SADatabasePickerModel {
         let model = SADatabasePickerModel(
             entries: itemArray.map { SADatabasePickerEntry(name: $0.title, section: 0) },
-            commands: [], currentDatabase: titleOfSelectedItem, clearsSearchOnCancel: false)
-        model.onChooseDatabase = { [weak self] name in
-            guard let self, self.canChooseField, let item = self.item(withTitle: name) else { return }
+            commands: [], currentID: titleOfSelectedItem.map(SADatabasePickerEntry.ID.item), clearsSearchOnCancel: false)
+        model.onChooseDatabase = { [weak self] entry in
+            guard let self, self.canChooseField, let item = self.item(withTitle: entry.name) else { return }
             self.pickerPopover?.close()
             self.select(item)
-            self.toolTip = name
+            self.toolTip = entry.name
             self.sendAction(self.action, to: self.target)
         }
         model.onCancel = { [weak self] in self?.pickerPopover?.close() }

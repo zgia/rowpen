@@ -14,6 +14,17 @@
 
 import AppKit
 
+/// Setting NSMenuItem.attributedTitle also replaces its plain schema title.
+/// Supply the display title on read so AppKit can still select "main" by name.
+private final class SAMainSchemaMenuItem: NSMenuItem {
+    var fileName: String?
+
+    override var attributedTitle: NSAttributedString? {
+        get { fileName.map { NSAttributedString(string: $0) } ?? super.attributedTitle }
+        set { super.attributedTitle = newValue }
+    }
+}
+
 /// Callbacks the database-selection flow makes back into its host
 /// (in practice, `SPDatabaseDocument`) so the manager itself never
 /// touches project-specific ObjC types and stays compilable into the
@@ -274,6 +285,7 @@ import AppKit
         _ popup: NSPopUpButton,
         databases: [String],
         currentDatabase: String?,
+        mainFilePath: String? = nil,
         refreshDatabasesSelector: Selector
     ) -> SADatabasePartition {
         popup.removeAllItems()
@@ -302,7 +314,14 @@ import AppKit
             popup.menu?.addItem(NSMenuItem.separator())
         }
         for database in partition.userDatabases where !database.isEmpty {
-            popup.addItem(withTitle: database)
+            if database == "main", let path = mainFilePath, !path.isEmpty {
+                let item = SAMainSchemaMenuItem(title: database, action: nil, keyEquivalent: "")
+                item.fileName = (path as NSString).lastPathComponent
+                item.toolTip = path
+                popup.menu?.addItem(item)
+            } else {
+                popup.addItem(withTitle: database)
+            }
         }
 
         if let current = currentDatabase, !current.isEmpty {

@@ -55,16 +55,36 @@ import SwiftUI
 
     private func showPicker() {
         let currentDatabase = indexOfSelectedItem > 0 ? titleOfSelectedItem : nil
-        let model = SADatabasePickerModel(menu: menu, currentDatabase: currentDatabase)
+        let currentWindowID = (window?.windowController as? SPWindowController)?.uniqueID
+        let tabManager = (NSApp.delegate as? SPAppController)?.tabManager
+        let files: [(windowID: UUID, path: String)] = (tabManager?.windowControllers ?? []).compactMap { controller in
+            guard let connection = controller.databaseDocument.getConnection(), connection.isConnected(),
+                  !connection.filePath.isEmpty else { return nil }
+            return (controller.uniqueID, connection.filePath)
+        }
+        let model = SADatabasePickerModel(menu: menu, currentDatabase: currentDatabase,
+                                          openFiles: files, currentWindowID: currentWindowID)
 
         let popover = NSPopover()
         popover.behavior = .transient
         popover.animates = false
         popover.delegate = self
 
-        model.onChooseDatabase = { [weak self, weak popover] name in
+        model.onChooseDatabase = { [weak self, weak popover] entry in
             popover?.close()
-            self?.chooseDatabase(named: name)
+            switch entry.id {
+            case .item(let schema):
+                self?.chooseDatabase(named: schema)
+            case .file(let id) where id == currentWindowID:
+                if self?.titleOfSelectedItem != "main" {
+                    self?.chooseDatabase(named: "main")
+                }
+            case .file(let id):
+                guard let window = tabManager?.windowControllers.first(where: { $0.uniqueID == id })?.window else { return }
+                if window.isMiniaturized { window.deminiaturize(nil) }
+                window.tabGroup?.selectedWindow = window
+                window.makeKeyAndOrderFront(nil)
+            }
         }
         model.onCommand = { [weak self, weak popover] command in
             popover?.close()

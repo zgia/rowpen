@@ -601,6 +601,7 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
     SADatabasePartition *partition = [SADatabaseListManager configurePopup:chooseDatabaseButton
                                                                  databases:theDatabaseList ?: @[]
                                                            currentDatabase:[self database]
+                                                              mainFilePath:sqliteConnection.filePath
                                                   refreshDatabasesSelector:@selector(setDatabases:)];
 
     // Persist the partition: other call sites still read these ivars
