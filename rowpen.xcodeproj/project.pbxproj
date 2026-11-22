@@ -345,6 +345,7 @@
 		5AF0C3030000000000000002 /* SPFieldEditorController+PHPSerialized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AF0C3030000000000000001 /* SPFieldEditorController+PHPSerialized.swift */; };
 		5DB3C7CF73628DF0DA31F02E /* SATableListCellRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AA6EC7ADA69D8FCD7F2CAF /* SATableListCellRenderer.swift */; };
 		611305032C11E4536300CE70 /* SADatabaseConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */; };
+		CA39D6EFD20EC65FFE0991AF /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; };
 		624E13DFBB2F343500B94705 /* SADatabaseScopedValueCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81815809CB9EBE53E9D2AA2A /* SADatabaseScopedValueCacheTests.swift */; };
 		6437BC4ED2B743D251F18C2F /* SAFieldEditorCommitPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E86B9CAE3B927AC789893E /* SAFieldEditorCommitPolicyTests.swift */; };
 		65F52CC824AE21D600FED3CB /* SPFilePreferencePane.m in Sources */ = {isa = PBXBuildFile; fileRef = 65F52CC724AE21D600FED3CB /* SPFilePreferencePane.m */; };
@@ -460,6 +461,7 @@
 		C3CC038CEF7E1E23F9448349 /* SAJSONValueDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A471CEAAB050FAB47FBF8503 /* SAJSONValueDetector.swift */; };
 		C3D891759933FA88761B91F1 /* SAMarkedTextInputState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2617B1FEDA3776DCA242666C /* SAMarkedTextInputState.swift */; };
 		C689AA77D9A5DC9B25B1082C /* SADatabaseConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */; };
+		667DD18884D64F668F98436D /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; };
 		C812F06F0D4A95968C1B0154 /* SABundleVersionUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4262EAB6230F7996EC17A13A /* SABundleVersionUpdater.swift */; };
 		C9AD7C781676138000234EEE /* database-small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C9AD7C771676138000234EEE /* database-small@2x.png */; };
 		C9AD7C7B1676158C00234EEE /* toolbar-switch-to-sql.png in Resources */ = {isa = PBXBuildFile; fileRef = C9AD7C791676158C00234EEE /* toolbar-switch-to-sql.png */; };
@@ -1230,6 +1232,7 @@
 		F2C579DE7A5CF887DB114A54 /* SATableReloadRetryPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SATableReloadRetryPolicy.swift; sourceTree = "<group>"; };
 		F4C0BDAE2E9F4D5E8A1B0201 /* SecureBookmarkManagerStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBookmarkManagerStub.swift; sourceTree = "<group>"; };
 		F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = SADatabaseConnection.m; sourceTree = "<group>"; };
+		DF4920CF06D141F53FF01FCF /* SASQLCipher.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = SASQLCipher.c; sourceTree = "<group>"; };
 		F7878B22CA20B0D814D30C42 /* SAQueryFavoriteStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SAQueryFavoriteStore.swift; sourceTree = "<group>"; };
 		FCEF99FB5CFC7CB4FFB946BD /* SASQLExportDataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLExportDataTests.swift; sourceTree = "<group>"; };
 		FD0E72E92C38DC0E007EF348 /* SATableHeaderView.swift */ = {isa = PBXFileReference; indentWidth = 4; lastKnownFileType = sourcecode.swift; path = SATableHeaderView.swift; sourceTree = "<group>"; };
@@ -1350,6 +1353,7 @@
 			children = (
 				32CFC4CB314FA90CB58073F2 /* SADatabaseConnection.h */,
 				F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */,
+				DF4920CF06D141F53FF01FCF /* SASQLCipher.c */,
 				6127764E329038FF2FADD5C8 /* SADatabaseResult.h */,
 				75037B1408379EBDB14C649D /* SADatabaseResult.m */,
 				4F224A50B14216D19F3BA9B6 /* SADatabaseGeometryData.h */,
@@ -2963,6 +2967,7 @@
 				BA87366BFBEFA0424135242B /* SASQLExportDataTests.swift in Sources */,
 				0E101B8639A9D372500A794F /* SAFieldPickerSelection.swift in Sources */,
 				611305032C11E4536300CE70 /* SADatabaseConnection.m in Sources */,
+				CA39D6EFD20EC65FFE0991AF /* SASQLCipher.c in Sources */,
 				810BF679C0D07550408B1FCB /* SADatabaseResult.m in Sources */,
 				BD79AECDEB79653807BD624D /* SADatabaseGeometryData.m in Sources */,
 				3B0E9AAF18D8A4D3FCC280BB /* SADatabaseDataTypes.m in Sources */,
@@ -3235,6 +3240,7 @@
 				B8D6C0CCB0FA36DFC60A6AC2 /* SASQLExportData.swift in Sources */,
 				F70B8870EA708D016AE137B5 /* SAFieldPickerSelection.swift in Sources */,
 				C689AA77D9A5DC9B25B1082C /* SADatabaseConnection.m in Sources */,
+				667DD18884D64F668F98436D /* SASQLCipher.c in Sources */,
 				4B6733B5C0729793B050CC42 /* SADatabaseResult.m in Sources */,
 				126FA27DF08831530A014E32 /* SADatabaseGeometryData.m in Sources */,
 				8B50A7824D7E37E776648E31 /* SADatabaseDataTypes.m in Sources */,

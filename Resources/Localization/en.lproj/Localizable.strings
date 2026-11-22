@@ -4543,3 +4543,10 @@
 "Check Table Integrity" = "Check Table Integrity";
 "Analyze Tables" = "Analyze Tables";
 "Cannot export “%@” as an ordinary SQLite table or view." = "Cannot export “%@” as an ordinary SQLite table or view.";
+
+/* SQLCipher database unlock and decrypted copy. */
+"Save Unencrypted Copy…" = "Save Unencrypted Copy…";
+"Unlock" = "Unlock";
+"This file may be encrypted. Enter its SQLCipher password." = "This file may be encrypted. Enter its SQLCipher password.";
+"Could not unlock the database. Check the password and file format." = "Could not unlock the database. Check the password and file format.";
+"Open an encrypted database and finish any transaction before saving a copy." = "Open an encrypted database and finish any transaction before saving a copy.";

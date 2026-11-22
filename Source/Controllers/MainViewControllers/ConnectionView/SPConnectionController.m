@@ -7,6 +7,7 @@
 
 #import "SPConnectionController.h"
 #import "SADatabaseConnection.h"
+#import <sqlite3.h>
 #import "rowpen-Swift.h"
 
 @interface SPConnectionController () {
@@ -59,9 +60,27 @@
     NSError *error = nil;
 
     if (![connection openDatabaseAtPath:path createIfMissing:NO error:&error]) {
+        NSString *prompt = NSLocalizedString(@"This file may be encrypted. Enter its SQLCipher password.", @"Encrypted database prompt");
+        while (error.code == SQLITE_NOTADB) {
+            NSAlert *alert = [NSAlert new];
+            alert.messageText = path.lastPathComponent;
+            alert.informativeText = prompt;
+            NSSecureTextField *field = [[NSSecureTextField alloc] initWithFrame:NSMakeRect(0, 0, 300, 24)];
+            alert.accessoryView = field;
+            [alert addButtonWithTitle:NSLocalizedString(@"Unlock", @"Open encrypted database")];
+            [alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel")];
+            alert.window.initialFirstResponder = field;
+            if ([alert runModal] != NSAlertFirstButtonReturn) { error = nil; break; }
+            NSData *key = [field.stringValue dataUsingEncoding:NSUTF8StringEncoding];
+            field.stringValue = @"";
+            if (key.length && [connection openDatabaseAtPath:path passphrase:key createIfMissing:NO error:&error]) break;
+            prompt = NSLocalizedString(@"Could not unlock the database. Check the password and file format.", @"Retry SQLCipher password");
+        }
+    }
+    if (!connection.isConnected) {
         _isConnecting = NO;
         [self.dbDocument setIsProcessing:NO];
-        [self _presentOpenFailure:error forPath:path];
+        if (error) [self _presentOpenFailure:error forPath:path];
         [self.delegate connectionControllerConnectAttemptFailed:self];
         return;
     }

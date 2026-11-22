@@ -460,6 +460,10 @@ static const double SPDelayBeforeCheckingForNewReleases = 10;
  */
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
     SEL action = [menuItem action];
+    if (action == @selector(saveUnencryptedCopy:)) {
+        SPDatabaseDocument *document = self.tabManager.activeWindowController.databaseDocument;
+        return ![document isWorking] && [[document getConnection] encrypted];
+    }
     if (action == @selector(openConnectionSheet:)) {
         return self.tabManager.activeWindowController.window.attachedSheet == nil;
     }

@@ -103,6 +103,27 @@ extension SPAppController {
         tabManager.activeWindowController?.databaseDocument.alterDatabase()
     }
 
+    @IBAction func saveUnencryptedCopy(_ sender: Any) {
+        guard let document = tabManager.activeWindowController?.databaseDocument,
+              let connection = document.getConnection(), connection.encrypted,
+              let window = document.parentWindowControllerWindow() else { return }
+        let panel = NSSavePanel()
+        panel.title = NSLocalizedString("Save Unencrypted Copy…", comment: "Database menu")
+        let name = URL(fileURLWithPath: connection.filePath).deletingPathExtension().lastPathComponent
+        panel.nameFieldStringValue = name + "-decrypted.sqlite"
+        panel.beginSheetModal(for: window) { response in
+            guard response == .OK, let url = panel.url else { return }
+            document.startTask(withDescription: panel.title)
+            DispatchQueue.global(qos: .userInitiated).async {
+                let result = Result { try connection.writeUnencryptedCopy(toPath: url.path) }
+                DispatchQueue.main.async {
+                    document.endTask()
+                    if case .failure(let error) = result { NSAlert(error: error).beginSheetModal(for: window) }
+                }
+            }
+        }
+    }
+
     @IBAction func refreshTables(_ sender: Any) {
         tabManager.activeWindowController?.databaseDocument.refreshTables()
     }

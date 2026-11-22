@@ -88,6 +88,9 @@ typedef NS_OPTIONS(NSUInteger, SADatabaseClientFlags) {
 
 /// Opens (creating it when `createIfMissing`) the database at `path`.
 - (BOOL)openDatabaseAtPath:(NSString *)path createIfMissing:(BOOL)createIfMissing error:(NSError **)error;
+- (BOOL)openDatabaseAtPath:(NSString *)path passphrase:(NSData *)passphrase createIfMissing:(BOOL)createIfMissing error:(NSError **)error;
+@property (readonly) BOOL encrypted;
+- (BOOL)writeUnencryptedCopyToPath:(NSString *)path error:(NSError **)error;
 
 - (BOOL)connect;
 - (BOOL)reconnect;

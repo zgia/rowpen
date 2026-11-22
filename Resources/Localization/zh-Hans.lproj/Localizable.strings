@@ -4527,3 +4527,10 @@
 "Check Table Integrity" = "检查表完整性";
 "Analyze Tables" = "分析表";
 "Cannot export “%@” as an ordinary SQLite table or view." = "无法将“%@”作为普通 SQLite 表或视图导出。";
+
+/* SQLCipher database unlock and decrypted copy. */
+"Save Unencrypted Copy…" = "另存为无密码副本…";
+"Unlock" = "解锁";
+"This file may be encrypted. Enter its SQLCipher password." = "此文件可能已加密。请输入 SQLCipher 密码。";
+"Could not unlock the database. Check the password and file format." = "无法解锁数据库，请检查密码和文件格式。";
+"Open an encrypted database and finish any transaction before saving a copy." = "请打开加密数据库并结束当前事务，再保存副本。";

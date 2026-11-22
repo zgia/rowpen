@@ -589,6 +589,9 @@
                                     <action selector="refreshTables:" target="-1" id="1167"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Save Unencrypted Copy…" id="sa-decrypt-copy">
+                                <connections><action selector="saveUnencryptedCopy:" target="-1" id="sa-decrypt-action"/></connections>
+                            </menuItem>
                             <menuItem title="Refresh Databases" keyEquivalent="R" id="633">
                                 <connections>
                                     <action selector="setDatabases:" target="-1" id="660"/>

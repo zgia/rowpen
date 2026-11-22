@@ -8,6 +8,7 @@ RowPen 是一款 macOS 原生 SQLite 图形客户端，可打开本地数据库�
 
 - macOS 13.5 或更高版本，支持 Intel 和 Apple 芯片。
 - 支持本地 SQLite 数据库文件，包括 `.sqlite`、`.sqlite3` 和 `.db`。
+- 支持使用密码打开 SQLCipher 4 默认格式的数据库。解锁后，在“数据库”菜单选择“另存为无密码副本…”即可生成标准 SQLite 文件。密码仅用于当前连接。
 
 ## 从源码构建
 
@@ -32,7 +33,7 @@ xcodebuild -project rowpen.xcodeproj -scheme "Unit Tests" \
 
 ## 隐私
 
-RowPen 通过系统 SQLite 库在本机读写你打开的数据库文件。访问项目主页或反馈问题时，会在浏览器中打开 GitHub。提交 Issue 时，请移除示例数据库、查询文本和截图中的私人信息。
+RowPen 使用内置的 SQLCipher Community Edition 在本机读写普通和加密数据库。访问项目主页或反馈问题时，会在浏览器中打开 GitHub。提交 Issue 时，请移除示例数据库、查询文本和截图中的私人信息。
 
 ## 许可证与致谢
 

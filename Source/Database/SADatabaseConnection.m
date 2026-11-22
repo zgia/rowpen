@@ -6,7 +6,10 @@
 //
 
 #import "SADatabaseConnection.h"
-#import <sqlite3.h>
+#define SQLITE_HAS_CODEC 1
+#import "../../Frameworks/SQLCipher/sqlite3.h"
+#import <fcntl.h>
+#import <unistd.h>
 #import <ctype.h>
 
 static NSString *const SADatabaseErrorDomain = @"SADatabaseErrorDomain";
@@ -23,6 +26,7 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
 
 @interface SADatabaseConnection () {
     sqlite3 *_db;
+    NSData *_openKey;
     NSRecursiveLock *_connectionLock;
     NSUInteger _queryErrorID;
     NSString *_queryErrorMessage;
@@ -113,9 +117,15 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
 
 - (BOOL)openDatabaseAtPath:(NSString *)path createIfMissing:(BOOL)createIfMissing error:(NSError **)error
 {
+    return [self openDatabaseAtPath:path passphrase:nil createIfMissing:createIfMissing error:error];
+}
+
+- (BOOL)openDatabaseAtPath:(NSString *)path passphrase:(NSData *)passphrase createIfMissing:(BOOL)createIfMissing error:(NSError **)error
+{
     [_connectionLock lock];
     @try {
         [self disconnectLocked];
+        _openKey = nil;
 
         if (![path length]) {
             [self _setErrorWithMessage:@"No database file was specified." code:SQLITE_CANTOPEN];
@@ -134,6 +144,8 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
 
         sqlite3 *handle = NULL;
         int rc = sqlite3_open_v2([path fileSystemRepresentation], &handle, flags, NULL);
+        if (rc == SQLITE_OK && passphrase.length) rc = sqlite3_key(handle, passphrase.bytes, (int)passphrase.length);
+        if (rc == SQLITE_OK) rc = sqlite3_exec(handle, "SELECT count(*) FROM main.sqlite_schema", NULL, NULL, NULL);
         if (rc != SQLITE_OK) {
             NSString *message = handle ? [NSString stringWithUTF8String:sqlite3_errmsg(handle)] : @"Unable to open the database file.";
             if (handle) sqlite3_close_v2(handle);
@@ -147,6 +159,7 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
         }
 
         _db = handle;
+        _openKey = [passphrase copy];
         sqlite3_busy_timeout(_db, 5000);
         sqlite3_extended_result_codes(_db, 1);
         char *pragmaError = NULL;
@@ -170,12 +183,83 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
 
 - (BOOL)connect
 {
-    return [self openDatabaseAtPath:_filePath createIfMissing:YES error:NULL];
+    [_connectionLock lock];
+    @try {
+        return [self openDatabaseAtPath:_filePath passphrase:_openKey createIfMissing:NO error:NULL];
+    } @finally {
+        [_connectionLock unlock];
+    }
 }
 
 - (BOOL)reconnect
 {
     return [self connect];
+}
+
+- (BOOL)encrypted
+{
+    [_connectionLock lock];
+    BOOL encrypted = _db && _openKey.length;
+    [_connectionLock unlock];
+    return encrypted;
+}
+
+- (BOOL)writeUnencryptedCopyToPath:(NSString *)path error:(NSError **)error
+{
+    [_connectionLock lock];
+    sqlite3 *reader = NULL;
+    sqlite3_stmt *statement = NULL;
+    char *temporary = NULL;
+    BOOL ownsTemporary = NO;
+    @try {
+        if (!self.encrypted || !sqlite3_get_autocommit(_db)) {
+            if (error) *error = [NSError errorWithDomain:SADatabaseErrorDomain code:SQLITE_BUSY userInfo:@{NSLocalizedDescriptionKey:
+                NSLocalizedString(@"Open an encrypted database and finish any transaction before saving a copy.", @"SQLCipher export unavailable")}];
+            return NO;
+        }
+        NSString *template = [[path stringByDeletingLastPathComponent] stringByAppendingPathComponent:@".rowpen-XXXXXX"];
+        temporary = strdup(template.fileSystemRepresentation);
+        int fd = temporary ? mkstemp(temporary) : -1;
+        if (fd < 0) {
+            if (error) *error = [NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:nil];
+            return NO;
+        }
+        close(fd);
+        ownsTemporary = YES;
+
+        // VACUUM INTO inherits the main connection's codec. An unkeyed
+        // in-memory main database produces standard SQLite output.
+        int rc = sqlite3_open_v2(":memory:", &reader, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_URI, NULL);
+        if (rc == SQLITE_OK) rc = sqlite3_prepare_v2(reader, "ATTACH DATABASE ? AS encrypted KEY ?", -1, &statement, NULL);
+        NSString *source = [[[NSURL fileURLWithPath:_filePath] absoluteString] stringByAppendingString:@"?mode=ro"];
+        if (rc == SQLITE_OK) rc = sqlite3_bind_text(statement, 1, source.UTF8String, -1, SQLITE_TRANSIENT);
+        if (rc == SQLITE_OK) rc = sqlite3_bind_blob(statement, 2, _openKey.bytes, (int)_openKey.length, SQLITE_TRANSIENT);
+        if (rc == SQLITE_OK) rc = sqlite3_step(statement);
+        sqlite3_finalize(statement);
+        statement = NULL;
+        if (rc == SQLITE_DONE) rc = sqlite3_prepare_v2(reader, "VACUUM encrypted INTO ?", -1, &statement, NULL);
+        if (rc == SQLITE_OK) rc = sqlite3_bind_text(statement, 1, temporary, -1, SQLITE_TRANSIENT);
+        if (rc == SQLITE_OK) rc = sqlite3_step(statement);
+        if (rc != SQLITE_DONE) {
+            if (error) *error = [NSError errorWithDomain:SADatabaseErrorDomain code:rc userInfo:@{NSLocalizedDescriptionKey:
+                [NSString stringWithUTF8String:sqlite3_errmsg(reader)]}];
+            return NO;
+        }
+        sqlite3_finalize(statement);
+        statement = NULL;
+        // Publish only a completed file. Never replace the open database or an existing destination.
+        if (link(temporary, path.fileSystemRepresentation) != 0) {
+            if (error) *error = [NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:nil];
+            return NO;
+        }
+        return YES;
+    } @finally {
+        sqlite3_finalize(statement);
+        sqlite3_close_v2(reader);
+        if (ownsTemporary) unlink(temporary);
+        free(temporary);
+        [_connectionLock unlock];
+    }
 }
 
 - (void)disconnect
@@ -184,6 +268,7 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
     @try {
         [self disconnectLocked];
         _userTriggeredDisconnect = YES;
+        _openKey = nil;
     } @finally {
         [_connectionLock unlock];
     }
