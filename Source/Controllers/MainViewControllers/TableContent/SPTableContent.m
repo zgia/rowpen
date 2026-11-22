@@ -2096,6 +2096,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 			[newRow addObject:[column objectForKey:@"default"]];
 		}
 	}
+	initialNewRow = [newRow copy];
 	[tableValues addRowWithContents:newRow];
 	tableRowsCount++;
 
@@ -2152,25 +2153,17 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 		dbDataRow = [queryResult getRowAsArray];
 	}
 
-	// Set autoincrement fields to NULL
-	queryResult = [sqliteConnection queryString:[NSString stringWithFormat:@"SHOW COLUMNS FROM %@", [selectedTable backtickQuotedString]] assertingDatabase:databaseName];
-	
-	[queryResult setReturnDataAsStrings:YES];
-	
-	for (i = 0; i < [queryResult numberOfRows]; i++) 
-	{
-		row = [queryResult getRowAsDictionary];
-		
-		if ([[row objectForKey:@"Extra"] isEqualToString:@"auto_increment"]) {
-			[tempRow replaceObjectAtIndex:i withObject:[NSNull null]];
-		} 
-		else if ([tableDataInstance columnIsBlobOrText:[row objectForKey:@"Field"]] &&
-				[prefs boolForKey:SPLoadBlobsAsNeeded]
-				&& dbDataRow) {
-			[tempRow replaceObjectAtIndex:i withObject:[dbDataRow objectAtIndex:i]];
+	// Let SQLite allocate a new rowid when the copied record has an INTEGER PRIMARY KEY.
+	for (i = 0; i < dataColumns.count; i++) {
+		row = dataColumns[i];
+		if ([row[@"rowidAlias"] boolValue]) {
+			tempRow[i] = [NSNull null];
+		} else if ([tableDataInstance columnIsBlobOrText:row[@"name"]] && dbDataRow) {
+			tempRow[i] = dbDataRow[i];
 		}
 	}
 
+	initialNewRow = nil;
 	// Insert the copied row
 	[tableValues insertRowContents:tempRow atIndex:[tableContentView selectedRow] + 1];
 	tableRowsCount++;
@@ -3011,6 +3004,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 		// If an edit has taken place, and the field value hasn't changed, the value
 		// can also be skipped
 		if (!isEditingNewRow && [rowObject isEqual:[oldRow safeObjectAtIndex:i]]) continue;
+		if (isEditingNewRow && [rowObject isEqual:[initialNewRow safeObjectAtIndex:i]]) continue;
 
 		// Prepare to derive the value to save
 		NSString *fieldValue;
@@ -3112,6 +3106,11 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
  *  Now it alerts the user to see if they really want to proceed, if they do, then
  *  we call _saveRowToTableWithQuery:query
  */
+- (BOOL)hasUnchangedNewRow
+{
+	return isEditingNewRow && [initialNewRow isEqualToArray:[tableValues rowContentsAtIndex:currentlyEditingRow]];
+}
+
 - (BOOL)saveRowToTable
 {
 	// Only handle tables - views should be handled per-cell.
@@ -3119,6 +3118,10 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 
 	// If no row is being edited, return success.
 	if (!isEditingRow) return YES;
+
+	if ([self hasUnchangedNewRow]) {
+		return [self cancelRowEditing];
+	}
 
 	// If editing, quickly compare the new row to the old row and if they are identical finish editing without saving.
 	if (!isEditingNewRow && [oldRow isEqualToArray:[tableValues rowContentsAtIndex:currentlyEditingRow]]) {
@@ -3522,7 +3525,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 
 				// The field editor sheet bypasses -setObjectValue:, so without this
 				// the edited value never reached the database.
-				if (isEditingRow && !isSavingRow) {
+				if (isEditingRow && !isSavingRow && ![self hasUnchangedNewRow]) {
 					[self saveRowToTable];
 				}
 			}
@@ -4486,7 +4489,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 		// row was only written when the selection changed or the table was
 		// switched, so Return appeared to "save" while the grid kept the old value
 		// after a reload.
-		if (isEditingRow && !isSavingRow) {
+		if (isEditingRow && !isSavingRow && ![self hasUnchangedNewRow]) {
 			[self saveRowToTable];
 		}
 	}

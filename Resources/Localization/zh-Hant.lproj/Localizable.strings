@@ -222,13 +222,10 @@
 /* text showing how many rows are selected */
 "%@ %@ selected" = "已選擇 %1$@ %2$@";
 
-/* History item filtered by values label */
-
 /* History item with page number label */
 "%@ (Page %lu)" = "%1$@（第 %2$lu 頁）";
 
-/* Content Filter Manager : Initial name of copied filter
- Initial favourite name after duplicating a previous favourite */
+/* Initial name for a duplicate content filter or query favorite. %@ is the original name. */
 "%@ Copy" = "已複製 %@";
 
 /* text showing a single row a partially loaded result */
@@ -267,17 +264,6 @@
 /* text showing multiple queries were cancelled */
 "%@; Cancelled in query %ld, after %@" = "%1$@，在第 %2$ld 列查詢時取消，花費 %3$@";
 
-/* Error display text, showing original SQLite error */
-"%@\n\nSQLite said: %@" = "%1$@\n\nSQLite 回應：%2$@";
-
-/* favorite singular label (%d == 1) */
-
-/* favorites plural label (%d != 1) */
-
-/* favorite group singular label (%d == 1) */
-
-/* favorite groups plural label (%d != 1) */
-
 /* Table Content : Remove Row : Result : Too Many : Part 1 : n+y (y!=1) rows instead of n selected were deleted. */
 "%ld additional rows were removed!" = "額外刪除了 %ld 列！";
 
@@ -298,8 +284,6 @@
 
 /* Some export files already exist explanatory text */
 "%lu files with the same names already exist in the target folder. Replacing them will overwrite their current contents." = "目標資料夾存在 %lu 個同名檔案，繼續執行將覆蓋其原有內容。";
-
-/* filtered item count */
 
 /* Export folder not writable for some files explanatory text */
 "%lu of the export files could not be created because their target export folder is not writable; please select a new export location and try again." = "匯出檔案中 %lu 個檔案無法建立，因為目標資料夾沒有寫入權限。請選擇另一個匯出位置並重試。";
@@ -324,8 +308,6 @@
 
 /* warning shown in the console when no rows have been affected after writing to the db */
 "/* WARNING: No rows have been affected */\n" = "/* 警告：沒有資料列被修改 */\n";
-
-/* connection view : ssh : key file picker : public key error description */
 
 /* rename database: creating the target database failed; %1$@ target name, %2$@ server error */
 "Creating the database '%@' failed: %@" = "Creating the database '%1$@' failed: %2$@";
@@ -390,78 +372,17 @@
 /* \n\npress shift for binary search tooltip message */
 "\n\nPress ⇧ for binary search (case-sensitive)." = "\n\n按 ⇧ 以進行二進位搜尋（區分大小寫）。";
 
-/* description of bit */
-"A bit-field type. M specifies the number of bits. If shorter values are inserted, they will be aligned on the least significant bit. See the SET type if you want to explicitly name each bit." = "位元欄位類型，其中 M 指定位元數。如果輸入值位元數小於 M，則對齊到最後一位元。若要單獨命名每一位元組請參考 SET。";
-
 /* Open Files : Bundle : Already-Installed : 'Update Bundle' question dialog message */
 "A Bundle ‘%@’ is already installed. Do you want to update it?" = "已安裝擴充包「%@」。是否更新？";
-
-/* description of binary */
-"A byte array with fixed length. Shorter values will always be padded to the right with 0x00 until they fit M." = "固定長度的位元組陣列，位數不足的值將會向右填充 0x00 直到長度達到 M。";
-
-/* description of varbinary */
-"A byte array with variable length. The actual number of bytes is further limited by the values of other fields in the row." = "可變長度的位元組陣列，實際位元組數同時受資料列中其他欄位的值限制。";
-
-/* description of blob
- description of longblob
- description of mediumblob
- description of tinyblob */
-"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length." = "可變長度的位元組陣列，但與 VARBINARY 不同，不計入資料列總長的最大值。";
-
-/* description of tinytext */
-"A character string that can store up to 255 bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "最多可儲存 255 個位元組的字串，但長度較小時所需儲存空間對應減小。實際字元數同時受文字編碼的限制，但與 VARCHAR 不同，不計入資料列總長的最大值。";
-
-/* description of varchar */
-"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding and the values of other fields in the row." = "最多可儲存 M 個位元組的字串，但長度較小時所需儲存空間對應減小，實際字元數同時受文字編碼與資料列中其他欄位的值限制。";
-
-/* description of text */
-"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "最多可儲存 M 個位元組的字串，但長度較小時所需儲存空間對應減小。實際字元數同時受文字編碼的限制，但與 VARCHAR 不同，不計入資料列總長的最大值。";
-
-/* description of char */
-"A character string that will require M×w bytes per row, independent of the actual content length. w is the maximum number of bytes a single character can occupy in the given encoding." = "需要 M×w 位元組儲存空間並與實際內容長度無關的字串，其中 w 為所用文字編碼中一個字元使用的最大位元組數。";
-
-/* description of longtext
- description of mediumtext */
-"A character string with variable length. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "可變長度字串。實際字元數同時受文字編碼的限制，但與 VARCHAR 不同，不計入資料列總長的最大值。";
-
-/* description of json */
-"A data type that validates JSON data on INSERT and internally stores it in a binary format that is both, more compact and faster to access than textual JSON.\nAvailable from SQLite 5.7.8." = "在 INSERT 執行時驗證 JSON 資料，並用相對於純文字更高效的二進位方式儲存的資料類型。\nSQLite 5.7.8 之後可用。";
 
 /* Export file already exists explanatory text */
 "A file with the same name already exists in the target folder. Replacing it will overwrite its current contents." = "目標資料夾存在同名檔案，繼續執行將覆蓋其原有內容。";
 
-/* description of decimal */
-"A fixed-point, exact decimal value. M is the maxium number of digits, of which D may be after the decimal point. When rounding, 0-4 is always rounded down, 5-9 up (“round towards nearest”)." = "定點的確切十進位值，其中 M 為最大位數，並可以包含小數點後的 D。必要時四捨五入。";
-
-/* table structure : indexes : delete index : error 1553 : title
- table structure : indexes : delete index : error 1553, no FK found : title */
+/* Alert title when a foreign key prevents deletion of an index. */
 "A foreign key needs this index" = "存在需要該索引的外鍵";
-
-/* description of set */
-"A SET can define up to 64 members (as strings) of which a field can use one or more using a comma-separated list. Upon insertion the order of members is automatically normalized and duplicate members will be eliminated. Assignment of numbers is supported using the same semantics as for BIT types." = "一個 SET 可以定義最多 64 個字串成員，透過逗號分隔的列表在欄位中使用它們。INSERT 執行完成時將會自動排序並移除重複的項目。支援用 BIT 類型的語法賦數字值。";
-
-/* SSH key not found message */
-
-/* SSL CA certificate file not found message */
-
-/* SSL certificate file not found message */
-
-/* SSL key file not found message */
-
-/* duplicate host informative message */
-
-/* duplicate user informative message */
 
 /* table content : editing : error message description when parsing as hex string failed */
 "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too." = "有效的十六進位字串只能包含數字 0-9 與字母 A-F（a-f）。可以使用「0x」開頭且空格會被忽略。\n同時支援 X 加上十六進位值的寫法。";
-
-/* connection failed due to access denied title */
-
-/* range of double */
-"Accurate to approx. 15 decimal places" = "精確到小數點後 15 位左右";
-
-/* range of float */
-"Accurate to approx. 7 decimal places" = "精確到小數點後 7 位左右";
 
 /* active connection window is busy. please wait and try again. tooltip */
 "Active connection window is busy. Please wait and try again." = "活動連線視窗忙碌中，請稍後重試。";
@@ -469,13 +390,13 @@
 /* header for activities pane */
 "ACTIVITIES" = "活動";
 
-/* Add trigger button label */
+/* Button for adding an item in the database editor. */
 "Add" = "新增";
 
 /* table Content : rule filter editor : AND/OR popup : combine with AND */
 "AND (all conditions)" = "AND（全部條件）";
 
-/* table Content : rule filter editor : AND/OR popup and group rows : combine with AND */
+/* Conjunction between conditions in the bundle editor. */
 "AND" = "AND";
 
 /* table Content : rule filter editor : context menu : add nested AND/OR group */
@@ -483,8 +404,6 @@
 
 /* table Content : rule filter editor : context menu : add filter row */
 "Add Filter" = "新增篩選條件";
-
-/* Add Host */
 
 /* add global value or expression menu item */
 "Add Value or Expression…" = "新增值或表示式…";
@@ -501,10 +420,6 @@
 /* notifications preference pane tooltip */
 "Alerts & Logs Preferences" = "警告與日誌偏好設定";
 
-/* All databases placeholder */
-
-/* All databases (%) placeholder */
-
 /* All export files already exist message */
 "All the export files already exist. Do you want to replace them?" = "所有匯出目標檔案都已存在，是否取代？";
 
@@ -517,33 +432,11 @@
 /* an error occur while executing a scheme command. if the scheme command was invoked by a bundle command, it could be that the command still runs. you can try to terminate it by pressing ⌘+. or via the activities pane. */
 "An error occur while executing a scheme command. If the scheme command was invoked by a Bundle command, it could be that the command still runs. You can try to terminate it by pressing ⌘+. or via the Activities pane." = "執行 SCHEMA 指令時發生錯誤。如果該指令來自一個擴充包指令，則它可能仍在執行，您可以嘗試透過按下 ⌘+. 組合鍵或進入「活動」欄位來中止它。";
 
-/* error killing query informative message */
-
-/* error killing query informative message */
-
 /* Error shown when unable to show create table syntax */
 "An error occurred while creating table syntax.\n\n: %@" = "建立 CREATE TABLE 語法時發生錯誤：\n\n%@";
 
-/* rename table error - no temporary name found */
-"An error occurred while renaming '%@'. No temporary name could be found. Please try renaming to something else first." = "重新命名「%@」時發生錯誤，找不到臨時名稱。請嘗試其他名稱。";
-
 /* rename table error informative message */
 "An error occurred while renaming '%@'.\n\nSQLite said: %@" = "重新命名「%1$@」時發生錯誤。\n\nSQLite 回應：%2$@";
-
-/* rename error - don't know what type the renamed thing is */
-"An error occurred while renaming. '%@' is of an unknown type." = "重新命名時發生錯誤，「%@」類型無法識別。";
-
-/* rename precedure/function error - can't delete old procedure */
-"An error occurred while renaming. I couldn't delete '%@'.\n\nSQLite said: %@" = "重新命名時發生錯誤，無法刪除「%1$@」。\n\nSQLite 回應：%2$@";
-
-/* rename precedure/function error - can't recreate procedure */
-"An error occurred while renaming. I couldn't recreate '%@'.\n\nSQLite said: %@" = "重新命名時發生錯誤，無法重新建立「%1$@」。\n\nSQLite 回應：%2$@";
-
-/* rename precedure/function error - can't retrieve syntax */
-"An error occurred while renaming. I couldn't retrieve the syntax for '%@'.\n\nSQLite said: %@" = "重新命名時發生錯誤，無法解析「%1$@」處語法。\n\nSQLite 回應：%2$@";
-
-/* rename error - invalid create syntax */
-"An error occurred while renaming. The CREATE syntax of '%@' could not be parsed." = "重新命名時發生錯誤。「%@」處的 CREATE 語法無法解析。";
 
 /* message of panel when retrieving view information failed */
 "An error occurred while retrieving status data.\n\nSQLite said: %@" = "取得狀態資料時發生錯誤。\n\nSQLite 回應：%@";
@@ -554,19 +447,8 @@
 /* add index error informative message */
 "An error occurred while trying to add the index.\n\nSQLite said: %@" = "嘗試建立索引時發生錯誤。\n\nSQLite 回應：%@";
 
-
-
 /* error deleting index informative message */
 "An error occurred while trying to delete the index.\n\nSQLite said: %@" = "嘗試刪除索引時發生錯誤。\n\nSQLite 回應：%@";
-
-/* table status : row count query failed : error message */
-
-
-
-
-/* sqlite error occurred message */
-
-/* SQLite table info retrieval error message */
 
 /* SQL encoding read error */
 "An error occurred when reading the file, as it could not be read in the encoding you selected (%@).\n\nOnly %ld queries were executed." = "讀取檔案時發生錯誤，因為您選擇的文字編碼（%1$@）無法讀取該檔案。\n\n只執行了 %2$ld 筆查詢。";
@@ -595,18 +477,8 @@
 /* error changing table type informative message */
 "An error occurred when trying to change the table type to '%@'.\n\nSQLite said: %@" = "嘗試將資料表類型更改為「%1$@」時發生錯誤。\n\nSQLite 回應：%2$@";
 
-/* error changing table comment informative message */
-"An error occurred when trying to change the table's comment to '%@'.\n\nSQLite said: %@" = "嘗試將資料表注釋改為「%1$@」時發生錯誤。\n\nSQLite 回應：%2$@";
-
-
-/* an error occurred while fetching the optimized field type.\n\nSQLite said:%@ */
-
-
 /* sql import error message */
 "An error occurred while importing SQL" = "匯入 SQL 檔案時發生錯誤";
-
-
-
 
 /* message of panel when retrieving information failed */
 "An error occurred while retrieving information.\nSQLite said: %@" = "取得資訊時發生錯誤。\nSQLite 回應：%@";
@@ -629,15 +501,11 @@
 /* error while trying to alter table message */
 "An error occurred while trying to alter table '%@'.\n\nSQLite said: %@" = "嘗試修改資料表「%1$@」時發生錯誤。\n\nSQLite 回應：%2$@";
 
-
 /* error deleting relation informative message */
 "An error occurred while trying to delete the relation '%@'.\n\nSQLite said: %@" = "嘗試刪除關聯「%1$@」時發生錯誤\n\nSQLite 回應：%2$@";
 
-/* unable to get list of users informative message */
-
 /* error importing table informative message */
 "An error occurred while trying to import a table via: \n%@\n\n\nSQLite said: %@" = "嘗試透過\n%1$@\n匯入資料表時發生錯誤。\n\nSQLite 回應：%2$@";
-
 
 /* error resetting auto_increment informative message */
 "An error occurred while trying to reset AUTO_INCREMENT of table '%@'.\n\nSQLite said: %@" = "重設資料表「%1$@」的 AUTO_INCREMENT 值時發生錯誤。\n\nSQLite 回應：%2$@";
@@ -645,35 +513,17 @@
 /* error truncating table informative message */
 "An error occurred while trying to truncate the table '%@'.\n\nSQLite said: %@" = "清空資料表「%1$@」時發生錯誤。\n\nSQLite 回應：%2$@";
 
-/* sqlite error occurred informative message */
-
-/* all privileges operation description */
-
 /* rename database: one privilege granted on a table, view or column, listed in the refusal; %1$@ the table or view, %2$@ the account as 'user'@'host' */
 "`%@` for %@" = "`%1$@` for %2$@";
 
 /* rename database: one privilege granted on a database, listed in the refusal; %1$@ the grant's database pattern, %2$@ the account as 'user'@'host' */
 "`%@`.* for %@" = "`%1$@`.* for %2$@";
 
-/* privilege operation all databases scope */
-
-/* privilege operation error message */
-
-/* privilege operation database scope */
-
-/* fallback privilege operation description */
-
 /* rename database: a scheduled event, by name; listed among the objects that block the rename */
 "event '%@'" = "事件「%@」";
 
 /* rename database: a stored function, by name; listed among the objects that block the rename */
 "function '%@'" = "函式「%@」";
-
-/* grant privilege operation */
-
-/* mariadb show create routine grant error explanation */
-
-/* allow nonexistent definer privilege checkbox title */
 
 /* rename database: why a view was not recreated */
 "its definition returned by SHOW CREATE VIEW has no VIEW clause." = "SHOW CREATE VIEW 傳回的定義沒有 VIEW 子句。";
@@ -687,36 +537,6 @@
 /* rename database: a stored procedure, by name; listed among the objects that block the rename */
 "procedure '%@'" = "預存程序「%@」";
 
-/* revoke privilege operation */
-
-/* binlog admin privilege checkbox title */
-
-/* binlog monitor privilege checkbox title */
-
-/* binlog replay privilege checkbox title */
-
-/* connection admin privilege checkbox title */
-
-/* create role privilege checkbox title */
-
-/* drop role privilege checkbox title */
-
-/* federated admin privilege checkbox title */
-
-/* read only admin privilege checkbox title */
-
-/* replica monitor privilege checkbox title */
-
-/* replication master admin privilege checkbox title */
-
-/* replication slave admin privilege checkbox title */
-
-/* set user privilege checkbox title */
-
-/* set any definer privilege checkbox title */
-
-/* show create routine privilege checkbox title */
-
 /* rename database: a table, by name */
 "table '%@'" = "資料表「%@」";
 
@@ -728,8 +548,6 @@
 
 /* rename database: why the views are not trusted and the source is kept */
 "the connection was re-established while the views were recreated, so they may still point at the old database." = "在重建檢視時連線被重新建立，因此它們可能仍指向舊資料庫。";
-
-/* fallback privilege operation account description */
 
 /* rename database: why the source could not be inspected; shown after 'Reading the objects of the database … failed:' */
 "this account cannot list the database's libraries completely (it needs global SELECT or SHOW_ROUTINE)." = "此帳號無法完整列出資料庫的函式庫（需要全域 SELECT 或 SHOW_ROUTINE）。";
@@ -743,10 +561,6 @@
 /* rename database: why the views in other databases that might read from the source could not be checked; shown after 'Reading the objects of the database … failed:' */
 "this account cannot list the views of other databases completely (it needs global SELECT, and SHOW VIEW where information_schema.VIEW_TABLE_USAGE is missing)." = "此帳號無法完整列出其他資料庫的檢視（需要全域 SELECT，以及當 information_schema.VIEW_TABLE_USAGE 缺失時的 SHOW VIEW）。";
 
-/* fallback privileges operation description */
-
-/* sqlite resource limits unsupported message */
-
 /* Export files creation error explanatory text */
 "An unhandled error occurred when attempting to create %lu of the export files.  Please check the details and try again." = "嘗試建立 %lu 個匯出檔案時發生了未處理的錯誤。請檢查詳細資訊並重試。";
 
@@ -756,19 +570,11 @@
 /* Export file creation error explanatory text */
 "An unhandled error occurred when attempting to create the export file.  Please check the details and try again." = "嘗試建立匯出檔案時發生了未處理的錯誤。請檢查詳細資訊並重試。";
 
-
-/* analyze selected items menu item */
-
-/* analyze table menu item */
-
-
 /* change table type informative message */
 "Are you sure you want to change this table's type to %@?\n\nPlease be aware that changing a table's type has the potential to cause the loss of some or all of its data. This action cannot be undone." = "確定要將該資料表的類型改為 %@ 嗎？\n\n請注意改變資料表類型可能會導致部分或全部資料遺失。您無法復原該動作。";
 
 /* clear global history list informative message */
 "Are you sure you want to clear the global history list? This action cannot be undone." = "確定要清空全域歷史記錄嗎？您無法復原該動作。";
-
-/* clear history list for %@ informative message */
 
 /* truncate tables informative message */
 "Are you sure you want to delete ALL records in the selected tables? This operation cannot be undone." = "確定要刪除所選中的資料表中的 *** 所有 *** 記錄嗎？您無法復原該動作。";
@@ -776,20 +582,14 @@
 /* truncate table informative message */
 "Are you sure you want to delete ALL records in the table '%@'? This operation cannot be undone." = "確定要刪除「%@」資料表中的 *** 所有 *** 記錄嗎？您無法復原該動作。";
 
-/* delete all rows informative message */
-
 /* delete table/view informative message */
 "Are you sure you want to delete the %@ '%@'? This operation cannot be undone." = "確定要刪除 %1$@「%2$@」嗎？您無法復原該動作。";
 
 /* delete database informative message */
 "Are you sure you want to delete the database '%@'? This operation cannot be undone." = "確定要刪除資料庫「%@」嗎？您無法復原該動作。";
 
-/* delete database informative message */
-
 /* delete field informative message */
 "Are you sure you want to delete the field '%@'? This action cannot be undone." = "確定要刪除欄位「%@」嗎？您無法復原該動作。";
-
-/* delete database informative message */
 
 /* delete index informative message */
 "Are you sure you want to delete the index '%@'? This action cannot be undone." = "確定要刪除索引「%@」嗎？您無法復原該動作。";
@@ -802,10 +602,6 @@
 
 /* delete selected row informative message */
 "Are you sure you want to delete the selected row from this table? This action cannot be undone." = "確定要從該資料表中刪除所選資料列嗎？您無法復原該動作。";
-
-/* kill connection informative message */
-
-/* kill query informative message */
 
 /* Bundle Editor : Remove-Bundle: remove dialog message */
 "Are you sure you want to move the selected Bundle to the Trash and remove them respectively?" = "確定要將所選擴充包移至廢紙簍並刪除嗎？";
@@ -828,27 +624,11 @@
 /* Encoding autodetect menu item */
 "Autodetect" = "自動檢測";
 
-/* Preferences : General : Automatically check for updates checkbox */
-"Automatically check for updates" = "自動檢查更新";
-
-/* analytics consent dialog message */
-
-/* analytics consent deny button */
-
-/* analytics consent dialog title */
-
-/* analytics consent allow button */
-
-/* analytics consent privacy policy button */
-
 /* Privacy link in the About window */
 "Privacy Policy" = "隱私權政策";
 
 /* Opens the license and third-party notices in the About window */
 "License" = "授權條款";
-
-/* Preferences : General : analytics and crash reporting checkbox */
-"Share usage analytics and crash reports with developers" = "與開發人員分享使用分析與當機報告";
 
 /* background label for color table (Prefs > Editor) */
 "Background" = "背景";
@@ -858,8 +638,6 @@
 
 /* bash error */
 "BASH Error" = "BASH 錯誤";
-
-/* toolbar item label for switching to the Table Content tab */
 
 /* build label */
 "build" = "建置";
@@ -879,26 +657,14 @@
 /* Bundle Editor : Outline View : 'BUNDLES' item */
 "BUNDLES" = "擴充包";
 
-/* Bundle Editor : Outline View : Menu Category item : tooltip */
-
 /* bundles installation error */
 "Bundles Installation Error" = "擴充包安裝錯誤";
 
 /* bzip2 compression export summary - within a sentence */
 "bzip2 compression" = "bzip2 壓縮演算法";
 
-/* description of geometry */
-"Can store a single spatial value of types POINT, LINESTRING or POLYGON. Spatial support in SQLite is based on the OpenGIS Geometry Model." = "一個空間內的 POINT，LINESTRING 或 POLYGON 物件。空間支援基於 OpenGIS 幾何模型。";
-
-/* Bundle Editor : Remove-Bundle: cancel button
- cancel
- cancel button
- Open Files : Bundle : Already-Installed : Cancel button
- Preferences : Network : Custom SSH client : warning dialog : cancel button
- shutdown server : confirmation dialog : cancel button */
+/* Button that cancels a dialog or an operation in progress. */
 "Cancel" = "取消";
-
-/* sql import : charset error alert : cancel button */
 
 /* cancelling task status message */
 "Cancelling..." = "正在取消…";
@@ -918,8 +684,6 @@
 /* change table type message */
 "Change table type" = "更改資料表類型";
 
-/* unsaved changes informative message */
-
 /* quitting app informal alert title */
 "Close the app?" = "要關閉應用程式嗎？";
 
@@ -929,27 +693,11 @@
 /* character set client: %@ */
 "character set client: %@" = "用戶端字元集：%@";
 
-
-
 /* check option: %@ */
 "check option: %@" = "檢查選項：%@";
 
-/* check selected items menu item */
-
-/* check table menu item */
-
-
-
-/* check view menu item */
-
 /* checking field data for editing task description */
 "Checking field data for editing..." = "正在檢查要編輯的欄位資料…";
-
-
-/* checksum selected items menu item */
-
-/* checksum table menu item */
-
 
 /* menu item for choose db */
 "Choose Database..." = "選擇資料庫...";
@@ -966,8 +714,6 @@
 /* clear global history menu item title */
 "Clear Global History" = "清空全域歷史記錄";
 
-/* clear history for %@ menu title */
-
 /* clear history message */
 "Clear History?" = "是否清空歷史記錄？";
 
@@ -982,10 +728,6 @@
 
 /* Close menu item */
 "Close" = "關閉";
-
-/* close tab context menu item */
-
-/* Close Window menu item */
 
 /* collation label (Navigator) */
 "Collation" = "編碼與排序";
@@ -1011,32 +753,14 @@
 /* Title of action menu item to comment selection */
 "Comment Selection" = "選擇注釋";
 
-/* connect button */
-
-/* Connect via socket button */
-
-/* connection established message */
-
 /* description for connected notification */
 "Connected to %@" = "已連線到 %@";
-
-/* message of panel when connection to db failed */
-
-/* Generic connecting very short status message */
 
 /* window title string indicating that sp is connecting */
 "Connecting…" = "正在連線…";
 
-/* error while reading connection data file */
-
-/* message error while reading connection data file and suggesting to save it under a differnet name */
-
-/* connection failed title */
-
 /* Connection file is encrypted */
 "Connection file is encrypted" = "連線檔案被加密";
-
-/* Connection success very short status message */
 
 /* Console */
 "Console" = "主控台";
@@ -1050,8 +774,7 @@
 /* content filter clause is empty tooltip. */
 "Content Filter clause is empty." = "內容篩選為空。";
 
-/* continue button
- Continue button title */
+/* Button that proceeds after a warning. */
 "Continue" = "繼續";
 
 /* continue to print message */
@@ -1063,43 +786,23 @@
 /* Copy as RTF */
 "Copy as RTF" = "複製為 RTF";
 
-/* copy create func syntax menu item
- Table List : Context Menu : copy CREATE FUNCTION syntax */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Function Syntax" = "複製 CREATE FUNCTION 語法";
 
-/* copy create proc syntax menu item
- Table List : Context Menu : Copy CREATE PROCEDURE syntax
- Table List : Gear Menu : Copy CREATE PROCEDURE syntax */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Procedure Syntax" = "複製 CREATE PROCEDURE 語法";
 
-/* copy create syntaxes menu item
- Table List : Context Menu : Copy CREATE syntax (multiple selection)
- Table List : Gear Menu : Copy CREATE syntax (multiple selection) */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Syntaxes" = "複製 CREATE 語法";
 
-/* copy create table syntax menu item
- Table List : Context Menu : Copy CREATE syntax (single table)
- Table List : Gear Menu : Copy CREATE syntax (single table) */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Table Syntax" = "複製 CREATE TABLE 語法";
 
-/* copy create view syntax menu item
- Table List : Context Menu : Copy CREATE view statement
- Table List : Gear Menu : Copy CREATE view statement */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create View Syntax" = "複製 CREATE VIEW 語法";
-
-/* copy server variable name menu item */
-
-/* copy server variable names menu item */
-
-/* copy server variable value menu item */
-
-/* copy server variable values menu item */
-
 
 /* Error when we can't parse/split file as CSV */
 "Could not parse file as CSV" = "無法將檔案解析為 CSV";
-
-/* message when database selection failed */
 
 /* Alter Database : Query Failed ($1 = sqlite error message) */
 "Couldn't alter database.\nSQLite said: %@" = "無法編輯資料庫。\nSQLite 回應：%@";
@@ -1134,8 +837,6 @@
 /* message of panel when an item cannot be renamed */
 "Couldn't duplicate '%@'.\nSQLite said: %@" = "無法複製「%1$@」。\nSQLite 回應：%2$@";
 
-/* message of panel when flushing privs failed */
-
 /* message of panel when table information cannot be retrieved */
 "Couldn't get create syntax.\nSQLite said: %@" = "無法取得 CREATE 語法。\nSQLite 回應：%@";
 
@@ -1169,11 +870,8 @@
 /* Table Info Section : table create options */
 "create_options: %@" = "建立選項：%@";
 
-/* created: %@
- Table Info Section : time+date table was created at */
+/* Table information. %@ is the creation date and time. */
 "created: %@" = "建立於：%@";
-
-/* description of polygon */
 
 /* Creating table task string */
 "Creating %@..." = "正在建立 %@…";
@@ -1190,36 +888,26 @@
 /* Bundle Editor : Fallback Input source dropdown : 'current word' item */
 "Current Word" = "目前詞語";
 
-/* SSH connection : debug header with user-defined ssh binary */
-
 /* customize file name label */
 "Customize Filename (%@)" = "自訂檔案名（%@）";
 
 /* data access: %@ (%@) */
 "data access: %@ (%@)" = "存取資料：%1$@（%2$@）";
 
-/* Bundle Editor : Scope dropdown : 'data table' item
- data table menu item label */
+/* Data table scope in the bundle editor and bundle menus. */
 "Data Table" = "資料表";
 
 /* Bundle Editor : Outline View : 'Data Table' item : tooltip */
 "Data Table Scope\ncommands will run on the Content and Query data tables" = "資料表範圍\n指令將在內容與查詢的資料表上執行";
 
-/* export filename database token
- export header database label
- export source
- Table Structure : Collation dropdown : 'item is the same as the collation of database' marker
- Table Structure : Encoding dropdown : 'item is database default' marker */
+/* Database label in export headers and filename tokens. */
 "Database" = "資料庫";
 
-/* Bundle Editor : Scope=Data-Table : Trigger dropdown : 'database changed' item
- Bundle Editor : Scope=General : Trigger dropdown : 'database changed' item */
+/* Bundle trigger that runs when the database selection changes. */
 "Database changed" = "資料庫編輯";
 
 /* message of panel when no db name is given */
 "Database must have a name." = "資料庫需要名稱。";
-
-/* databsse rename unsupported message */
 
 /* export filename date token */
 "Date" = "日期";
@@ -1227,17 +915,10 @@
 /* export filename date token */
 "Day" = "日";
 
-/* Add Table Sheet : Collation : Default (unknown)
- Collation Dropdown : Default (unknown)
- default label
- Table Structure : Collation dropdown : 'item is the same as the default collation of the row's charset' marker */
+/* Default selection in a settings menu, including the collation menu. */
 "Default" = "預設值";
 
-/* Add Table : Collation : Default ($1 = collation name)
- Charset Dropdown : Default item ($1 = charset name)
- Collation Dropdown : Default ($1 = collation name)
- Collation Dropdown : Default collation for given charset ($1 = collation name)
- New Table Sheet : Table Engine Dropdown : Default */
+/* Default option in a database settings menu. %@ names the default value. */
 "Default (%@)" = "預設值（%@）";
 
 /* default bundles update */
@@ -1255,9 +936,6 @@
 /* definer: %@ */
 "definer: %@" = "定義者：%@";
 
-/* description of enum */
-"Defines a list of members, of which every field can use at most one. Values are sorted by their index number (starting at 0 for the first member)." = "定義一系列物件，每個欄位最多可以使用一個。內容將根據其索引排序，以 0 為第一個成員。";
-
 /* delete button */
 "Delete" = "刪除";
 
@@ -1270,8 +948,6 @@
 /* delete database message */
 "Delete database '%@'?" = "是否刪除資料庫「%@」？";
 
-/* delete database message */
-
 /* delete field message */
 "Delete field '%@'?" = "是否刪除欄位「%@」？";
 
@@ -1280,8 +956,6 @@
 
 /* delete functions menu title */
 "Delete Functions" = "刪除函數";
-
-/* delete database message */
 
 /* delete index message */
 "Delete index '%@'?" = "是否刪除索引「%@」？";
@@ -1322,12 +996,8 @@
 /* delete views menu title */
 "Delete Views" = "刪除檢視表";
 
-/* Preferences : Network : SSL Chiper suites : List seperator */
-
 /* discard changes button */
 "Discard changes" = "放棄更改";
-
-/* description for disconnected notification */
 
 /* do update operator tooltip */
 "Do UPDATE where field contents match" = "欄位內容符合時執行 UPDATE 指令";
@@ -1338,15 +1008,11 @@
 /* message of panel asking for confirmation for inserting large text from dragging action */
 "Do you really want to proceed with %@ of data?" = "確定要執行 %@ 資料嗎？";
 
-/* shutdown server : confirmation dialog : title */
-
 /* Document query favorite scope */
 "Document" = "文件";
 
 /* dtd identifier label (Navigator) */
 "DTD Identifier" = "DTD 標識符";
-
-
 
 /* text showing that app is writing dump */
 "Dumping..." = "正在傾印（Dump）…";
@@ -1357,27 +1023,20 @@
 /* duplicate func menu title */
 "Duplicate Function..." = "複製函數…";
 
-/* duplicate host message */
-
 /* duplicate proc menu title */
 "Duplicate Procedure..." = "複製預存程式…";
 
 /* duplicate table menu title */
 "Duplicate Table..." = "複製資料表…";
 
-/* duplicate user message */
-
 /* duplicate view menu title */
 "Duplicate View..." = "複製檢視表…";
-
 
 /* edit filter */
 "Edit Filters…" = "編輯篩選…";
 
 /* Edit row button */
 "Edit row" = "編輯資料列";
-
-/* toolbar item label for switching to the Table Structure tab */
 
 /* edit theme list label */
 "Edit Theme List…" = "編輯主題列表…";
@@ -1387,8 +1046,6 @@
 
 /* empty query message */
 "Empty query" = "空查詢";
-
-/* SQLite search language code - eg in http://search.sqlite.com/search?q=select&site=refman-50&lr=lang_en */
 
 /* encoding label (Navigator) */
 "Encoding" = "文字編碼";
@@ -1405,16 +1062,10 @@
 /* Missing query favorite name alert message */
 "Enter a query name or choose a favorite to replace." = "輸入查詢名稱，或選擇要取代的收藏。";
 
-/* enter connection details label */
-
-/* SSH key password prompt */
-
-/* Bundle Editor : Fallback Input source dropdown : 'entire content' item
- Bundle Editor : Scope=Field : Input source dropdown: 'entire content' item */
+/* Bundle input source that uses the entire field contents. */
 "Entire Content" = "所有內容";
 
-/* Bundle Editor : Copy-Command-Error : error dialog title
- error */
+/* Generic error dialog title. */
 "Error" = "錯誤";
 
 /* error adding field message */
@@ -1426,15 +1077,11 @@
 /* error adding new table message */
 "Error adding new table" = "新增新資料表時發生錯誤";
 
-
 /* error changing field message */
 "Error changing field" = "編輯欄位時發生錯誤";
 
 /* error changing table collation message */
 "Error changing table collation" = "更改資料表編碼與排序時發生錯誤";
-
-/* error changing table comment message */
-"Error changing table comment" = "編輯資料表注釋時發生錯誤";
 
 /* error changing table encoding message */
 "Error changing table encoding" = "更改資料表文字編碼時發生錯誤";
@@ -1448,12 +1095,8 @@
 /* error for bash command ($1), $2=message */
 "Error for “%1$@”:\n%2$@" = "「%1$@」發生錯誤：\n%2$@";
 
-
 /* error occurred */
 "error occurred" = "發生錯誤";
-
-/* error reading import file */
-
 
 /* error retrieving table information message */
 "Error retrieving table information" = "取得資料表資訊時發生錯誤";
@@ -1463,9 +1106,6 @@
 
 /* error truncating table message */
 "Error truncating table" = "清空資料表時發生錯誤";
-
-
-
 
 /* error while converting color scheme data */
 "Error while converting color scheme data" = "轉換配色方案資料時發生錯誤";
@@ -1494,21 +1134,14 @@
 /* error while fetching the optimized field type message */
 "Error while fetching the optimized field type" = "取得最優欄位類型時發生錯誤";
 
-
 /* error while importing table message */
 "Error while importing table" = "匯入資料表時發生錯誤";
 
-/* Open Files : Bundle : Install-Error : error dialog title
- Open Files : Bundle : UUID : Error dialog title */
+/* Title of the alert when bundle installation fails. */
 "Error while installing Bundle" = "安裝擴充包時發生錯誤";
 
 /* error while installing color theme file */
 "Error while installing color theme file" = "安裝顏色主題檔案時發生錯誤";
-
-/* Bundle Editor : Trash-Bundle(s)-Error : error dialog title
- error while moving %@ to trash
- Open Files : Bundle : Already-Installed : Delete-Old-Error : Could not delete old bundle before installing new version. */
-
 
 /* error while parsing CREATE TABLE syntax */
 "Error while parsing CREATE TABLE syntax" = "解析 CREATE TABLE 語法時發生錯誤";
@@ -1519,16 +1152,11 @@
 /* error while reading data file */
 "Error while reading data file" = "讀取資料檔案時發生錯誤";
 
-
 /* Bundle Editor : Save-Bundle-Error : error dialog title */
 "Error while saving the Bundle." = "儲存擴充包時發生錯誤。";
 
-/* Bundle Editor : Save-and-Close-Error : error dialog title */
-
 /* Errors title */
 "Errors" = "錯誤";
-
-/* Sqlite Help Viewer : Help Topic: Example section title */
 
 /* Bundle Editor : BLOB dropdown : 'exclude BLOB' item */
 "exclude BLOB" = "排除 BLOB 檔案";
@@ -1547,8 +1175,6 @@
 
 /* status text when the user runs EXPLAIN against a non-SELECT/WITH or multi-statement query */
 "EXPLAIN is only supported for a single SELECT or WITH statement." = "EXPLAIN 僅支援單一 SELECT 或 WITH 陳述式。";
-
-/* export selected favorites menu item */
 
 /* text showing that the application is importing a supplied format */
 "Exporting %@" = "正在匯出 %@";
@@ -1580,10 +1206,6 @@
 /* favorites label */
 "Favorites" = "最愛";
 
-/* favorites export error message */
-
-/* favorites import error message */
-
 /* export label showing that the app is fetching data */
 "Fetching data..." = "正在取得資料…";
 
@@ -1592,11 +1214,6 @@
 
 /* fetching database structure in progress */
 "fetching database structure in progress" = "正在取得資料庫結構";
-
-/* fetching table data for completion in progress message */
-"fetching table data…" = "正在取得資料表的資料…";
-
-/* popup menuitem for field (showing only if disabled) */
 
 /* Field */
 "Field" = "欄位";
@@ -1613,8 +1230,6 @@
 /* Table Content result editing error - could not identify original row */
 "Field is not editable. No matching record found.\nReload table, check the encoding, or try to add\na primary key field or more fields\nin the view declaration of '%@' to identify\nfield origin unambiguously." = "不能編輯欄位，因為找不到對應的紀錄。\n請重新載入資料表、檢查文字編碼，或嘗試在「%@」的檢視表宣告中增加主鍵或其他欄位，以唯一確定欄位來源。";
 
-/* error while reading data file */
-
 /* File read error title (Import Dialog) */
 "File read error" = "檔案讀取錯誤";
 
@@ -1630,8 +1245,6 @@
 /* filter tables menu item */
 "Filter Tables" = "篩選資料表";
 
-/* export source */
-
 /* filtering failed. please try again. tooltip */
 "Filtering failed. Please try again." = "篩選失敗，請重試。";
 
@@ -1643,16 +1256,6 @@
 
 /* description for finished importing notification */
 "Finished importing %@" = "已匯入 %@";
-
-
-/* flush selected items menu item */
-
-/* flush table menu item */
-
-
-/* flush view menu item */
-
-/* title of panel when successfully flushed privs */
 
 /* For BIT fields only “1” or “0” are allowed. */
 "For BIT fields only “1” or “0” are allowed." = "BIT 欄位只允許 1 和 0 兩種值。";
@@ -1669,9 +1272,7 @@
 /* functions */
 "functions" = "函數";
 
-/* Bundle Editor : Scope dropdown : 'general' item
- general menu item label
- general preference pane name */
+/* General preferences pane or general bundle scope. */
 "General" = "一般";
 
 /* general preference pane tooltip */
@@ -1686,21 +1287,14 @@
 /* export header generation time label */
 "Generation Time" = "產生時間";
 
-/* connection view : get server public key checkbox */
-
-/* Content Filter Manager : Filter Entry List: 'Global' Header
- Query Favorites : List : Section Heading : global query favorites */
+/* Section for content filters or query favorites shared by all databases. */
 "Global" = "全域";
 
 /* Query Favorites : List : Section Heading : global : tooltip */
 "Globally stored favorites" = "最愛 - 全域";
 
-/* Preferences : Notifications : status text : notification setup */
-
 /* Gzip compression export summary - within a sentence */
 "Gzip compression" = "Gzip 壓縮演算法";
-
-/* SQLite Help Viewer : Results list : Page title */
 
 /* hide console */
 "Hide Console" = "隱藏主控台";
@@ -1708,20 +1302,11 @@
 /* hide navigator */
 "Hide Navigator" = "隱藏導航器";
 
-/* hide tab bar */
-
 /* Hide Toolbar menu item */
 "Hide Toolbar" = "隱藏工具列";
 
-/* export filename host token
- export header host label */
+/* Host label in export headers and filename tokens. */
 "Host" = "主機";
-
-/* description of double */
-"IEEE 754 double-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results." = "IEEE 754 確定的雙精度浮點值，其中 M 為最大位數，並可以包含小數點後的 D。注意：許多十進位數會因浮點值喪失精度，若需要確切值請參考 DECIMAL 類型。";
-
-/* description of float */
-"IEEE 754 single-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results." = "IEEE 754 確定的單精度浮點值，其中 M 為最大位數，並可以包含小數點後的 D。注意：許多十進位數會因浮點值喪失精度，若需要確切值請參考 DECIMAL 類型。";
 
 /* ignore button */
 "Ignore" = "忽略";
@@ -1756,8 +1341,6 @@
 /* import field operator tooltip */
 "Import field" = "匯入欄位";
 
-/* import file does not exist message */
-
 /* Export file format cannot be imported warning */
 "Import of the selected data is currently not supported." = "所選的資料目前不支援匯入。";
 
@@ -1788,14 +1371,10 @@
 /* header for blank info pane */
 "INFORMATION" = "資訊";
 
-/* New Table Sheet : Table Collation Dropdown : Default inherited from database
- New Table Sheet : Table Encoding Dropdown : Default inherited from database */
-
 /* initializing export label */
 "Initializing..." = "正在初始化…";
 
-/* Bundle Editor : Scope dropdown : 'input field' item
- input field menu item label */
+/* Input field scope in the bundle editor and bundle menus. */
 "Input Field" = "輸入欄位";
 
 /* input field  doesn't support insertion of snippets. */
@@ -1819,18 +1398,8 @@
 /* Open Files : Bundle : Already-Installed : 'Update Bundle' question dialog title */
 "Installing Bundle" = "正在安裝擴充包";
 
-/* insufficient details message */
-
-/* insufficient details informative message */
-
-/* insufficient SSH tunnel details informative message */
-
-/* insufficient details informative message */
-
 /* Interpret data as: */
 "Interpret data as:" = "將資料讀取為：";
-
-/* Invalid database very short status message */
 
 /* export : import settings : file error title */
 "Invalid file supplied!" = "提供的檔案無效！";
@@ -1853,28 +1422,38 @@
 /* javascript exception */
 "JavaScript Exception" = "JavaScript 異常";
 
-/* javascript parsing error */
-
 /* key label (Navigator) */
-"Key" = "值";
+"Key" = "鍵";
+
+/* SQLite integer column type help */
+"Integer affinity. Only INTEGER PRIMARY KEY can alias the rowid." = "整數親和性。只有 INTEGER PRIMARY KEY 可以作為 rowid 的別名。";
+
+/* SQLite text column type help */
+"Text affinity. Numeric values are converted to text." = "文字親和性。數值會轉換為文字。";
+
+/* SQLite real column type help */
+"Real affinity. Numeric values are read as floating-point numbers." = "實數親和性。數值以浮點數讀取。";
+
+/* SQLite blob column type help */
+"Blob affinity. Values retain their storage class. A STRICT BLOB column accepts binary data." = "BLOB 親和性。值保留其儲存類別。STRICT 表的 BLOB 欄位接受二進位資料。";
+
+/* SQLite numeric column type help */
+"Numeric affinity. Numeric text is converted to an integer or a real number when possible." = "數值親和性。可轉換的數字文字會儲存為整數或實數。";
+
+/* SQLite strict ANY column type help */
+"In a STRICT table, ANY preserves each value and its storage class." = "在 STRICT 表中，ANY 保留每個值及其儲存類別。";
+
+/* Table structure column header and column visibility menu */
+"Column index" = "索引";
 
 /* keyword label for color table (Prefs > Editor) */
 "Keyword" = "關鍵字";
-
-/* kill button */
-
-/* kill connection message */
-
-/* kill query message */
 
 /* Last Error Message */
 "Last Error Message" = "上一筆錯誤資訊";
 
 /* Last Used entry in favorites menu */
 "Last Used" = "最近使用";
-
-/* range for json type */
-"Limited to @@max_allowed_packet" = "上限為 @@max_allowed_packet";
 
 /* Loading table task string */
 "Loading %@..." = "正在載入 %@…";
@@ -1897,33 +1476,6 @@
 /* Low memory export summary */
 "Low memory" = "記憶體不足";
 
-/* range of decimal */
-"M (precision): Up to 65 digits\nD (scale): 0 to 30 digits" = "M（精確度）：高達 65 位\nD（指數）：0 至 30 位";
-
-/* range for blob type
- range for varbinary type */
-"M: %@ to %@ bytes" = "M：%1$@ 至 %2$@ 位元組";
-
-/* range for text type
- range for varchar type */
-"M: %@ to %@ characters" = "M：%1$@ 至 %2$@ 個字元";
-
-/* range for longtext type */
-"M: %@ to %@ characters (4 GiB)" = "M：%1$@ 至 %2$@ 個字元（4 GiB）";
-
-/* range for binary type */
-"M: 0 to 255 bytes" = "M：0 至 255 位元組";
-
-/* range for char type */
-"M: 0 to 255 characters" = "M：0 至 255 個字元";
-
-/* range for bit type */
-"M: 1 (default) to 64" = "M：1（預設值）至 64";
-
-/* connection view : ssl : key file picker : wrong format error description */
-
-/* connection view : ssl : client cert picker : wrong format error description */
-
 /* match field menu item */
 "Match Field" = "符合欄位";
 
@@ -1942,18 +1494,11 @@
 /* Maximum text length is set to %llu. Inserted text was truncated. */
 "Maximum text length is set to %llu. Inserted text was truncated." = "由於文字長度上限為 %llu，插入的文字已被截斷。";
 
-/* message column title */
-"Message" = "資訊";
-
-/* mgtemplateengine error */
-
 /* export filename date token */
 "Month" = "月";
 
 /* multiple selection */
 "multiple selection" = "多重選擇";
-
-/* SQLite connecting very short status message */
 
 /* sqlite 8.4 invalid auto increment title */
 "AUTO_INCREMENT is unavailable" = "AUTO_INCREMENT 無法使用";
@@ -1961,30 +1506,11 @@
 /* sqlite error message */
 "SQLite Error" = "SQLite 錯誤";
 
-/* sqlite help */
-
-/* SQLite Help for Selection */
-
-/* SQLite Help for Word */
-
-/* sqlite help categories */
-
-/* sqlite 8.4 invalid auto increment message */
-
-/* sqlite said message */
-"SQLite said:" = "SQLite 回應：";
-
-/* shutdown server : error dialog : message */
-
 /* message of panel when error while adding row to db */
 "SQLite said:\n\n%@" = "SQLite 回應：\n\n%@";
 
 /* Preferences : Themes : Initial filename for 'Export' */
 "MyTheme" = "MyTheme";
-
-/* network preference pane name */
-
-/* network preference pane tooltip */
 
 /* file preference pane name */
 "Files" = "檔案";
@@ -2003,8 +1529,6 @@
 
 /* Content Filter Manager : Initial name for new filter */
 "New Filter" = "未命名篩選";
-
-/* new folder placeholder name */
 
 /* Bundle Editor : Default name for a new bundle in the menu */
 "New Name" = "新名稱";
@@ -2039,8 +1563,6 @@
 /* no item found message */
 "No item found" = "找不到項目";
 
-/* SSH tunnel could not be created because no local port could be allocated */
-
 /* header for no matches in filtered list */
 "NO MATCHES" = "沒有符合項";
 
@@ -2050,20 +1572,7 @@
 /* error that no query favorites found */
 "No query favorites found." = "未找到最愛查詢";
 
-/* Sqlite Help Viewer : Search : No results */
-
-/* Bundle Editor : Fallback Input source dropdown : 'none' item
- Bundle Editor : Scope=? : ? dropdown: 'None' item
- Bundle Editor : Scope=Data-Table : Input source dropdown: 'none' item
- Bundle Editor : Scope=Data-Table : Output dropdown : 'none' item
- Bundle Editor : Scope=Data-Table : Trigger dropdown : 'none' item
- Bundle Editor : Scope=Field : Input source dropdown: 'None' item
- Bundle Editor : Scope=Field : Output dropdown : 'none' item
- Bundle Editor : Scope=Field : Trigger dropdown : 'none' item
- Bundle Editor : Scope=General : Input source dropdown: 'None' item
- Bundle Editor : Scope=General : Output dropdown : 'none' item
- Bundle Editor : Scope=General : Trigger dropdown : 'none' item
- compression: none */
+/* Menu option for no bundle input, output or trigger, or no export compression. */
 "None" = "無";
 
 /* not available label */
@@ -2075,20 +1584,10 @@
 /* numeric label for color table (Prefs > Editor) */
 "Numeric" = "數字值";
 
-/* Bundle Editor : Copy-Command-Error : OK button
- Bundle Editor : Save-and-Close-Error : OK button
- Bundle Editor : Save-Bundle-Error : OK button
- Bundle Editor : Trash-Bundle(s)-Error : OK button
- OK
- OK button
- Open Files : Bundle : Already-Installed : Delete-Old-Error : OK button
- Open Files : Bundle : Install-Error : OK button
- Open Files : Bundle : UUID : OK button
- Preferences : Network : Custom SSH client : warning dialog : accept button */
 /* table Content : rule filter editor : AND/OR popup : combine with OR */
 "OR (any condition)" = "OR（任一條件）";
 
-/* table Content : rule filter editor : AND/OR popup and group rows : combine with OR */
+/* Alternative between conditions in the bundle editor. */
 "OR" = "OR";
 
 "OK" = "好";
@@ -2102,48 +1601,29 @@
 /* Only one dragged item allowed. */
 "Only one dragged item allowed." = "每次只允許拖曳一個項目。";
 
-
-/* open function in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Function in New Tab" = "在新分頁中打開函數";
 
-/* Table List : Context Menu : duplicate connection to new window
- Table List : Gear Menu : duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Function in New Window" = "在新視窗中打開函數";
 
-/* open connection in new tab context menu item */
-
-/* menu item open in new window */
-
-/* open procedure in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Procedure in New Tab" = "在新分頁中打開預存程式";
 
-/* Table List : Context Menu : duplicate connection to new window
- Table List : Gear Menu : duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Procedure in New Window" = "在新視窗中打開預存程式";
 
-/* open table in new tab title
- open table in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Table in New Tab" = "在新分頁中打開資料表";
 
-/* Table List : Context Menu : Duplicate connection to new window
- Table List : Gear Menu : Duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Table in New Window" = "在新視窗中打開資料表";
 
-/* open view in new tab title
- open view in new table title */
+/* Table list menu command that opens the selected object. */
 "Open View in New Tab" = "在新分頁中打開檢視表";
 
-/* Tables List : Context Menu : Duplicate connection to new window
- Tables List : Gear Menu : Duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open View in New Window" = "在新視窗中打開檢視表";
-
-/* menu item open %@ in new window */
-
-
-/* optimize selected items menu item */
-
-/* optimize table menu item */
-
 
 /* Optimized type for field %@ */
 "Optimized type for field '%@'" = "已為欄位「%@」最佳化類型";
@@ -2154,14 +1634,8 @@
 /* Query favorite replacement picker label */
 "Or replace an existing favorite:" = "或取代現有收藏：";
 
-/* Passed parameter couldn't be interpreted. Only string or array (with 2 elements) are allowed. */
-
 /* Permission Denied */
 "Permission Denied" = "權限不足";
-
-/* please choose a favorite connection view label */
-
-/* message of panel when ssh details are incomplete */
 
 /* Please enter the password */
 "Please enter the password for ‘%@’:" = "請輸入「%@」的密碼：";
@@ -2199,16 +1673,13 @@
 /* Query cancelled error */
 "Query cancelled." = "查詢已取消。";
 
-/* Query cancel by resetting connection error */
-
 /* query editor preference pane name */
 "Query Editor" = "查詢編輯器";
 
 /* query editor preference pane tooltip */
 "Query Editor Preferences" = "查詢編輯器偏好設定";
 
-/* query logging currently disabled label
- query logging disabled label */
+/* Status message in the query console. */
 "Query logging is currently disabled" = "查詢記錄已被停用";
 
 /* Query favorite save sheet name label */
@@ -2217,41 +1688,11 @@
 /* query result print heading */
 "Query Result" = "查詢結果";
 
-/* export source */
-
 /* Query Status */
 "Query Status" = "查詢狀態";
 
-/* table status : row count query failed : error title */
-"Querying row count failed" = "資料列數查詢失敗";
-
-/* Quick connect item label */
-
 /* quote label for color table (Prefs > Editor) */
 "Quote" = "引用";
-
-/* databsse rename unsupported informative message */
-
-/* range for serial type */
-"Range: %@ to %@" = "範圍：%1$@ 至 %2$@";
-
-/* range for time type */
-"Range: -838:59:59.0 to 838:59:59.0\nF (precision): 0 (1s) to 6 (1µs)" = "範圍：-838:59:59.0 至 838:59:59.0\nF（精確度）：0（1s）至 6（1µs）";
-
-/* range for year type */
-"Range: 0000, 1901 to 2155" = "範圍：1901 至 2155，或 0000";
-
-/* range for set type */
-"Range: 1 to 64 members\n1, 2, 3, 4 or 8 bytes storage" = "範圍：1 至 64 個成員\n1, 2, 3, 4 或 8 位元組的儲存單位";
-
-/* range for datetime type */
-"Range: 1000-01-01 00:00:00.0 to 9999-12-31 23:59:59.999999\nF (precision): 0 (1s) to 6 (1µs)" = "範圍：1000-01-01 00:00:00.0 至 9999-12-31 23:59:59.999999\nF（精確度）：0（1s）至 6（1µs）";
-
-/* range for date type */
-"Range: 1000-01-01 to 9999-12-31" = "範圍：1000-01-01 至 9999-12-31";
-
-/* range for timestamp type */
-"Range: 1970-01-01 00:00:01.0 to 2038-01-19 03:14:07.999999\nF (precision): 0 (1s) to 6 (1µs)" = "範圍：1970-01-01 00:00:01.0 至 2038-01-19 03:14:07.999999\nF（精確度）：0（1s）至 6（1µs）";
 
 /* text showing that app is reading dump */
 "Reading..." = "正在讀取…";
@@ -2271,8 +1712,7 @@
 /* remote error */
 "Remote Error" = "遠端端發生錯誤";
 
-/* Bundle Editor : Remove-Bundle: remove button
- remove button */
+/* Button for removing the selected item. */
 "Remove" = "移除";
 
 /* remove all button */
@@ -2296,7 +1736,6 @@
 /* removing index task status message */
 "Removing index..." = "正在移除索引…";
 
-
 /* rename func menu title */
 "Rename Function..." = "重新命名函數…";
 
@@ -2305,12 +1744,6 @@
 
 /* rename table menu title */
 "Rename Table..." = "重新命名資料表…";
-
-
-/* repair selected items menu item */
-
-/* repair table menu item */
-
 
 /* Replace button */
 "Replace" = "取代";
@@ -2321,43 +1754,8 @@
 /* Bundle Editor : Scope=Field : Output dropdown : 'replace selection' item */
 "Replace Selection" = "取代所選項目";
 
-/* description of year */
-"Represents a 4 digit year value, stored as 1 byte. Invalid values are converted to 0000 and two digit values 0 to 69 will be converted to years 2000 to 2069, resp. values 70 to 99 to years 1970 to 1999.\nThe YEAR(2) type was removed in SQLite 5.7.5." = "資料表示一個四位數的年份，儲存為 1 位元組。無效值會被轉換為 0000，0 至 69 依次轉換為 2000 至 2069，70 至 99 則轉換為 1970 至 1999。\nYEAR (2) 類型在 SQLite 5.7.5 中被移除。";
-
-/* description of multilinestring */
-"Represents a collection of LineStrings." = "一系列 LineString 的集合。";
-
-/* description of geometrycollection */
-"Represents a collection of objects of any other single- or multi-valued spatial type. The only restriction being, that all objects must share a common coordinate system." = "一系列單元素或多元素的空間類型物件的集合，只需要所有物件共用坐標系即可。";
-
-/* description of multipolygon */
-"Represents a collection of Polygons. The Polygons making up the MultiPolygon must not intersect." = "一系列兩兩不相交的 POLYGON 的集合。";
-
-/* description of multipoint */
-"Represents a set of Points without specifying any kind of relation and/or order between them." = "一系列 POINT 的集合，不包含它們之間的關聯或先後順序。";
-
-/* description of point */
-"Represents a single location in coordinate space using X and Y coordinates. The point is zero-dimensional." = "用 X 與 Y 坐標表示坐標平面上的一個點，點本身為零維。";
-
-/* description of linestring */
-"Represents an ordered set of coordinates where each consecutive pair of two points is connected by a straight line." = "一系列坐標的有序集合，由各點按順序連線確定形狀。";
-
-/* connection view : get server public key help */
-
 /* required placeholder string */
 "required" = "必填項";
-
-/* description of smallint */
-"Requires 2 bytes storage space. M is the optional display width and does not affect the possible value range." = "需要 2 位元組儲存空間。M 是可選的顯示寬度，不影響表示值的範圍。";
-
-/* description of mediumint */
-"Requires 3 bytes storage space. M is the optional display width and does not affect the possible value range." = "需要 3 位元組儲存空間。M 是可選的顯示寬度，不影響表示值的範圍。";
-
-/* description of int */
-"Requires 4 bytes storage space. M is the optional display width and does not affect the possible value range. INTEGER is an alias to this type." = "需要 4 位元組儲存空間。M 是可選的顯示寬度，不影響表示值的範圍。別名為 INTEGER。";
-
-/* description of bigint */
-"Requires 8 bytes storage space. M is the optional display width and does not affect the possible value range. Note: Arithmetic operations might fail for large numbers." = "需要 8 位元組儲存空間。M 是可選的顯示寬度，不影響表示值的範圍。注意，對較大的數的代數運算可能發生錯誤。";
 
 /* reset auto_increment after deletion of all rows message */
 "Reset AUTO_INCREMENT after deletion\n(only for Delete ALL ROWS IN TABLE)?" = "是否在刪除操作後重設 AUTO_INCREMENT\n(僅在 Delete ALL ROWS IN TABLE 之後)?";
@@ -2410,8 +1808,6 @@
 /* Title of action menu item to run current query in custom query view */
 "Run Current Query" = "執行目前查詢";
 
-/* toolbar item label for switching to the Run Query tab */
-
 /* Title of button to run query just before text caret in custom query view */
 "Run Previous" = "執行上一筆查詢";
 
@@ -2433,7 +1829,7 @@
 /* Running single query string */
 "Running query..." = "正在執行查詢…";
 
-/* Save trigger button label */
+/* Button for saving edits or a query favorite. */
 "Save" = "儲存";
 
 /* Save All to Favorites */
@@ -2475,18 +1871,11 @@
 /* schema path header for completion tooltip */
 "Schema path:" = "方案位置：";
 
-/* Search in SQLite Documentation */
-
-/* Search in SQLite Help */
-
 /* Select Active Query */
 "Select Active Query" = "選擇目前查詢";
 
 /* toolbar item for selecting a db */
 "Select Database" = "選擇資料庫";
-
-/* selected items */
-"selected items" = "所選項目";
 
 /* invalid auto increment fallback field type */
 "selected" = "已選取";
@@ -2509,40 +1898,25 @@
 /* table structure : indexes : delete index : no columns error : description */
 "RowPen could not find any columns belonging to this index. Maybe it has been removed already?" = "RowPen 找不到該索引對應的任何欄位。請檢查索引是否存在。";
 
-/* Preferences : Network : Custom SSH client : warning dialog message */
-
 /* rowpen URL scheme command not supported. */
 "rowpen URL scheme command not supported." = "不支援 Sequal Ace 的 URL SCHEME 指令。";
 
 /* rowpen url Scheme Error */
 "rowpen URL Scheme Error" = "Sequal Ace 的 URL SCHEME 指令錯誤";
 
-/* Table Structure : Collation dropdown : 'item is the same as the collation of server' marker
- Table Structure : Encoding dropdown : 'item is server default' marker */
-"Server" = "伺服器";
-
-/* Add Database : Charset dropdown : default item ($1 = charset name)
- Add Database : Collation dropdown : default item ($1 = collation name) */
+/* Default option in the Add Database sheet. %@ names the character set or collation. */
 "Server Default (%@)" = "伺服器預設值（%@）";
-
-/* server processes window title (var = hostname) */
 
 /* Initial filename for 'Save session' file */
 "Session" = "工作階段";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as html' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as html' item
- Bundle Editor : Scope=General : Output dropdown : 'show as html' item */
+/* Output format for a command in the bundle editor. */
 "Show as HTML" = "顯示為 HTML";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as html tooltip' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as html tooltip' item
- Bundle Editor : Scope=General : Output dropdown : 'show as html tooltip' item */
+/* Output format for a command in the bundle editor. */
 "Show as HTML Tooltip" = "顯示為 HTML 懸浮文字";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as text tooltip' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as text tooltip' item
- Bundle Editor : Scope=General : Output dropdown : 'show as text tooltip' item */
+/* Output format for a command in the bundle editor. */
 "Show as Text Tooltip" = "顯示為純懸浮文字";
 
 /* show console */
@@ -2563,29 +1937,14 @@
 /* show create view syntax menu item */
 "Show Create View Syntax..." = "顯示 CREATE VIEW 語法…";
 
-/* Show detail button */
-
-/* SQLite Help Viewer : Results list : Link tooltip */
-
 /* show navigator */
 "Show Navigator" = "顯示導航器";
-
-/* show tab bar */
 
 /* tooltip for toolbar item for show console */
 "Show the console which shows all SQLite commands performed by RowPen" = "顯示主控台內 RowPen 執行的 SQLite 指令的紀錄";
 
 /* Show Toolbar menu item */
 "Show Toolbar" = "顯示工具列";
-
-/* filtered item count */
-
-/* shutdown server : confirmation dialog : shutdown button */
-
-/* shutdown server : error dialog : title */
-
-/* range of integer types */
-"Signed: %@ to %@\nUnsigned: %@ to %@" = "有符號整數：%1$@ 至 %2$@\n無符號整數：%3$@ 至 %4$@";
 
 /* Table Info Section : table size on disk */
 "size: %@" = "大小：%@";
@@ -2598,10 +1957,6 @@
 
 /* beta build label */
 "Beta Build" = "Beta 建置";
-
-/* socket connection failed title */
-
-/* socket not found title */
 
 /* Some export folders not writable explanatory text */
 "Some of the target export folders are not writable.  Please select a new export location and try again." = "部分匯出目標位置沒有寫入權限。請選擇新的匯出位置並重試。";
@@ -2621,28 +1976,6 @@
 /* Connection Secured via SSL information text */
 "Connection Secured via SSL" = "透過SSL加密安全連線";
 
-/* SSH connected titlebar marker */
-
-/* SSH connecting very short status message */
-
-/* SSH connecting titlebar marker */
-
-/* SSH connection failed title */
-
-/* SSH disconnected titlebar marker */
-
-/* SSH key check error */
-
-/* title when ssh tunnel port forwarding failed */
-
-/* SSL certificate authority file check error */
-
-/* SSL certificate file check error */
-
-/* SSL requested but not used title */
-
-/* SSL key file check error */
-
 /* Standard memory export summary */
 "Standard memory" = "標準記憶體";
 
@@ -2661,29 +1994,8 @@
 /* Stop query string */
 "Stop query" = "停止查詢";
 
-/* description of timestamp */
-
-/* description of datetime */
-"Stores a date and time of day. The representation is YYYY-MM-DD HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00 00:00:00.0. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F." = "儲存日期和時間，以 UNIX 計時原點（1970-01-01 00:00:00）為基點。顯示格式為 YYYY-MM-DD HH:MM:SS[.I*]，其中 I 表示分數秒。該值不受時區設定影響。無效值會被轉換為 0000-00-00 00:00:00.0。SQLite 5.6.4 中加入了精確到微秒（10e-6）的分數秒，以 F 為標誌。";
-
-/* description of date */
-"Stores a date without time information. The representation is YYYY-MM-DD. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00." = "儲存日期而不包含時間，顯示格式為 YYYY-MM-DD。該值不受時區設定影響。無效值會被轉換為 0000-00-00。";
-
-/* description of time */
-"Stores a time of day, duration or time interval. The representation is HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 00:00:00. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F." = "儲存一個時間點或一段時間長度。顯示格式為 HH:MM:SS[.I*]，其中 I 表示分數秒。該值不受時區設定影響。無效值會被轉換為 0000-00-00 00:00:00.0。SQLite 5.6.4 中加入了精確到微秒（10e-6）的分數秒，以 F 為標誌。";
-
 /* toolbar item label for switching to the Table Structure tab */
 "Structure" = "結構";
-
-
-
-
-/* message of panel when successfully flushed privs */
-
-
-
-
-
 
 /* tooltip for toolbar item for switching to the Run Query tab */
 "Switch to the Run Query tab" = "切換到「執行查詢」分頁";
@@ -2697,18 +2009,13 @@
 /* tooltip for toolbar item for switching to the Table Structure tab */
 "Switch to the Table Structure tab" = "切換到「資料表結構」分頁";
 
-/* tooltip for toolbar item for switching to the User Manager tab */
-
 /* description for table syntax copied notification */
 "Syntax for %@ table copied" = "已複製資料表 %@ 的語法";
 
 /* table */
 "table" = "資料表";
 
-/* csv export table heading
- table
- Table Structure : Collation dropdown : 'item is the same as the collation of table' marker
- Table Structure : Encoding dropdown : 'item is table default' marker */
+/* Table heading in CSV exports and marker for inherited table settings. */
 "Table" = "資料表";
 
 /* export label showing that the app is fetching data for a specific table */
@@ -2720,12 +2027,8 @@
 /* export label showing app if writing data for a specific table */
 "Table %lu of %lu (%@): Writing data..." = "%2$lu 張資料表中的 %1$lu（%3$@）：正在寫入資料…";
 
-/* Bundle Editor : Scope=Data-Table : Trigger dropdown : 'table changed' item
- Bundle Editor : Scope=General : Trigger dropdown : 'table changed' item */
+/* Bundle trigger that runs when the table selection changes. */
 "Table changed" = "資料表編輯";
-
-/* table checksum message */
-
 
 /* table content print heading */
 "Table Content" = "資料表內容";
@@ -2778,19 +2081,11 @@
 /* header for table & views list */
 "TABLES & VIEWS" = "資料表與檢視表";
 
-/* Connection test very short status message */
-
-/* SQLite connection test very short status message */
-
-/* SSH testing very short status message */
-
 /* text label for color table (Prefs > Editor) */
 "Text" = "文字";
 
 /* Text is too long. Maximum text length is set to %llu. */
 "Text is too long. Maximum text length is set to %llu." = "文字過長。長度上限為 %llu。";
-
-/* Release notes dialog title thanking user for upgrade */
 
 /* Open Files : Bundle : Install-Error : Destination path already exists error dialog message */
 "The Bundle ‘%@’ already exists." = "包‘%@’已安裝。";
@@ -2809,13 +2104,11 @@
 
 "‘%@’ Bundle contains legacy components" = "擴充包「%@」含有舊版元件";
 
-/* message while reading a spf file which matches non-supported formats. */
-
 /* the color theme ‘%@’ already exists. */
 "The color theme ‘%@’ already exists." = "顏色主題「%@」已存在";
 
 /* table column list mismatch informative message */
-"The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table." = "The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table.";
+"The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table." = "資料表「%@」的資料行清單與伺服器傳回的資料不符，重新載入資料表也無法解決。這通常表示讀取資料表資訊時連線中斷。\n\n請檢查連線，然後重新載入資料表。";
 
 /* the connection is busy. please wait and try again tooltip */
 "The connection is busy. Please wait and try again." = "連線忙，請稍後重試。";
@@ -2838,14 +2131,8 @@
 /* unsaved theme informative message */
 "The current color theme is unsaved. Do you want to proceed without saving it?" = "尚未儲存目前顏色主題，是否在不儲存的情況下繼續？";
 
-/* Short important release note for swap of custom query buttons */
-
 /* the following default bundles were updated:\n%@\nyour modifications were stored as “(user)”. */
 "The following default Bundles were updated:\n%@\nYour modifications were stored as “(user)”." = "以下預設擴充包被更新：\n%@\n您的修改已被儲存為「(user)」";
-
-/* favorites export error informative message */
-
-/* favorites import error informative message */
 
 /* table structure : indexes : delete index : error 1553 : description */
 "The foreign key relationship '%@' has a dependency on index '%@'. This relationship must be removed before the index can be deleted.\n\nAre you sure you want to continue to delete the relationship and the index? This action cannot be undone." = "索引「%2$@」依賴於外鍵關聯「%1$@」，需要移除關聯才能刪除索引。\n\n確定要同時刪除關聯和索引嗎？您無法復原該動作。";
@@ -2862,8 +2149,6 @@
 /* message of panel when no rows have been affected after writing to the db */
 "The row was not written to the SQLite database. You probably haven't changed anything.\nReload the table to be sure that the row exists and use a primary key for your table.\n(This error can be turned off in the preferences.)" = "無法在 SQLite 資料庫中寫入資料列，您可能未改變任何內容。\n請重新載入表格以確保該筆存在併使用了資料表中的一個主鍵。\n（可以透過偏好設定忽略該錯誤。）";
 
-/* export : import settings : file version error description ($1 = is version, $2 = list of supported versions); note: the u00A0 is a non-breaking space, do not add more whitespace. */
-
 /* Query favorite replacement explanation */
 "The selected favorite keeps its name and location." = "已選取的收藏會保留其名稱與位置。";
 
@@ -2876,31 +2161,11 @@
 /* export : import settings : file error description */
 "The selected file is either not a valid SPF file or severely corrupted." = "所選擇的檔案不是一個有效的 SPF 檔案，或者已嚴重損壞。";
 
-/* description of tinyint */
-"The smallest integer type, requires 1 byte storage space. M is the optional display width and does not affect the possible value range." = "最小的整數類型，需要 1 位元組儲存空間。M 是可選的顯示寬度，不影響表示值的範圍。";
-
-/* message of panel when connection to socket failed because optional socket could not be found */
-
 /* sql import : charset error alert : detail message */
 "The SQL file uses utf8mb4 encoding, but your SQLite version only supports the limited utf8 subset.\n\nYou can continue the import, but any non-BMP characters in the SQL file (eg. some typographic and scientific special characters, archaic CJK logograms, emojis) will be unrecoverably lost!" = "該 SQL 檔案使用了 utf8mb4 文字編碼，但您使用的 SQLite 版本只支援其受限的子集 utf8。\n\n您可以繼續匯入，但檔案中的非 BMP 字元（如一些印刷學與科學特殊字元、較早的 CJK 意音文字與 emoji 表情）將會遺失且無法復原！";
 
 /* SQL file open error */
 "The SQL file you selected could not be found or read." = "無法讀取您選擇的 SQL 檔案。";
-
-
-/* Prompt for SSH password when direct fetch failed */
-
-/* SSH tunnel authentication failed message */
-
-/* SSH tunnel unexpectedly closed */
-
-/* SSH tunnel was closed by remote host message */
-
-/* SSH tunnel forwarding port connection refused message */
-
-/* SSH tunnel unable to bind to local port message */
-
-/* SSH tunnel failed or timed out message */
 
 /* message of panel when loading of table failed and presumably due to used filter argument */
 "The table data couldn't be loaded presumably due to used filter clause. \n\nSQLite said: %@" = "無法載入資料表中的資料。這很可能是所使用的篩選參數導致的。\n\nSQLite 回應：%@";
@@ -2940,46 +2205,6 @@
 /* table structure : indexes : delete index : error 1553, no FK found : description */
 "This index cannot be deleted, because it is used by an existing foreign key relationship.\n\nPlease remove the relationship, before trying to remove this index.\n\nSQLite said: %@" = "無法刪除該索引，因為一個現有的外鍵關聯正在使用它。\n\n請先移除該關聯再嘗試刪除該索引。\n\nSQLite 回應：%@";
 
-/* description of serial */
-"This is an alias for BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE." = "這是 BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE 的別名。";
-
-/* description of dec
- description of fixed
- description of numeric */
-"This is an alias for DECIMAL." = "這是 DECIMAL 的別名。";
-
-/* description of double real */
-"This is an alias for DOUBLE, unless REAL_AS_FLOAT is configured." = "這是 DOUBLE 的別名，除非設定了 REAL_AS_FLOAT。";
-
-/* description of double precision */
-"This is an alias for DOUBLE." = "這是 DOUBLE 的別名。";
-
-/* description of bool
- description of boolean */
-"This is an alias for TINYINT(1)." = "這是 TINYINT (1) 的別名。";
-
-/* Table Structure : Collation dropdown : database marker tooltip */
-
-/* Table Structure : Collation dropdown : default marker tooltip */
-
-/* Table Structure : Collation dropdown : table marker tooltip */
-
-/* Table Structure : Collation dropdown : server marker tooltip */
-"This is the default collation of this server." = "這是該伺服器的預設編碼與排序。";
-
-/* Table Structure : Encoding dropdown : database marker tooltip */
-
-/* Table Structure : Encoding dropdown : table marker tooltip */
-
-/* Table Structure : Encoding dropdown : server marker tooltip */
-"This is the default encoding of this server." = "這是該伺服器的預設文字編碼。";
-
-/* user has no hosts informative message */
-
-/* error removing host informative message */
-
-/* shutdown server : confirmation dialog : message */
-
 /* export filename time token */
 "Time" = "時間";
 
@@ -3007,40 +2232,11 @@
 /* add index error message */
 "Unable to add index" = "無法新增索引";
 
-
-
-
-
-/* message of panel when connection to host failed due to access denied error */
-
-/* message of panel when SSH port forwarding failed */
-
-/* message of panel when connection to host failed */
-
-/* message of panel when connection to host failed */
-
-
 /* error deleting index message */
 "Unable to delete index" = "無法刪除索引";
 
 /* error deleting relation message */
 "Unable to delete relation" = "無法刪除關聯";
-
-
-
-/* unable to get list of users message */
-
-/* error killing connection message */
-
-/* error killing query message */
-
-
-
-
-/* error removing host message */
-
-
-
 
 /* message of panel when connection to db failed after selecting from popupbutton */
 "Unable to select database %@.\nPlease check you have the necessary privileges to view the database, and that the database still exists." = "無法選定資料庫 %@。\n請確保您擁有存取資料庫的權限且資料庫仍然存在。";
@@ -3054,38 +2250,14 @@
 /* warning */
 "Unknown file format" = "未知檔案類型";
 
-/* unsaved changes message */
-
 /* unsaved theme message */
 "Unsaved Theme" = "尚未儲存的主題";
-
-/* Preferences : Network : Custom SSH client : warning dialog title */
 
 /* export : import settings : file version error title */
 "Unsupported version for export settings!" = "不支援匯出設定的版本！";
 
-/* Name for an untitled connection */
-
 /* Title of a new RowPen Document */
 "Untitled %ld" = "未命名 %ld";
-
-/* range for mediumblob type */
-"Up to %@ bytes (16 MiB)" = "最多 %@ 位元組（16 MiB）";
-
-/* range for longblob type */
-"Up to %@ bytes (4 GiB)" = "最多 %@ 位元組（4 GiB）";
-
-/* range for mediumtext type */
-"Up to %@ characters (16 MiB)" = "最多 %@ 個字元（16 MiB）";
-
-/* range for enum type */
-"Up to %@ distinct members (<%@ in practice)\n1-2 bytes storage" = "最多 %1$@ 個不同成員（實際使用中 <%2$@）\n1 至 2 位元組儲存空間";
-
-/* range for tinyblob type */
-"Up to 255 bytes" = "最多 255 位元組";
-
-/* range for tinytext type */
-"Up to 255 characters" = "最多 255 個字元";
 
 /* Open Files : Bundle : Already-Installed : Update button */
 "Update" = "更新";
@@ -3108,18 +2280,8 @@
 /* URL scheme command was terminated by user */
 "URL scheme command was terminated by user" = "URL SCHEME 指令被使用者中止";
 
-/* URL scheme command %@ unsupported */
-
-/* Use 127.0.0.1 button */
-
-/* use standard connection button */
-
-/* user has no hosts message */
-
 /* user-defined value */
 "User-defined value" = "使用者定義的變數值";
-
-/* toolbar item label for switching to the User Manager tab */
 
 /* CSV Field Mapping : Table View : Tooltip for fields with NULL value */
 "Value will be imported as SQLite NULL" = "值將被匯入為 SQLite NULL";
@@ -3127,15 +2289,11 @@
 /* variable label for color table (Prefs > Editor) */
 "Variable" = "變數";
 
-/* version */
-
 /* export header version label */
 "Version" = "版本號：";
 
 /* view */
 "view" = "檢視表";
-
-/* Release notes button title */
 
 /* header for view info pane */
 "VIEW INFORMATION" = "檢視表資訊";
@@ -3151,12 +2309,6 @@
 
 /* warning */
 "Warning" = "警告";
-
-/* Short important release note for why password prompts may occur */
-
-/* Important release notes informational text, single change */
-
-/* Important release notes informational text, multiple changes */
 
 /* WHERE clause not valid */
 "WHERE clause not valid" = "WHERE 句段無效";
@@ -3197,30 +2349,14 @@
 /* You cannot delete the last field in a table. Delete the table instead. */
 "You cannot delete the last field in a table. Delete the table instead." = "不能刪除資料表中的最後一個欄位。請刪除整張資料表。";
 
-/* SSL connection requested but not established error detail */
-
 /* Query Favorites : List : Section Heading : current connection document : tooltip (arg is the name of the spf file) */
 "‘%@’ based favorites" = "來自「%@」的最愛";
 
 /* table column header. Read: 'Showing all content filters for fields of type %@' (ContentFilterManager) */
 "‘%@’ Fields Content Filters" = "「%@」欄位的內容篩選";
 
-/* Export file already exists message */
-
-/* Bundle Editor : Outline View : Bundle item : tooltip */
-
-/* Export file creation error title */
-
-/* %@ couldn't be parsed. You can edit the column setup but the column will not be shown in the Content view; please report this issue to the RowPen team using the Help menu item. */
-
-/* connection view : ssl : client cert file picker : wrong format error title */
-
-/* connection view : ssl : key file picker : wrong format error title */
-
 /* text shown when there are App Sandbox Issues */
 "App Sandbox Issue" = "應用程式沙盒錯誤";
-
-/* Stale Bookmarks error title */
 
 /* App Sandbox info link text */
 "App Sandbox Info" = "應用程式沙盒資訊";
@@ -3231,24 +2367,11 @@
 /* error while selecting file message */
 "The selected file is not a valid file.\n\nPlease try again.\n\nClass: %@" = "選取的檔案是無效檔案。\n\n請重試。\n\nClass: %@";
 
-/* known hosts not writable error message */
-
-/* known hosts is invalid message */
-
-/* known hosts contains quote message */
-
-/* SSH Tunnel Debugging menu and window title */
-"SSH Tunnel Debugging Info" = "SSH Tunnel 除錯資訊";
-
-/* Question to user to see if they would like to re-request access */
-
 /* single stale bookmark alert message */
 "RowPen found 1 stale secure bookmark. You can continue launching now, or open Files preferences to refresh or revoke it." = "RowPen 發現 1 個過期的安全書籤。你現在可以繼續啟動，或開啟「檔案」偏好設定來重新整理或撤銷它。";
 
 /* multiple stale bookmarks alert message */
 "RowPen found %d stale secure bookmarks. You can continue launching now, or open Files preferences to refresh or revoke them." = "RowPen 發現 %d 個過期的安全書籤。你現在可以繼續啟動，或開啟「檔案」偏好設定來重新整理或撤銷它們。";
-
-/* Question to user to see if they would like to request access to missing bookmarks */
 
 /* single missing bookmark alert message */
 "RowPen found 1 missing secure bookmark. You can request access now, or cancel and update it later in Files preferences." = "RowPen 發現 1 個遺失的安全書籤。你可以現在要求存取權，或稍後在「檔案」偏好設定中更新它。";
@@ -3256,18 +2379,8 @@
 /* multiple missing bookmarks alert message */
 "RowPen found %d missing secure bookmarks. You can request access now, or cancel and update them later in Files preferences." = "RowPen 發現 %d 個遺失的安全書籤。你可以現在要求存取權，或稍後在「檔案」偏好設定中更新它們。";
 
-/* known hosts advance menu item title */
-
-/* The answer, yes */
-
 /* open files preferences button */
 "Open Files Preferences" = "開啟「檔案」偏好設定";
-
-/* request access button */
-
-/* Shown to remind users of their stale bookmarks */
-
-/* Title for Stale Secure Bookmarks help window */
 
 /* Title for Export Error alert */
 "Export Error" = "匯出錯誤";
@@ -3275,19 +2388,11 @@
 /* Message for Export Error alert */
 "Error while writing to the export file. Could not open file: %@" = "寫入匯出檔案時發生錯誤。無法打開檔案 %@";
 
-/* Message for User window error */
-
-/* Title for User window error */
-
 /* Title for Stale Bookmark file selection dialog */
 "Please re-select the file '%@' in order to restore RowPen's access." = "請重新選擇「%@」以復原 RowPen 的存取權限。";
 
 /* Title for File Preference file selection dialog */
 "Please choose a file or folder to grant RowPen access to." = "請選擇給予 RowPen 存取權限的檔案或資料夾。";
-
-/* Title for Network Preference ssh config file selection dialog */
-
-/* Title for Network Preference ssh known hosts file selection dialog */
 
 /* Message for field editor JSON segment when JSON is invalid */
 "Invalid JSON" = "無效的 JSON";
@@ -3297,10 +2402,6 @@
 
 /* Error message when a bash task fails to start */
 "Couldn't launch task.\nException reason: %@\n ENV length: %lu" = "無法啟動作業。\n錯誤原因：%@\nENV 長度：%lu";
-
-/* Error message title when we failed to create new connection view */
-
-/* New Connection Error informative message */
 
 /* new version is available alert title */
 "A new version is available" = "有可用的新版本";
@@ -3320,23 +2421,11 @@
 /* downloading new version window message */
 "Downloading RowPen - %@" = "正在下載 RowPen - %@";
 
-/* downloading new version time remaining estimate text */
-
 /* downloading new version failure alert title */
 "Download Failed" = "下載失敗";
 
-/* Tool tip for the Show alert when update is available preference on the Notifications pane */
-"Only available for GitHub downloads" = "僅用於 GitHub 下載";
-
 /* Tool tip warning for when the user sets auto-complete delay to zero */
 "WARNING: Setting the auto-complete delay to 0.0 can result in strange output." = "警告：將自動完成的延遲設定為 0.0 可能會導致奇怪的輸出。";
-
-/* downloading new version bytes of bytes done */
-
-/* Time zone set failed informative message */
-
-/* Menu item title for checking for updates */
-"Check for Updates..." = "檢查更新…";
 
 /* Warning message during connection in case the variable skip-show-database is set to ON */
 "The skip-show-database variable of the database server is set to ON. Thus, you won't be able to list databases unless you have the SHOW DATABASES privilege.\n\nHowever, the databases are still accessible directly through SQL queries depending on your privileges." = "伺服器已將 skip-show-database 設定為 ON。除非你擁有 SHOW DATABASES 權限，否則無法列出資料庫。\n\n視你的權限，你仍然可以透過 SQL 查詢直接存取資料庫。";
@@ -3344,18 +2433,14 @@
 /* Error alert title when the request to GitHub fails */
 "GitHub Request Failed" = "GitHub 請求失敗";
 
-/* Info alert title when there are Newer Releases Available */
+/* Alert title when the installed version is current. */
 "No Newer Release Available" = "沒有新的版本可用";
 
-/* Info alert message when there are Newer Releases Available */
+/* Alert message when the installed version is current. */
 "You are currently running the latest release." = "目前的版本已經是最新版。";
 
 /* Alert button, disable the warning when skip-show-database is set to on */
 "Never show this again" = "不再顯示此訊息";
-
-/* Info alert when editing a generated column */
-
-/* Release note / info modal about change in latest release about column behavior */
 
 /* Menu option to pin a view to the top of the list of tables */
 "Pin View" = "將視圖置頂";
@@ -3393,133 +2478,23 @@
 /* rowpen URL scheme error: LaunchFavorite alert description (favorite name not found) */
 "The variable in the ?name= query parameter could not be matched with any of your favorites." = "查詢中 ?name= 的變數與個人收藏項目中任何項目都不相符";
 
-/* Vault connection: invalid host or port supplied */
-
-/* Vault connection: HTTP error from Vault API (%d = HTTP status code) */
-
-/* Vault connection: response body could not be parsed (%@ = detail) */
-
-/* Vault OIDC login: user cancelled the browser flow */
-
-/* Vault OIDC login: could not open a local callback port */
-
-/* Vault OIDC login: browser callback did not arrive within the timeout */
-
-/* Vault OIDC login: callback query string was malformed (%@ = detail) */
-
-/* Vault auth manager: Vault host or credentials path not configured */
-
-/* Vault auth manager: OIDC login flow failed */
-
-/* Vault auth manager: credentials endpoint returned an error */
-
-/* Vault auth manager: credentials endpoint returned empty username/password */
-
-/* Vault connect-time validation: Vault host field is empty */
-
-/* Vault connect-time validation: credentials path field is empty */
-
-/* Vault connect-time validation: DB host field is empty */
-
-/* Vault connection: error sheet title when credential generation fails */
-
-/* Vault save-favorite validation: DB host field is empty */
-
-/* Vault save-favorite validation: Vault host field is empty */
-
-/* Vault save-favorite validation: credentials path field is empty */
-
 /* Cell context menu filter submenu title */
 "Filter by Selected Value" = "依選取值篩選";
 
-/* MCP pref: enable checkbox */
-
-/* MCP pref: port label */
-
-/* MCP pref: port hint */
-
-/* MCP pref: choose button */
-
-/* MCP preference pane name */
-
-/* MCP preference pane tooltip */
-
-/* MCP pref: invalid port alert */
-
-/* MCP pref: port range */
-
-/* MCP pref: open panel prompt */
-
-/* MCP pref: open panel message */
-
-/* MCP pref: status disabled */
-
-/* MCP pref: status running */
-
-/* MCP pref: status stopped */
-
-/* MCP start error title */
-
-/* MCP start error message */
-
-/* MCP pref: read-only checkbox */
-
-/* MCP pref: server row label */
-
-/* MCP pref: export row label */
-
-/* MCP pref: endpoint row label */
-
-/* MCP pref: copy endpoint button */
+/* Copy command in the Edit menu, query console and table views. */
 "Copy" = "拷貝";
 
-/* MCP pref: endpoint hint */
-
-/* AWS console sign-in (aws login) error: profile is missing login_session configuration */
-
-/* AWS console sign-in (aws login) error: no cached session on disk */
-
-/* AWS console sign-in (aws login) error: the sign-in session can no longer be renewed */
-
-/* AWS console sign-in (aws login) error: cached session file could not be parsed */
-
-/* AWS IAM Identity Center (aws sso login) error: profile is missing SSO configuration */
-
-/* AWS IAM Identity Center (aws sso login) error: no cached token on disk */
-
-/* AWS IAM Identity Center (aws sso login) error: cached token has expired */
-
-/* AWS IAM Identity Center (aws sso login) error: network request failed */
-
-/* AWS IAM Identity Center (aws sso login) error: response could not be parsed */
-
-/* AWS IAM Identity Center (aws sso login) error: portal denied the request */
-
-/* AWS IAM Identity Center (aws sso login) error: portal request timed out */
-
-/* Import prompt */
-
 /* show optimized field type fallback estimate message */
-"%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version." = "%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version.";
-
-/* Multiple duplicates found */
-
-/* 1 duplicate found */
-
-/* Duplicate connection prompt */
-
-/* STS error */
+"%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version." = "%@\n\n目前伺服器版本不支援 PROCEDURE ANALYSE()，已依目前欄位值進行估算。";
 
 /* PHP serialized editor add child button */
 "Add Child" = "新增子項";
 
-/* Allowed query parameters are */
-
 /* show optimized field type fallback query error message */
-"An error occurred while estimating an optimized field type.\n\nSQLite said: %@" = "An error occurred while estimating an optimized field type.\n\nSQLite said: %@";
+"An error occurred while estimating an optimized field type.\n\nSQLite said: %@" = "估算最佳化欄位類型時發生錯誤。\n\nSQLite 表示：%@";
 
 /* an error occurred while fetching the optimized field type.\n\nSQLite said: %@ */
-"An error occurred while fetching the optimized field type.\n\nSQLite said: %@" = "An error occurred while fetching the optimized field type.\n\nSQLite said: %@";
+"An error occurred while fetching the optimized field type.\n\nSQLite said: %@" = "取得最佳化欄位類型時發生錯誤。\n\nSQLite 表示：%@";
 
 /* PHP serialized editor apply button */
 "Apply to Field" = "套用到欄位";
@@ -3527,37 +2502,11 @@
 /* PHP serialized editor array type */
 "Array" = "陣列";
 
-/* MFA authenticate button */
-
-/* AWS authorization failed alert title */
-
-/* AWS directory authorize button */
-
-/* AWS authorization required save message */
-
-/* AWS authorization required message */
-
-/* AWS authorization required title */
-
-/* IAM auth error */
-
-/* AWS credentials error */
-
-/* IAM auth error */
-
-/* AWS IAM auth failed title */
-
-/* MFA dialog title */
-
-/* AWS credentials error */
-
 /* PHP serialized editor boolean type */
 "Boolean" = "布林值";
 
 /* PHP serialized editor boolean validation error */
 "Boolean values must be true/false or 1/0." = "布林值必須是 true/false 或 1/0。";
-
-/* SSH config file error alert title */
 
 /* PHP serialized editor reference add validation error */
 "Cannot add entries while PHP references are present." = "有 PHP 參照時無法新增項目。";
@@ -3568,42 +2517,14 @@
 /* PHP serialized editor reference delete validation error */
 "Cannot delete entries while PHP references are present." = "有 PHP 參照時無法刪除項目。";
 
-/* Choose file button */
-
-/* Standalone connection window title */
-
-/* message when database selection fails */
-
 /* Connection header */
 "Connection" = "連線";
-
-/* Connection string copied without password */
-
-/* Connection string with password copied */
-
-/* Copy connection string */
-
-/* Copy with password button */
-
-/* Copy without password button */
-
-/* message shown when local network privacy settings deep link fails */
-
-/* Create new action */
 
 /* content tab : rule filter : drop zone prompt */
 "Drop a value here, or click to add a filter" = "將值拖到此處，或按一下以新增篩選條件";
 
-/* Duplicate connection found */
-
-/* Duplicate connections found */
-
 /* PHP serialized data editor menu item */
 "Edit PHP Serialized Data as Tree" = "以樹狀編輯 PHP 序列化資料";
-
-/* AWS IAM empty token error */
-
-/* Error parsing connection string */
 
 /* estimating optimized field type task status message */
 "Estimating optimized field type..." = "正在估算最佳化欄位類型...";
@@ -3614,18 +2535,6 @@
 /* PHP serialized editor expected delimiter error */
 "Expected delimiter '%c'." = "需要分隔符號 '%c'。";
 
-/* IAM auth error */
-
-/* AWS credentials error */
-
-/* IAM auth error */
-
-/* AWS authorization failed alert message */
-
-/* IAM auth error */
-
-/* AWS credentials error */
-
 /* PHP serialized editor float type */
 "Float" = "浮點數";
 
@@ -3635,40 +2544,14 @@
 /* PHP serialized editor float validation error */
 "Float values must be a valid number, INF, -INF, or NAN." = "浮點值必須是有效數字、INF、-INF 或 NAN。";
 
-/* Found connection string label */
-
-/* Import connection string prompt */
-
-/* placeholder when AWS IAM auth is enabled */
-
-/* SSH config file error alert - Go to network settings button */
-
-/* Fallback password hide button title */
-
-/* Hide password tooltip */
-
 /* Import from clipboard button */
 "Import from Clipboard" = "從剪貼簿匯入";
-
-/* Import from clipboard or file */
 
 /* PHP serialized editor integer type */
 "Integer" = "整數";
 
 /* PHP serialized editor integer validation error */
 "Integer values may only contain digits and an optional leading minus sign." = "整數值只能包含數字與可選的前導負號。";
-
-/* AWS credentials error */
-
-/* Invalid AWS directory alert title */
-
-/* Invalid connection string */
-
-/* Invalid MFA code title */
-
-/* RDS IAM auth error */
-
-/* STS error */
 
 /* PHP serialized editor invalid boolean error */
 "Invalid PHP boolean value." = "無效的 PHP 布林值。";
@@ -3679,25 +2562,11 @@
 /* PHP serialized editor invalid integer error */
 "Invalid PHP integer value." = "無效的 PHP 整數值。";
 
-/* Invalid query parameters given */
-
-/* STS error */
-
 /* PHP serialized editor invalid count error */
 "Invalid serialized length or count." = "無效的序列化長度或計數。";
 
 /* charset fallback warning title */
 "Limited Character Set Metadata" = "字元集中繼資料有限";
-
-/* title for local network privacy alert */
-
-/* IAM auth error */
-
-/* STS error */
-
-/* Redacted connection string fallback */
-
-/* STS error */
 
 /* Menu item for standalone connection window */
 "New Connection Window" = "新增連線視窗";
@@ -3720,10 +2589,6 @@
 /* open apple release notes button */
 "Open Apple Release Notes" = "開啟 Apple 發行說明";
 
-/* button title to open local network privacy settings */
-
-/* connection view : name field placeholder */
-
 /* PHP serialized editor invalid key error */
 "PHP array keys must be integers or strings." = "PHP 陣列鍵必須是整數或字串。";
 
@@ -3736,29 +2601,11 @@
 /* PHP serialized editor maximum nesting depth error */
 "PHP serialized data exceeds the maximum supported nesting depth." = "PHP 序列化資料超過支援的最大巢狀深度。";
 
-/* connection authentication failure message */
-
-/* Invalid MFA code message */
-
-/* Invalid AWS directory alert message */
-
-/* MFA dialog message */
-
 /* removed macos runtime warning title */
 "Removed macOS Runtime" = "已移除的 macOS 執行環境";
 
-/* SSH config file error alert - Reset to default button */
-
 /* PHP serialized editor container inspector text */
 "Select a scalar value to edit it. Arrays and objects can be expanded in the tree." = "選取純量值加以編輯。陣列與物件可在樹狀結構中展開。";
-
-/* AWS directory selection message */
-
-/* informative text for local network privacy alert (direct) */
-
-/* informative text for local network privacy alert (ssh) */
-
-/* SSH config file error alert message */
 
 /* PHP serialized editor input encoding error */
 "Serialized data cannot be encoded using the field encoding." = "序列化資料無法使用欄位編碼進行編碼。";
@@ -3772,21 +2619,11 @@
 /* PHP serialized editor string decoding error */
 "Serialized string could not be decoded as text." = "序列化字串無法解碼為文字。";
 
-/* Fallback password reveal button title */
-
-/* Show password checkbox */
-
-/* Skip action */
-
 /* PHP serialized editor string type */
 "String" = "字串";
 
 /* PHP serialized editor string length error */
 "String length exceeds available serialized data." = "字串長度超過可用的序列化資料。";
-
-/* STS error */
-
-/* The connection string is not valid */
 
 /* PHP serialized editor invalid tooltip */
 "The current field does not contain valid PHP serialized data." = "目前欄位不包含有效的 PHP 序列化資料。";
@@ -3795,14 +2632,10 @@
 "The server did not provide character set metadata. RowPen will continue using a fallback UTF-8 compatible character set list." = "伺服器未提供字元集中繼資料。RowPen 將繼續使用相容 UTF-8 的後備字元集清單。";
 
 /* removed macos runtime warning message */
-"This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command." = "This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command.";
-
-/* connection failed title */
+"This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command." = "此 Bundle 嘗試執行「%@」，但該執行環境在此 macOS 版本上無法使用。\n\nApple 已在 macOS 更新中棄用並移除內建腳本執行環境。\n\n來源資料：\n• %@\n• %@\n\n請更新 Bundle 以使用可用的執行環境或指令。";
 
 /* Unable to get database collations for given encoding */
 "Unable to get database collations for given encoding" = "無法取得指定編碼的資料庫排序規則";
-
-/* title when local network privacy settings deep link fails */
 
 /* PHP serialized editor parse error */
 "Unable to parse PHP serialized data." = "無法解析 PHP 序列化資料。";
@@ -3828,68 +2661,8 @@
 /* PHP serialized editor value column */
 "Value" = "值";
 
-/* Copy connection string password warning */
-
-/* Vault roles refresh button title */
-
-/* vault role refresh in progress title */
-
-/* vault role refresh in progress message */
-
-/* vault creds path required connect message */
-
-/* vault creds path required save message */
-
-/* Vault roles refresh – missing mount */
-
-/* Vault roles refresh – missing mount detail */
-
-/* Vault roles refresh – login confirm */
-
-/* Vault roles refresh – login confirm detail */
-
-/* Vault roles refresh – empty */
-
-/* Vault roles refresh – empty detail */
-
-/* Vault roles refresh – failure */
-
-/* Vault roles refresh – failure detail */
-
-/* Vault OIDC login already in progress */
-
-/* aws login refresh error: the user's AWS password or credentials changed */
-
-/* aws login refresh error: missing IAM permission */
-
-/* aws login refresh error: AWS rejected the refresh token */
-
-/* aws login refresh error: no region for the sign-in session */
-
-/* aws login refresh error: the .aws folder is read-only for RowPen */
-
-/* aws login refresh error: the cached DPoP key cannot be read */
-
-/* aws login refresh error: malformed response */
-
-/* aws login refresh error: request failed; %@ is the underlying error */
-
-/* AWS directory write access panel message */
-
-/* AWS directory write access panel button */
-
 /* Connection lost sheet: default title */
 "Connection Lost" = "連線中斷";
-
-/* Connection lost sheet: default message */
-
-/* Connection lost sheet: title when the AWS session has lapsed */
-
-/* Connection lost sheet: message when the AWS session has lapsed; %@ is an AWS CLI command */
-
-/* Connection lost sheet: message when an AWS IAM token could not be generated; %@ is the AWS error description */
-
-/* Connection lost sheet: fallback AWS error description */
 
 /* Connection lost sheet: reconnect button */
 "Reconnect" = "重新連線";
@@ -3933,16 +2706,8 @@
 /* button that reveals a file in Finder */
 "Show in Finder" = "在 Finder 中顯示";
 
-/* AWS sign-in recovery; %@ is an AWS CLI command */
-
-/* AWS IAM credentials status message */
-
 /* content tab : rule filter : drop zone tooltip while it shows the WHERE preview */
 "Click for the filter menu: add a filter or an AND/OR group, or copy the WHERE clause" = "按一下開啟篩選選單：新增篩選條件或 AND/OR 群組，或複製 WHERE 子句";
-
-/* Connection error: the cleartext authentication plugin requires TLS */
-
-/* aws login refresh error: the renewed session could not be written to the cache file; %@ is the underlying error */
 
 /* rename database: a column of a recreated view that the server no longer presents; %@ is the column's signature */
 "the column '%@' is missing" = "缺少欄位「%@」";
@@ -3965,19 +2730,6 @@
 /* rename database: the column signatures of the views could not be read, so the source database is kept; %1$@ target database, %2$@ source database, %3$@ server error, %4$@ and %5$@ source database */
 "The columns of the recreated views in '%@' could not be compared with those in '%@': %@ The objects were moved, and '%@' was kept; check the views and remove '%@' yourself once you are satisfied." = "The columns of the recreated views in '%1$@' could not be compared with those in '%2$@': %3$@ The objects were moved, and '%4$@' was kept; check the views and remove '%5$@' yourself once you are satisfied.";
 
-/* Error shown for a statement refused while the lost-connection question is open */
-
-/* connection view : ssh : key file picker : public key error title */
-
-/* connection view : ssl : client cert file picker : wrong format error title */
-
-/* connection view : ssl : key file picker : wrong format error title */
-
-"%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version." = "%@\n\n目前伺服器版本不支援 PROCEDURE ANALYSE()，已依目前欄位值進行估算。";
-"An error occurred while estimating an optimized field type.\n\nSQLite said: %@" = "估算最佳化欄位類型時發生錯誤。\n\nSQLite 表示：%@";
-"An error occurred while fetching the optimized field type.\n\nSQLite said: %@" = "取得最佳化欄位類型時發生錯誤。\n\nSQLite 表示：%@";
-"This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command." = "此 Bundle 嘗試執行「%@」，但該執行環境在此 macOS 版本上無法使用。\n\nApple 已在 macOS 更新中棄用並移除內建腳本執行環境。\n\n來源資料：\n• %@\n• %@\n\n請更新 Bundle 以使用可用的執行環境或指令。";
-"The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table." = "資料表「%@」的資料行清單與伺服器傳回的資料不符，重新載入資料表也無法解決。這通常表示讀取資料表資訊時連線中斷。\n\n請檢查連線，然後重新載入資料表。";
 "No Matching Databases" = "沒有符合的資料庫";
 "Search Databases" = "搜尋資料庫";
 "Search Fields" = "搜尋欄位";
@@ -3986,7 +2738,6 @@
 "About RowPen" = "關於 RowPen";
 "Accessible Files" = "可存取的檔案";
 "Active Query" = "目前查詢";
-"Add Database…" = "新增資料庫…";
 "Add Files…" = "新增檔案…";
 "Add New Row" = "新增資料列";
 "Add Column to Target Table…" = "新增欄位到目標資料表…";
@@ -3997,7 +2748,6 @@
 "Forward In History" = "歷史下一筆";
 "Clear History" = "清除歷史";
 "Clear Menu" = "清除選單";
-"Comments:" = "註解：";
 "Content Filter Manager" = "內容篩選器管理員";
 "Convert" = "轉換";
 "Copy as SQL INSERT" = "拷貝為 SQL INSERT";
@@ -4057,7 +2807,6 @@
 "Limit result to:" = "限制結果數量：";
 "Load Theme" = "載入主題";
 "Move" = "移動";
-"Name" = "名稱";
 "New" = "新增";
 "New Database" = "新增資料庫";
 "New Index" = "新增索引";
@@ -4078,7 +2827,6 @@
 "Refresh Tables" = "重新整理資料表";
 "Remove All..." = "全部移除…";
 "Reset" = "重置";
-"Reset AUTO_INCREMENT" = "重置 AUTO_INCREMENT";
 "Rows" = "資料列";
 "SQLite Schema" = "SQLite 結構";
 "Save as..." = "另存新檔…";
@@ -4094,8 +2842,6 @@
 "Status" = "狀態";
 "Table Name:" = "資料表名稱：";
 "Terminate" = "終止";
-"Timing" = "計時";
-"Trigger" = "觸發程序";
 "Undo" = "還原";
 "Variables" = "變數";
 "Window" = "視窗";
@@ -4221,7 +2967,6 @@
 "History Replaces Editor Content" = "用歷史查詢替換編輯器內容";
 "INDEXES" = "索引";
 "Indent New Lines" = "自動縮排新行";
-"Item" = "項目";
 "Jump to page (⌘J) or view pagination options" = "跳至指定頁（⌘J）或查看分頁選項";
 "Key Sheet" = "選擇索引";
 "Key_name" = "索引名";
@@ -4236,8 +2981,6 @@
 "Refresh table structure (⌘R)" = "重新整理資料表結構（⌘R）";
 "Remove Table..." = "刪除表…";
 "Remove the selected item(s)" = "刪除所選項目";
-"Rename" = "重新命名";
-"Rename Database" = "重新命名資料庫";
 "Rename the selected item" = "重新命名所選項目";
 "Replaces the current query by the next one coming from the history." = "用下一條歷史查詢替換目前查詢。";
 "Replaces the current query by the previous one coming from the history." = "用上一條歷史查詢替換目前查詢。";
@@ -4256,7 +2999,6 @@
 "Shift Right" = "增加縮排";
 "Show Completion List" = "顯示補齊列表";
 "Show/Hide table content filters" = "顯示或隱藏資料表內容篩選器";
-"Source:" = "來源：";
 "Switch Default" = "切換預設選項";
 "There have been errors!" = "操作出錯";
 "Toggle Pin Table" = "置頂或取消置頂所選資料表";
@@ -4489,10 +3231,8 @@
 "No auto-increment counter" = "沒有自增計數器";
 "Table '%@' has no AUTOINCREMENT column, so there is no counter to reset." = "表“%@”沒有 AUTOINCREMENT 列，無需重置計數器。";
 "This is the default encoding of table “%@”." = "這是表“%@”的預設編碼。";
-"This is the default encoding of database “%@”." = "這是資料庫“%@”的預設編碼。";
 "This is the default collation of encoding “%@”." = "這是編碼“%@”的預設定序規則。";
 "This is the default collation of table “%@”." = "這是表“%@”的預設定序規則。";
-"This is the default collation of database “%@”." = "這是資料庫“%@”的預設定序規則。";
 "Connection data file “%@” couldn't be read. Please try to save the document under a different name.\n\nDetails: %@" = "無法讀取連線資料檔案“%@”。請嘗試用其他名稱儲存文稿。\n\n詳細資訊：%@";
 "Connection data file couldn't be read. (%@)" = "無法讀取連線資料檔案。（%@）";
 "The chosen file “%@” contains ‘%@’ data." = "所選檔案“%@”包含“%@”資料。";

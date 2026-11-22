@@ -617,7 +617,14 @@
 
     tableCreateSyntax = [[NSString alloc] initWithString:[syntaxResult objectAtIndex:1]];
     
-    NSDictionary *tableData = [self parseCreateStatement:tableCreateSyntax ofType:[resultFieldNames objectAtIndex:0]];
+    SADatabaseResult *metadata = [sqliteConnection columnMetadataForTable:tableName inDatabase:databaseName];
+    if (!metadata || [sqliteConnection queryErrored]) {
+        if (changeEncoding) [sqliteConnection restoreStoredEncoding];
+        return nil;
+    }
+    NSMutableDictionary *tableData = [[self parseCreateStatement:tableCreateSyntax ofType:[resultFieldNames objectAtIndex:0]] mutableCopy];
+    tableData[@"columns"] = [SASQLiteColumnType columnsFrom:metadata.allRows parsed:tableData[@"columns"]];
+    tableData[@"primarykeyfield"] = [SASQLiteColumnType primaryKeyIn:tableData[@"columns"]];
     [self _clearTableInformationLoadFailure];
     
     if (changeEncoding) [sqliteConnection restoreStoredEncoding];
@@ -765,13 +772,13 @@
 															 trimmingInclusively: YES
 															returningInclusively: NO
 														   ignoringQuotedStrings: NO];
-			if (fieldName == nil || [fieldName length] == 0) {
+			if (fieldName == nil) {
 				NSBeep();
 				[NSAlert createWarningAlertWithTitle:NSLocalizedString(@"Error while parsing CREATE TABLE syntax",@"error while parsing CREATE TABLE syntax") message:[NSString stringWithFormat:NSLocalizedString(@"“%@” couldn't be parsed. You can edit the column setup but the column will not be shown in the Content view; please report this issue to the RowPen team using the Help menu item.", @"“%@” couldn't be parsed. You can edit the column setup but the column will not be shown in the Content view; please report this issue to the RowPen team using the Help menu item."), fieldsParser] callback:nil];
 				continue;
 			}
 			//if the next character is again a backtick, we stumbled across an escaped backtick. we have to continue parsing.
-			while ([fieldsParser characterAtIndex:0] == quoteCharacter) {
+			while (fieldsParser.length && [fieldsParser characterAtIndex:0] == quoteCharacter) {
 				fieldName = [fieldName stringByAppendingFormat: @"`%@",
 																[fieldsParser trimAndReturnStringFromCharacter: quoteCharacter
 																								   toCharacter: quoteCharacter
@@ -1010,10 +1017,7 @@
 
 - (NSDictionary *) informationForView:(NSString *)viewName fromDatabase:(NSString *)database
 {
-	SPSQLParser *fieldParser;
-	NSMutableArray *tableColumns;
-	NSDictionary *resultRow;
-	NSMutableDictionary *tableColumn, *viewData;
+	NSMutableDictionary *viewData;
 	BOOL changeEncoding = ![[sqliteConnection encoding] hasPrefix:@"utf8"];
 	NSString *databaseName = [database copy];
 
@@ -1065,9 +1069,7 @@
 
 	tableCreateSyntax = [[NSString alloc] initWithString:syntaxString];
 
-	// Retrieve the SHOW COLUMNS syntax for the table
-	theResult = [sqliteConnection queryString:[NSString stringWithFormat:@"SHOW COLUMNS FROM %@", [viewName backtickQuotedString]] assertingDatabaseContext:databaseName];
-	[theResult setReturnDataAsStrings:YES];
+	theResult = [sqliteConnection columnMetadataForTable:viewName inDatabase:databaseName];
 
 	// Check for any errors, but only display them if a connection still exists
 	if ([sqliteConnection queryErrored]) {
@@ -1079,44 +1081,14 @@
 		return nil;
 	}
 
-	// Loop through the fields and capture details
-	tableColumns = [[NSMutableArray alloc] init];
-	tableColumn = [[NSMutableDictionary alloc] init];
-	fieldParser = [[SPSQLParser alloc] init];
-	for (resultRow in theResult) {
-		[tableColumn removeAllObjects];
-
-		// Add the column index and name
-		[tableColumn safeSetObject:[NSString stringWithFormat:@"%llu", (unsigned long long)[tableColumns count]] forKey:@"datacolumnindex"];
-        [tableColumn safeSetObject:[resultRow safeObjectForKey:@"Field"] forKey:@"name"];
-
-		// Populate type, length, and other available details from the Type columns
-		[fieldParser setStringOrNil:[resultRow safeObjectForKey:@"Type"]];
-		[tableColumn addEntriesFromDictionary:[self parseFieldDefinitionStringParts:[fieldParser splitStringByCharacter:' ' skippingBrackets:YES]]];
-
-		// If there's a null column, use the details from it
-		if ([resultRow safeObjectForKey:@"Null"]) {
-			if ([[[resultRow safeObjectForKey:@"Null"] uppercaseString] isEqualToString:@"NO"]) {
-				[tableColumn setValue:@NO forKey:@"null"];
-			} else {
-				[tableColumn setValue:@YES forKey:@"null"];
-			}
-		}
-
-		// Select the column default if available
-		if ([resultRow safeObjectForKey:@"Default"])
-			[tableColumn safeSetObject:[resultRow safeObjectForKey:@"Default"] forKey:@"default"];
-
-		// Add the column to the list
-		[tableColumns safeAddObject:[NSDictionary dictionaryWithDictionary:tableColumn]];
-	}
+	NSArray *nativeColumns = [SASQLiteColumnType columnsFrom:theResult.allRows parsed:@[]];
 
 	// The character set has to be guessed at via the database encoding.
 	// Add the details to the data object.
 	viewData = [NSMutableDictionary dictionary];
 	if (tableDocumentInstance)
 		[viewData setObject:[NSString stringWithString:[tableDocumentInstance databaseEncoding]] forKey:@"encoding"];
-	[viewData setObject:[NSArray arrayWithArray:tableColumns] forKey:@"columns"];
+	[viewData setObject:nativeColumns forKey:@"columns"];
 
 	if (changeEncoding) [sqliteConnection restoreStoredEncoding];
 	[self _clearTableInformationLoadFailure];
@@ -1362,6 +1334,8 @@
 			&& ![[[definitionParts safeObjectAtIndex:definitionPartsIndex] stringByTrimmingCharactersInSet:whitespaceCharacterSet] length])
 		definitionPartsIndex++;
 
+	if (definitionPartsIndex == definitionParts.count) return @{};
+
 	// The first item is always the data type.
 	[fieldParser setString:[definitionParts safeObjectAtIndex:definitionPartsIndex]];
 	definitionPartsIndex++;
@@ -1403,40 +1377,7 @@
 		}
 	}
 
-	// Also capture a general column type "group" to allow behavioural switches
-	detailString = [[NSString alloc] initWithString:[fieldDetails objectForKey:@"type"]];
-	if ([detailString isEqualToString:@"BIT"]) {
-		[fieldDetails setObject:@"bit" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"TINYINT"] || [detailString isEqualToString:@"SMALLINT"] || [detailString isEqualToString:@"MEDIUMINT"]
-				|| [detailString isEqualToString:@"INT"] || [detailString isEqualToString:@"INTEGER"] || [detailString isEqualToString:@"BIGINT"]) {
-		[fieldDetails setObject:@"integer" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"REAL"] || [detailString isEqualToString:@"DOUBLE"] || [detailString isEqualToString:@"FLOAT"]
-				|| [detailString isEqualToString:@"DECIMAL"] || [detailString isEqualToString:@"NUMERIC"]) {
-		[fieldDetails setObject:@"float" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"DATE"] || [detailString isEqualToString:@"TIME"] || [detailString isEqualToString:@"TIMESTAMP"]
-				|| [detailString isEqualToString:@"DATETIME"] || [detailString isEqualToString:@"YEAR"]) {
-		[fieldDetails setObject:@"date" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"CHAR"] || [detailString isEqualToString:@"VARCHAR"] || [detailString isEqualToString:@"INET4"] || [detailString isEqualToString:@"INET6"]) {
-		[fieldDetails setObject:@"string" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"BINARY"] || [detailString isEqualToString:@"VARBINARY"]) {
-		[fieldDetails setObject:@"binary" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"ENUM"] || [detailString isEqualToString:@"SET"]) {
-		[fieldDetails setObject:@"enum" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"TINYTEXT"] || [detailString isEqualToString:@"TEXT"]
-				|| [detailString isEqualToString:@"MEDIUMTEXT"] || [detailString isEqualToString:@"LONGTEXT"]
-	            || [detailString isEqualToString:@"JSON"]) { // JSON is seen as a text type by us, but works a bit different (e.g. encoding is always "utf8mb4")
-		[fieldDetails setObject:@"textdata" forKey:@"typegrouping"];
-	} else if ([detailString isEqualToString:@"POINT"] || [detailString isEqualToString:@"GEOMETRY"]
-				|| [detailString isEqualToString:@"LINESTRING"] || [detailString isEqualToString:@"POLYGON"]
-				|| [detailString isEqualToString:@"MULTIPOLYGON"] || [detailString isEqualToString:@"GEOMETRYCOLLECTION"]
-				|| [detailString isEqualToString:@"MULTIPOINT"] || [detailString isEqualToString:@"MULTILINESTRING"]) {
-		[fieldDetails setObject:@"geometry" forKey:@"typegrouping"];
-
-	// Default to "blobdata".  This means that future and currently unsupported types - including spatial extensions -
-	// will be preserved unmangled.
-	} else {
-		[fieldDetails setObject:@"blobdata" forKey:@"typegrouping"];
-	}
+	fieldDetails[@"typegrouping"] = [SASQLiteColumnType groupFor:fieldDetails[@"type"] strict:NO];
 
 	// Set up some column defaults for all columns
 	[fieldDetails setValue:@YES forKey:@"null"];

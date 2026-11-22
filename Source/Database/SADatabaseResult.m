@@ -83,7 +83,7 @@ static id SADatabaseStringValue(id value)
                 @"org_table": @"",
                 @"db": @"",
                 @"type": @"",
-                @"datacolumnindex": @(columnIndex)
+                @"datacolumnindex": @(columnIndex).stringValue
             }];
             columnIndex++;
         }

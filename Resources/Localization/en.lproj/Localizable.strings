@@ -222,13 +222,10 @@
 /* text showing how many rows are selected */
 "%@ %@ selected" = "%1$@ %2$@ selected";
 
-/* History item filtered by values label */
-
 /* History item with page number label */
 "%@ (Page %lu)" = "%1$@ (Page %2$lu)";
 
-/* Content Filter Manager : Initial name of copied filter
- Initial favourite name after duplicating a previous favourite */
+/* Initial name for a duplicate content filter or query favorite. %@ is the original name. */
 "%@ Copy" = "%@ Copy";
 
 /* text showing a single row a partially loaded result */
@@ -267,17 +264,6 @@
 /* text showing multiple queries were cancelled */
 "%@; Cancelled in query %ld, after %@" = "%1$@; Cancelled in query %2$ld, after %3$@";
 
-/* Error display text, showing original SQLite error */
-"%@\n\nSQLite said: %@" = "%1$@\n\nSQLite said: %2$@";
-
-/* favorite singular label (%d == 1) */
-
-/* favorites plural label (%d != 1) */
-
-/* favorite group singular label (%d == 1) */
-
-/* favorite groups plural label (%d != 1) */
-
 /* Table Content : Remove Row : Result : Too Many : Part 1 : n+y (y!=1) rows instead of n selected were deleted. */
 "%ld additional rows were removed!" = "%ld additional rows were removed!";
 
@@ -298,8 +284,6 @@
 
 /* Some export files already exist explanatory text */
 "%lu files with the same names already exist in the target folder. Replacing them will overwrite their current contents." = "%lu files with the same names already exist in the target folder. Replacing them will overwrite their current contents.";
-
-/* filtered item count */
 
 /* Export folder not writable for some files explanatory text */
 "%lu of the export files could not be created because their target export folder is not writable; please select a new export location and try again." = "%lu of the export files could not be created because their target export folder is not writable; please select a new export location and try again.";
@@ -324,8 +308,6 @@
 
 /* warning shown in the console when no rows have been affected after writing to the db */
 "/* WARNING: No rows have been affected */\n" = "/* WARNING: No rows have been affected */\n";
-
-/* connection view : ssh : key file picker : public key error description */
 
 /* rename database: creating the target database failed; %1$@ target name, %2$@ server error */
 "Creating the database '%@' failed: %@" = "Creating the database '%1$@' failed: %2$@";
@@ -363,10 +345,6 @@
 /* rename database refused because a view definition holds bytes or a literal (e.g. _latin1'…', _binary'…') outside UTF-8; %@ view */
 "The definition of the view '%@' holds a string outside UTF-8; Rename Database cannot recreate it faithfully. Nothing was changed." = "The definition of the view '%@' holds a string outside UTF-8; Rename Database cannot recreate it faithfully. Nothing was changed.";
 
-/* error message if max_allowed_packet < query size */
-
-/* Error for a statement refused because no usable session could be taken for it; the next statement reconnects */
-
 /* rename database refused because a view's client character set is not UTF-8; %1$@ view, %2$@ character set */
 "The view '%@' was created through the character set '%@'; Rename Database can only recreate views created through UTF-8. Nothing was changed." = "The view '%1$@' was created through the character set '%2$@'; Rename Database can only recreate views created through UTF-8. Nothing was changed.";
 
@@ -394,78 +372,17 @@
 /* \n\npress shift for binary search tooltip message */
 "\n\nPress ⇧ for binary search (case-sensitive)." = "\n\nPress ⇧ for binary search (case-sensitive).";
 
-/* description of bit */
-"A bit-field type. M specifies the number of bits. If shorter values are inserted, they will be aligned on the least significant bit. See the SET type if you want to explicitly name each bit." = "A bit-field type. M specifies the number of bits. If shorter values are inserted, they will be aligned on the least significant bit. See the SET type if you want to explicitly name each bit.";
-
 /* Open Files : Bundle : Already-Installed : 'Update Bundle' question dialog message */
 "A Bundle ‘%@’ is already installed. Do you want to update it?" = "A Bundle ‘%@’ is already installed. Do you want to update it?";
-
-/* description of binary */
-"A byte array with fixed length. Shorter values will always be padded to the right with 0x00 until they fit M." = "A byte array with fixed length. Shorter values will always be padded to the right with 0x00 until they fit M.";
-
-/* description of varbinary */
-"A byte array with variable length. The actual number of bytes is further limited by the values of other fields in the row." = "A byte array with variable length. The actual number of bytes is further limited by the values of other fields in the row.";
-
-/* description of blob
- description of longblob
- description of mediumblob
- description of tinyblob */
-"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length." = "A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length.";
-
-/* description of tinytext */
-"A character string that can store up to 255 bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "A character string that can store up to 255 bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.";
-
-/* description of varchar */
-"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding and the values of other fields in the row." = "A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding and the values of other fields in the row.";
-
-/* description of text */
-"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.";
-
-/* description of char */
-"A character string that will require M×w bytes per row, independent of the actual content length. w is the maximum number of bytes a single character can occupy in the given encoding." = "A character string that will require M×w bytes per row, independent of the actual content length. w is the maximum number of bytes a single character can occupy in the given encoding.";
-
-/* description of longtext
- description of mediumtext */
-"A character string with variable length. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length." = "A character string with variable length. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.";
-
-/* description of json */
-"A data type that validates JSON data on INSERT and internally stores it in a binary format that is both, more compact and faster to access than textual JSON.\nAvailable from SQLite 5.7.8." = "A data type that validates JSON data on INSERT and internally stores it in a binary format that is both, more compact and faster to access than textual JSON.\nAvailable from SQLite 5.7.8.";
 
 /* Export file already exists explanatory text */
 "A file with the same name already exists in the target folder. Replacing it will overwrite its current contents." = "A file with the same name already exists in the target folder. Replacing it will overwrite its current contents.";
 
-/* description of decimal */
-"A fixed-point, exact decimal value. M is the maxium number of digits, of which D may be after the decimal point. When rounding, 0-4 is always rounded down, 5-9 up (“round towards nearest”)." = "A fixed-point, exact decimal value. M is the maxium number of digits, of which D may be after the decimal point. When rounding, 0-4 is always rounded down, 5-9 up (“round towards nearest”).";
-
-/* table structure : indexes : delete index : error 1553 : title
- table structure : indexes : delete index : error 1553, no FK found : title */
+/* Alert title when a foreign key prevents deletion of an index. */
 "A foreign key needs this index" = "A foreign key needs this index";
-
-/* description of set */
-"A SET can define up to 64 members (as strings) of which a field can use one or more using a comma-separated list. Upon insertion the order of members is automatically normalized and duplicate members will be eliminated. Assignment of numbers is supported using the same semantics as for BIT types." = "A SET can define up to 64 members (as strings) of which a field can use one or more using a comma-separated list. Upon insertion the order of members is automatically normalized and duplicate members will be eliminated. Assignment of numbers is supported using the same semantics as for BIT types.";
-
-/* SSH key not found message */
-
-/* SSL CA certificate file not found message */
-
-/* SSL certificate file not found message */
-
-/* SSL key file not found message */
-
-/* duplicate host informative message */
-
-/* duplicate user informative message */
 
 /* table content : editing : error message description when parsing as hex string failed */
 "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too." = "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too.";
-
-/* connection failed due to access denied title */
-
-/* range of double */
-"Accurate to approx. 15 decimal places" = "Accurate to approx. 15 decimal places";
-
-/* range of float */
-"Accurate to approx. 7 decimal places" = "Accurate to approx. 7 decimal places";
 
 /* active connection window is busy. please wait and try again. tooltip */
 "Active connection window is busy. Please wait and try again." = "Active connection window is busy. Please wait and try again.";
@@ -473,13 +390,13 @@
 /* header for activities pane */
 "ACTIVITIES" = "ACTIVITIES";
 
-/* Add trigger button label */
+/* Button for adding an item in the database editor. */
 "Add" = "Add";
 
 /* table Content : rule filter editor : AND/OR popup : combine with AND */
 "AND (all conditions)" = "AND (all conditions)";
 
-/* table Content : rule filter editor : AND/OR popup and group rows : combine with AND */
+/* Conjunction between conditions in the bundle editor. */
 "AND" = "AND";
 
 /* table Content : rule filter editor : context menu : add nested AND/OR group */
@@ -487,8 +404,6 @@
 
 /* table Content : rule filter editor : context menu : add filter row */
 "Add Filter" = "Add Filter";
-
-/* Add Host */
 
 /* add global value or expression menu item */
 "Add Value or Expression…" = "Add Value or Expression…";
@@ -505,10 +420,6 @@
 /* notifications preference pane tooltip */
 "Alerts & Logs Preferences" = "Alerts & Logs Preferences";
 
-/* All databases placeholder */
-
-/* All databases (%) placeholder */
-
 /* All export files already exist message */
 "All the export files already exist. Do you want to replace them?" = "All the export files already exist. Do you want to replace them?";
 
@@ -521,33 +432,11 @@
 /* an error occur while executing a scheme command. if the scheme command was invoked by a bundle command, it could be that the command still runs. you can try to terminate it by pressing ⌘+. or via the activities pane. */
 "An error occur while executing a scheme command. If the scheme command was invoked by a Bundle command, it could be that the command still runs. You can try to terminate it by pressing ⌘+. or via the Activities pane." = "An error occur while executing a scheme command. If the scheme command was invoked by a Bundle command, it could be that the command still runs. You can try to terminate it by pressing ⌘+. or via the Activities pane.";
 
-/* error killing query informative message */
-
-/* error killing query informative message */
-
 /* Error shown when unable to show create table syntax */
 "An error occurred while creating table syntax.\n\n: %@" = "An error occurred while creating table syntax.\n\n: %@";
 
-/* rename table error - no temporary name found */
-"An error occurred while renaming '%@'. No temporary name could be found. Please try renaming to something else first." = "An error occurred while renaming '%@'. No temporary name could be found. Please try renaming to something else first.";
-
 /* rename table error informative message */
 "An error occurred while renaming '%@'.\n\nSQLite said: %@" = "An error occurred while renaming '%1$@'.\n\nSQLite said: %2$@";
-
-/* rename error - don't know what type the renamed thing is */
-"An error occurred while renaming. '%@' is of an unknown type." = "An error occurred while renaming. '%@' is of an unknown type.";
-
-/* rename precedure/function error - can't delete old procedure */
-"An error occurred while renaming. I couldn't delete '%@'.\n\nSQLite said: %@" = "An error occurred while renaming. I couldn't delete '%1$@'.\n\nSQLite said: %2$@";
-
-/* rename precedure/function error - can't recreate procedure */
-"An error occurred while renaming. I couldn't recreate '%@'.\n\nSQLite said: %@" = "An error occurred while renaming. I couldn't recreate '%1$@'.\n\nSQLite said: %2$@";
-
-/* rename precedure/function error - can't retrieve syntax */
-"An error occurred while renaming. I couldn't retrieve the syntax for '%@'.\n\nSQLite said: %@" = "An error occurred while renaming. I couldn't retrieve the syntax for '%1$@'.\n\nSQLite said: %2$@";
-
-/* rename error - invalid create syntax */
-"An error occurred while renaming. The CREATE syntax of '%@' could not be parsed." = "An error occurred while renaming. The CREATE syntax of '%@' could not be parsed.";
 
 /* message of panel when retrieving view information failed */
 "An error occurred while retrieving status data.\n\nSQLite said: %@" = "An error occurred while retrieving status data.\n\nSQLite said: %@";
@@ -558,19 +447,8 @@
 /* add index error informative message */
 "An error occurred while trying to add the index.\n\nSQLite said: %@" = "An error occurred while trying to add the index.\n\nSQLite said: %@";
 
-
-
 /* error deleting index informative message */
 "An error occurred while trying to delete the index.\n\nSQLite said: %@" = "An error occurred while trying to delete the index.\n\nSQLite said: %@";
-
-/* table status : row count query failed : error message */
-
-
-
-
-/* sqlite error occurred message */
-
-/* SQLite table info retrieval error message */
 
 /* SQL encoding read error */
 "An error occurred when reading the file, as it could not be read in the encoding you selected (%@).\n\nOnly %ld queries were executed." = "An error occurred when reading the file, as it could not be read in the encoding you selected (%1$@).\n\nOnly %2$ld queries were executed.";
@@ -599,18 +477,8 @@
 /* error changing table type informative message */
 "An error occurred when trying to change the table type to '%@'.\n\nSQLite said: %@" = "An error occurred when trying to change the table type to '%1$@'.\n\nSQLite said: %2$@";
 
-/* error changing table comment informative message */
-"An error occurred when trying to change the table's comment to '%@'.\n\nSQLite said: %@" = "An error occurred when trying to change the table's comment to '%1$@'.\n\nSQLite said: %2$@";
-
-
-/* an error occurred while fetching the optimized field type.\n\nSQLite said:%@ */
-
-
 /* sql import error message */
 "An error occurred while importing SQL" = "An error occurred while importing SQL";
-
-
-
 
 /* message of panel when retrieving information failed */
 "An error occurred while retrieving information.\nSQLite said: %@" = "An error occurred while retrieving information.\nSQLite said: %@";
@@ -633,15 +501,11 @@
 /* error while trying to alter table message */
 "An error occurred while trying to alter table '%@'.\n\nSQLite said: %@" = "An error occurred while trying to alter table '%1$@'.\n\nSQLite said: %2$@";
 
-
 /* error deleting relation informative message */
 "An error occurred while trying to delete the relation '%@'.\n\nSQLite said: %@" = "An error occurred while trying to delete the relation '%1$@'.\n\nSQLite said: %2$@";
 
-/* unable to get list of users informative message */
-
 /* error importing table informative message */
 "An error occurred while trying to import a table via: \n%@\n\n\nSQLite said: %@" = "An error occurred while trying to import a table via: \n%1$@\n\n\nSQLite said: %2$@";
-
 
 /* error resetting auto_increment informative message */
 "An error occurred while trying to reset AUTO_INCREMENT of table '%@'.\n\nSQLite said: %@" = "An error occurred while trying to reset AUTO_INCREMENT of table '%1$@'.\n\nSQLite said: %2$@";
@@ -649,35 +513,17 @@
 /* error truncating table informative message */
 "An error occurred while trying to truncate the table '%@'.\n\nSQLite said: %@" = "An error occurred while trying to truncate the table '%1$@'.\n\nSQLite said: %2$@";
 
-/* sqlite error occurred informative message */
-
-/* all privileges operation description */
-
 /* rename database: one privilege granted on a table, view or column, listed in the refusal; %1$@ the table or view, %2$@ the account as 'user'@'host' */
 "`%@` for %@" = "`%1$@` for %2$@";
 
 /* rename database: one privilege granted on a database, listed in the refusal; %1$@ the grant's database pattern, %2$@ the account as 'user'@'host' */
 "`%@`.* for %@" = "`%1$@`.* for %2$@";
 
-/* privilege operation all databases scope */
-
-/* privilege operation error message */
-
-/* privilege operation database scope */
-
-/* fallback privilege operation description */
-
 /* rename database: a scheduled event, by name; listed among the objects that block the rename */
 "event '%@'" = "event '%@'";
 
 /* rename database: a stored function, by name; listed among the objects that block the rename */
 "function '%@'" = "function '%@'";
-
-/* grant privilege operation */
-
-/* mariadb show create routine grant error explanation */
-
-/* allow nonexistent definer privilege checkbox title */
 
 /* rename database: why a view was not recreated */
 "its definition returned by SHOW CREATE VIEW has no VIEW clause." = "its definition returned by SHOW CREATE VIEW has no VIEW clause.";
@@ -691,36 +537,6 @@
 /* rename database: a stored procedure, by name; listed among the objects that block the rename */
 "procedure '%@'" = "procedure '%@'";
 
-/* revoke privilege operation */
-
-/* binlog admin privilege checkbox title */
-
-/* binlog monitor privilege checkbox title */
-
-/* binlog replay privilege checkbox title */
-
-/* connection admin privilege checkbox title */
-
-/* create role privilege checkbox title */
-
-/* drop role privilege checkbox title */
-
-/* federated admin privilege checkbox title */
-
-/* read only admin privilege checkbox title */
-
-/* replica monitor privilege checkbox title */
-
-/* replication master admin privilege checkbox title */
-
-/* replication slave admin privilege checkbox title */
-
-/* set user privilege checkbox title */
-
-/* set any definer privilege checkbox title */
-
-/* show create routine privilege checkbox title */
-
 /* rename database: a table, by name */
 "table '%@'" = "table '%@'";
 
@@ -732,8 +548,6 @@
 
 /* rename database: why the views are not trusted and the source is kept */
 "the connection was re-established while the views were recreated, so they may still point at the old database." = "the connection was re-established while the views were recreated, so they may still point at the old database.";
-
-/* fallback privilege operation account description */
 
 /* rename database: why the source could not be inspected; shown after 'Reading the objects of the database … failed:' */
 "this account cannot list the database's libraries completely (it needs global SELECT or SHOW_ROUTINE)." = "this account cannot list the database's libraries completely (it needs global SELECT or SHOW_ROUTINE).";
@@ -747,10 +561,6 @@
 /* rename database: why the views in other databases that might read from the source could not be checked; shown after 'Reading the objects of the database … failed:' */
 "this account cannot list the views of other databases completely (it needs global SELECT, and SHOW VIEW where information_schema.VIEW_TABLE_USAGE is missing)." = "this account cannot list the views of other databases completely (it needs global SELECT, and SHOW VIEW where information_schema.VIEW_TABLE_USAGE is missing).";
 
-/* fallback privileges operation description */
-
-/* sqlite resource limits unsupported message */
-
 /* Export files creation error explanatory text */
 "An unhandled error occurred when attempting to create %lu of the export files.  Please check the details and try again." = "An unhandled error occurred when attempting to create %lu of the export files.  Please check the details and try again.";
 
@@ -760,19 +570,11 @@
 /* Export file creation error explanatory text */
 "An unhandled error occurred when attempting to create the export file.  Please check the details and try again." = "An unhandled error occurred when attempting to create the export file.  Please check the details and try again.";
 
-
-/* analyze selected items menu item */
-
-/* analyze table menu item */
-
-
 /* change table type informative message */
 "Are you sure you want to change this table's type to %@?\n\nPlease be aware that changing a table's type has the potential to cause the loss of some or all of its data. This action cannot be undone." = "Are you sure you want to change this table's type to %@?\n\nPlease be aware that changing a table's type has the potential to cause the loss of some or all of its data. This action cannot be undone.";
 
 /* clear global history list informative message */
 "Are you sure you want to clear the global history list? This action cannot be undone." = "Are you sure you want to clear the global history list? This action cannot be undone.";
-
-/* clear history list for %@ informative message */
 
 /* truncate tables informative message */
 "Are you sure you want to delete ALL records in the selected tables? This operation cannot be undone." = "Are you sure you want to delete ALL records in the selected tables? This operation cannot be undone.";
@@ -780,20 +582,14 @@
 /* truncate table informative message */
 "Are you sure you want to delete ALL records in the table '%@'? This operation cannot be undone." = "Are you sure you want to delete ALL records in the table '%@'? This operation cannot be undone.";
 
-/* delete all rows informative message */
-
 /* delete table/view informative message */
 "Are you sure you want to delete the %@ '%@'? This operation cannot be undone." = "Are you sure you want to delete the %1$@ '%2$@'? This operation cannot be undone.";
 
 /* delete database informative message */
 "Are you sure you want to delete the database '%@'? This operation cannot be undone." = "Are you sure you want to delete the database '%@'? This operation cannot be undone.";
 
-/* delete database informative message */
-
 /* delete field informative message */
 "Are you sure you want to delete the field '%@'? This action cannot be undone." = "Are you sure you want to delete the field '%@'? This action cannot be undone.";
-
-/* delete database informative message */
 
 /* delete index informative message */
 "Are you sure you want to delete the index '%@'? This action cannot be undone." = "Are you sure you want to delete the index '%@'? This action cannot be undone.";
@@ -806,10 +602,6 @@
 
 /* delete selected row informative message */
 "Are you sure you want to delete the selected row from this table? This action cannot be undone." = "Are you sure you want to delete the selected row from this table? This action cannot be undone.";
-
-/* kill connection informative message */
-
-/* kill query informative message */
 
 /* Bundle Editor : Remove-Bundle: remove dialog message */
 "Are you sure you want to move the selected Bundle to the Trash and remove them respectively?" = "Are you sure you want to move the selected Bundle to the Trash and remove them respectively?";
@@ -832,27 +624,11 @@
 /* Encoding autodetect menu item */
 "Autodetect" = "Autodetect";
 
-/* Preferences : General : Automatically check for updates checkbox */
-"Automatically check for updates" = "Automatically check for updates";
-
-/* analytics consent dialog message */
-
-/* analytics consent deny button */
-
-/* analytics consent dialog title */
-
-/* analytics consent allow button */
-
-/* analytics consent privacy policy button */
-
 /* Privacy link in the About window */
 "Privacy Policy" = "Privacy Policy";
 
 /* Opens the license and third-party notices in the About window */
 "License" = "License";
-
-/* Preferences : General : analytics and crash reporting checkbox */
-"Share usage analytics and crash reports with developers" = "Share usage analytics and crash reports with developers";
 
 /* background label for color table (Prefs > Editor) */
 "Background" = "Background";
@@ -862,8 +638,6 @@
 
 /* bash error */
 "BASH Error" = "BASH Error";
-
-/* toolbar item label for switching to the Table Content tab */
 
 /* build label */
 "build" = "build";
@@ -883,26 +657,14 @@
 /* Bundle Editor : Outline View : 'BUNDLES' item */
 "BUNDLES" = "BUNDLES";
 
-/* Bundle Editor : Outline View : Menu Category item : tooltip */
-
 /* bundles installation error */
 "Bundles Installation Error" = "Bundles Installation Error";
 
 /* bzip2 compression export summary - within a sentence */
 "bzip2 compression" = "bzip2 compression";
 
-/* description of geometry */
-"Can store a single spatial value of types POINT, LINESTRING or POLYGON. Spatial support in SQLite is based on the OpenGIS Geometry Model." = "Can store a single spatial value of types POINT, LINESTRING or POLYGON. Spatial support in SQLite is based on the OpenGIS Geometry Model.";
-
-/* Bundle Editor : Remove-Bundle: cancel button
- cancel
- cancel button
- Open Files : Bundle : Already-Installed : Cancel button
- Preferences : Network : Custom SSH client : warning dialog : cancel button
- shutdown server : confirmation dialog : cancel button */
+/* Button that cancels a dialog or an operation in progress. */
 "Cancel" = "Cancel";
-
-/* sql import : charset error alert : cancel button */
 
 /* cancelling task status message */
 "Cancelling..." = "Cancelling...";
@@ -922,8 +684,6 @@
 /* change table type message */
 "Change table type" = "Change table type";
 
-/* unsaved changes informative message */
-
 /* quitting app informal alert title */
 "Close the app?" = "Close the app?";
 
@@ -933,27 +693,11 @@
 /* character set client: %@ */
 "character set client: %@" = "character set client: %@";
 
-
-
 /* check option: %@ */
 "check option: %@" = "check option: %@";
 
-/* check selected items menu item */
-
-/* check table menu item */
-
-
-
-/* check view menu item */
-
 /* checking field data for editing task description */
 "Checking field data for editing..." = "Checking field data for editing...";
-
-
-/* checksum selected items menu item */
-
-/* checksum table menu item */
-
 
 /* menu item for choose db */
 "Choose Database..." = "Choose Database...";
@@ -970,8 +714,6 @@
 /* clear global history menu item title */
 "Clear Global History" = "Clear Global History";
 
-/* clear history for %@ menu title */
-
 /* clear history message */
 "Clear History?" = "Clear History?";
 
@@ -986,10 +728,6 @@
 
 /* Close menu item */
 "Close" = "Close";
-
-/* close tab context menu item */
-
-/* Close Window menu item */
 
 /* collation label (Navigator) */
 "Collation" = "Collation";
@@ -1015,32 +753,14 @@
 /* Title of action menu item to comment selection */
 "Comment Selection" = "Comment Selection";
 
-/* connect button */
-
-/* Connect via socket button */
-
-/* connection established message */
-
 /* description for connected notification */
 "Connected to %@" = "Connected to %@";
-
-/* message of panel when connection to db failed */
-
-/* Generic connecting very short status message */
 
 /* window title string indicating that sp is connecting */
 "Connecting…" = "Connecting…";
 
-/* error while reading connection data file */
-
-/* message error while reading connection data file and suggesting to save it under a differnet name */
-
-/* connection failed title */
-
 /* Connection file is encrypted */
 "Connection file is encrypted" = "Connection file is encrypted";
-
-/* Connection success very short status message */
 
 /* Console */
 "Console" = "Console";
@@ -1054,8 +774,7 @@
 /* content filter clause is empty tooltip. */
 "Content Filter clause is empty." = "Content Filter clause is empty.";
 
-/* continue button
- Continue button title */
+/* Button that proceeds after a warning. */
 "Continue" = "Continue";
 
 /* continue to print message */
@@ -1067,43 +786,23 @@
 /* Copy as RTF */
 "Copy as RTF" = "Copy as RTF";
 
-/* copy create func syntax menu item
- Table List : Context Menu : copy CREATE FUNCTION syntax */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Function Syntax" = "Copy Create Function Syntax";
 
-/* copy create proc syntax menu item
- Table List : Context Menu : Copy CREATE PROCEDURE syntax
- Table List : Gear Menu : Copy CREATE PROCEDURE syntax */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Procedure Syntax" = "Copy Create Procedure Syntax";
 
-/* copy create syntaxes menu item
- Table List : Context Menu : Copy CREATE syntax (multiple selection)
- Table List : Gear Menu : Copy CREATE syntax (multiple selection) */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Syntaxes" = "Copy Create Syntaxes";
 
-/* copy create table syntax menu item
- Table List : Context Menu : Copy CREATE syntax (single table)
- Table List : Gear Menu : Copy CREATE syntax (single table) */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create Table Syntax" = "Copy Create Table Syntax";
 
-/* copy create view syntax menu item
- Table List : Context Menu : Copy CREATE view statement
- Table List : Gear Menu : Copy CREATE view statement */
+/* Table list menu command that copies the SQL definition of the selection. */
 "Copy Create View Syntax" = "Copy Create View Syntax";
-
-/* copy server variable name menu item */
-
-/* copy server variable names menu item */
-
-/* copy server variable value menu item */
-
-/* copy server variable values menu item */
-
 
 /* Error when we can't parse/split file as CSV */
 "Could not parse file as CSV" = "Could not parse file as CSV";
-
-/* message when database selection failed */
 
 /* Alter Database : Query Failed ($1 = sqlite error message) */
 "Couldn't alter database.\nSQLite said: %@" = "Couldn't alter database.\nSQLite said: %@";
@@ -1138,8 +837,6 @@
 /* message of panel when an item cannot be renamed */
 "Couldn't duplicate '%@'.\nSQLite said: %@" = "Couldn't duplicate '%1$@'.\nSQLite said: %2$@";
 
-/* message of panel when flushing privs failed */
-
 /* message of panel when table information cannot be retrieved */
 "Couldn't get create syntax.\nSQLite said: %@" = "Couldn't get create syntax.\nSQLite said: %@";
 
@@ -1173,11 +870,8 @@
 /* Table Info Section : table create options */
 "create_options: %@" = "create_options: %@";
 
-/* created: %@
- Table Info Section : time+date table was created at */
+/* Table information. %@ is the creation date and time. */
 "created: %@" = "created: %@";
-
-/* description of polygon */
 
 /* Creating table task string */
 "Creating %@..." = "Creating %@...";
@@ -1194,36 +888,26 @@
 /* Bundle Editor : Fallback Input source dropdown : 'current word' item */
 "Current Word" = "Current Word";
 
-/* SSH connection : debug header with user-defined ssh binary */
-
 /* customize file name label */
 "Customize Filename (%@)" = "Customize Filename (%@)";
 
 /* data access: %@ (%@) */
 "data access: %@ (%@)" = "data access: %1$@ (%2$@)";
 
-/* Bundle Editor : Scope dropdown : 'data table' item
- data table menu item label */
+/* Data table scope in the bundle editor and bundle menus. */
 "Data Table" = "Data Table";
 
 /* Bundle Editor : Outline View : 'Data Table' item : tooltip */
 "Data Table Scope\ncommands will run on the Content and Query data tables" = "Data Table Scope\ncommands will run on the Content and Query data tables";
 
-/* export filename database token
- export header database label
- export source
- Table Structure : Collation dropdown : 'item is the same as the collation of database' marker
- Table Structure : Encoding dropdown : 'item is database default' marker */
+/* Database label in export headers and filename tokens. */
 "Database" = "Database";
 
-/* Bundle Editor : Scope=Data-Table : Trigger dropdown : 'database changed' item
- Bundle Editor : Scope=General : Trigger dropdown : 'database changed' item */
+/* Bundle trigger that runs when the database selection changes. */
 "Database changed" = "Database changed";
 
 /* message of panel when no db name is given */
 "Database must have a name." = "Database must have a name.";
-
-/* databsse rename unsupported message */
 
 /* export filename date token */
 "Date" = "Date";
@@ -1231,17 +915,10 @@
 /* export filename date token */
 "Day" = "Day";
 
-/* Add Table Sheet : Collation : Default (unknown)
- Collation Dropdown : Default (unknown)
- default label
- Table Structure : Collation dropdown : 'item is the same as the default collation of the row's charset' marker */
+/* Default selection in a settings menu, including the collation menu. */
 "Default" = "Default";
 
-/* Add Table : Collation : Default ($1 = collation name)
- Charset Dropdown : Default item ($1 = charset name)
- Collation Dropdown : Default ($1 = collation name)
- Collation Dropdown : Default collation for given charset ($1 = collation name)
- New Table Sheet : Table Engine Dropdown : Default */
+/* Default option in a database settings menu. %@ names the default value. */
 "Default (%@)" = "Default (%@)";
 
 /* default bundles update */
@@ -1259,9 +936,6 @@
 /* definer: %@ */
 "definer: %@" = "definer: %@";
 
-/* description of enum */
-"Defines a list of members, of which every field can use at most one. Values are sorted by their index number (starting at 0 for the first member)." = "Defines a list of members, of which every field can use at most one. Values are sorted by their index number (starting at 0 for the first member).";
-
 /* delete button */
 "Delete" = "Delete";
 
@@ -1274,8 +948,6 @@
 /* delete database message */
 "Delete database '%@'?" = "Delete database '%@'?";
 
-/* delete database message */
-
 /* delete field message */
 "Delete field '%@'?" = "Delete field '%@'?";
 
@@ -1284,8 +956,6 @@
 
 /* delete functions menu title */
 "Delete Functions" = "Delete Functions";
-
-/* delete database message */
 
 /* delete index message */
 "Delete index '%@'?" = "Delete index '%@'?";
@@ -1326,12 +996,8 @@
 /* delete views menu title */
 "Delete Views" = "Delete Views";
 
-/* Preferences : Network : SSL Chiper suites : List seperator */
-
 /* discard changes button */
 "Discard changes" = "Discard changes";
-
-/* description for disconnected notification */
 
 /* do update operator tooltip */
 "Do UPDATE where field contents match" = "Do UPDATE where field contents match";
@@ -1342,15 +1008,11 @@
 /* message of panel asking for confirmation for inserting large text from dragging action */
 "Do you really want to proceed with %@ of data?" = "Do you really want to proceed with %@ of data?";
 
-/* shutdown server : confirmation dialog : title */
-
 /* Document query favorite scope */
 "Document" = "Document";
 
 /* dtd identifier label (Navigator) */
 "DTD Identifier" = "DTD Identifier";
-
-
 
 /* text showing that app is writing dump */
 "Dumping..." = "Dumping...";
@@ -1361,27 +1023,20 @@
 /* duplicate func menu title */
 "Duplicate Function..." = "Duplicate Function...";
 
-/* duplicate host message */
-
 /* duplicate proc menu title */
 "Duplicate Procedure..." = "Duplicate Procedure...";
 
 /* duplicate table menu title */
 "Duplicate Table..." = "Duplicate Table...";
 
-/* duplicate user message */
-
 /* duplicate view menu title */
 "Duplicate View..." = "Duplicate View...";
-
 
 /* edit filter */
 "Edit Filters…" = "Edit Filters…";
 
 /* Edit row button */
 "Edit row" = "Edit row";
-
-/* toolbar item label for switching to the Table Structure tab */
 
 /* edit theme list label */
 "Edit Theme List…" = "Edit Theme List…";
@@ -1391,8 +1046,6 @@
 
 /* empty query message */
 "Empty query" = "Empty query";
-
-/* SQLite search language code - eg in http://search.sqlite.com/search?q=select&site=refman-50&lr=lang_en */
 
 /* encoding label (Navigator) */
 "Encoding" = "Encoding";
@@ -1409,16 +1062,10 @@
 /* Missing query favorite name alert message */
 "Enter a query name or choose a favorite to replace." = "Enter a query name or choose a favorite to replace.";
 
-/* enter connection details label */
-
-/* SSH key password prompt */
-
-/* Bundle Editor : Fallback Input source dropdown : 'entire content' item
- Bundle Editor : Scope=Field : Input source dropdown: 'entire content' item */
+/* Bundle input source that uses the entire field contents. */
 "Entire Content" = "Entire Content";
 
-/* Bundle Editor : Copy-Command-Error : error dialog title
- error */
+/* Generic error dialog title. */
 "Error" = "Error";
 
 /* error adding field message */
@@ -1430,15 +1077,11 @@
 /* error adding new table message */
 "Error adding new table" = "Error adding new table";
 
-
 /* error changing field message */
 "Error changing field" = "Error changing field";
 
 /* error changing table collation message */
 "Error changing table collation" = "Error changing table collation";
-
-/* error changing table comment message */
-"Error changing table comment" = "Error changing table comment";
 
 /* error changing table encoding message */
 "Error changing table encoding" = "Error changing table encoding";
@@ -1452,12 +1095,8 @@
 /* error for bash command ($1), $2=message */
 "Error for “%1$@”:\n%2$@" = "Error for “%1$@”:\n%2$@";
 
-
 /* error occurred */
 "error occurred" = "error occurred";
-
-/* error reading import file */
-
 
 /* error retrieving table information message */
 "Error retrieving table information" = "Error retrieving table information";
@@ -1467,9 +1106,6 @@
 
 /* error truncating table message */
 "Error truncating table" = "Error truncating table";
-
-
-
 
 /* error while converting color scheme data */
 "Error while converting color scheme data" = "Error while converting color scheme data";
@@ -1498,21 +1134,14 @@
 /* error while fetching the optimized field type message */
 "Error while fetching the optimized field type" = "Error while fetching the optimized field type";
 
-
 /* error while importing table message */
 "Error while importing table" = "Error while importing table";
 
-/* Open Files : Bundle : Install-Error : error dialog title
- Open Files : Bundle : UUID : Error dialog title */
+/* Title of the alert when bundle installation fails. */
 "Error while installing Bundle" = "Error while installing Bundle";
 
 /* error while installing color theme file */
 "Error while installing color theme file" = "Error while installing color theme file";
-
-/* Bundle Editor : Trash-Bundle(s)-Error : error dialog title
- error while moving %@ to trash
- Open Files : Bundle : Already-Installed : Delete-Old-Error : Could not delete old bundle before installing new version. */
-
 
 /* error while parsing CREATE TABLE syntax */
 "Error while parsing CREATE TABLE syntax" = "Error while parsing CREATE TABLE syntax";
@@ -1523,16 +1152,11 @@
 /* error while reading data file */
 "Error while reading data file" = "Error while reading data file";
 
-
 /* Bundle Editor : Save-Bundle-Error : error dialog title */
 "Error while saving the Bundle." = "Error while saving the Bundle.";
 
-/* Bundle Editor : Save-and-Close-Error : error dialog title */
-
 /* Errors title */
 "Errors" = "Errors";
-
-/* Sqlite Help Viewer : Help Topic: Example section title */
 
 /* Bundle Editor : BLOB dropdown : 'exclude BLOB' item */
 "exclude BLOB" = "exclude BLOB";
@@ -1551,8 +1175,6 @@
 
 /* status text when the user runs EXPLAIN against a non-SELECT/WITH or multi-statement query */
 "EXPLAIN is only supported for a single SELECT or WITH statement." = "EXPLAIN is only supported for a single SELECT or WITH statement.";
-
-/* export selected favorites menu item */
 
 /* text showing that the application is importing a supplied format */
 "Exporting %@" = "Exporting %@";
@@ -1584,10 +1206,6 @@
 /* favorites label */
 "Favorites" = "Favorites";
 
-/* favorites export error message */
-
-/* favorites import error message */
-
 /* export label showing that the app is fetching data */
 "Fetching data..." = "Fetching data...";
 
@@ -1596,11 +1214,6 @@
 
 /* fetching database structure in progress */
 "fetching database structure in progress" = "fetching database structure in progress";
-
-/* fetching table data for completion in progress message */
-"fetching table data…" = "fetching table data…";
-
-/* popup menuitem for field (showing only if disabled) */
 
 /* Field */
 "Field" = "Field";
@@ -1617,8 +1230,6 @@
 /* Table Content result editing error - could not identify original row */
 "Field is not editable. No matching record found.\nReload table, check the encoding, or try to add\na primary key field or more fields\nin the view declaration of '%@' to identify\nfield origin unambiguously." = "Field is not editable. No matching record found.\nReload table, check the encoding, or try to add\na primary key field or more fields\nin the view declaration of '%@' to identify\nfield origin unambiguously.";
 
-/* error while reading data file */
-
 /* File read error title (Import Dialog) */
 "File read error" = "File read error";
 
@@ -1634,8 +1245,6 @@
 /* filter tables menu item */
 "Filter Tables" = "Filter Tables";
 
-/* export source */
-
 /* filtering failed. please try again. tooltip */
 "Filtering failed. Please try again." = "Filtering failed. Please try again.";
 
@@ -1647,16 +1256,6 @@
 
 /* description for finished importing notification */
 "Finished importing %@" = "Finished importing %@";
-
-
-/* flush selected items menu item */
-
-/* flush table menu item */
-
-
-/* flush view menu item */
-
-/* title of panel when successfully flushed privs */
 
 /* For BIT fields only “1” or “0” are allowed. */
 "For BIT fields only “1” or “0” are allowed." = "For BIT fields only “1” or “0” are allowed.";
@@ -1673,9 +1272,7 @@
 /* functions */
 "functions" = "functions";
 
-/* Bundle Editor : Scope dropdown : 'general' item
- general menu item label
- general preference pane name */
+/* General preferences pane or general bundle scope. */
 "General" = "General";
 
 /* general preference pane tooltip */
@@ -1690,21 +1287,14 @@
 /* export header generation time label */
 "Generation Time" = "Generation Time";
 
-/* connection view : get server public key checkbox */
-
-/* Content Filter Manager : Filter Entry List: 'Global' Header
- Query Favorites : List : Section Heading : global query favorites */
+/* Section for content filters or query favorites shared by all databases. */
 "Global" = "Global";
 
 /* Query Favorites : List : Section Heading : global : tooltip */
 "Globally stored favorites" = "Globally stored favorites";
 
-/* Preferences : Notifications : status text : notification setup */
-
 /* Gzip compression export summary - within a sentence */
 "Gzip compression" = "Gzip compression";
-
-/* SQLite Help Viewer : Results list : Page title */
 
 /* hide console */
 "Hide Console" = "Hide Console";
@@ -1712,20 +1302,11 @@
 /* hide navigator */
 "Hide Navigator" = "Hide Navigator";
 
-/* hide tab bar */
-
 /* Hide Toolbar menu item */
 "Hide Toolbar" = "Hide Toolbar";
 
-/* export filename host token
- export header host label */
+/* Host label in export headers and filename tokens. */
 "Host" = "Host";
-
-/* description of double */
-"IEEE 754 double-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results." = "IEEE 754 double-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results.";
-
-/* description of float */
-"IEEE 754 single-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results." = "IEEE 754 single-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results.";
 
 /* ignore button */
 "Ignore" = "Ignore";
@@ -1760,8 +1341,6 @@
 /* import field operator tooltip */
 "Import field" = "Import field";
 
-/* import file does not exist message */
-
 /* Export file format cannot be imported warning */
 "Import of the selected data is currently not supported." = "Import of the selected data is currently not supported.";
 
@@ -1792,14 +1371,10 @@
 /* header for blank info pane */
 "INFORMATION" = "INFORMATION";
 
-/* New Table Sheet : Table Collation Dropdown : Default inherited from database
- New Table Sheet : Table Encoding Dropdown : Default inherited from database */
-
 /* initializing export label */
 "Initializing..." = "Initializing...";
 
-/* Bundle Editor : Scope dropdown : 'input field' item
- input field menu item label */
+/* Input field scope in the bundle editor and bundle menus. */
 "Input Field" = "Input Field";
 
 /* input field  doesn't support insertion of snippets. */
@@ -1823,18 +1398,8 @@
 /* Open Files : Bundle : Already-Installed : 'Update Bundle' question dialog title */
 "Installing Bundle" = "Installing Bundle";
 
-/* insufficient details message */
-
-/* insufficient details informative message */
-
-/* insufficient SSH tunnel details informative message */
-
-/* insufficient details informative message */
-
 /* Interpret data as: */
 "Interpret data as:" = "Interpret data as:";
-
-/* Invalid database very short status message */
 
 /* export : import settings : file error title */
 "Invalid file supplied!" = "Invalid file supplied!";
@@ -1857,28 +1422,38 @@
 /* javascript exception */
 "JavaScript Exception" = "JavaScript Exception";
 
-/* javascript parsing error */
-
 /* key label (Navigator) */
 "Key" = "Key";
 
+/* SQLite integer column type help */
+"Integer affinity. Only INTEGER PRIMARY KEY can alias the rowid." = "Integer affinity. Only INTEGER PRIMARY KEY can alias the rowid.";
+
+/* SQLite text column type help */
+"Text affinity. Numeric values are converted to text." = "Text affinity. Numeric values are converted to text.";
+
+/* SQLite real column type help */
+"Real affinity. Numeric values are read as floating-point numbers." = "Real affinity. Numeric values are read as floating-point numbers.";
+
+/* SQLite blob column type help */
+"Blob affinity. Values retain their storage class. A STRICT BLOB column accepts binary data." = "Blob affinity. Values retain their storage class. A STRICT BLOB column accepts binary data.";
+
+/* SQLite numeric column type help */
+"Numeric affinity. Numeric text is converted to an integer or a real number when possible." = "Numeric affinity. Numeric text is converted to an integer or a real number when possible.";
+
+/* SQLite strict ANY column type help */
+"In a STRICT table, ANY preserves each value and its storage class." = "In a STRICT table, ANY preserves each value and its storage class.";
+
+/* Table structure column header and column visibility menu */
+"Column index" = "Key";
+
 /* keyword label for color table (Prefs > Editor) */
 "Keyword" = "Keyword";
-
-/* kill button */
-
-/* kill connection message */
-
-/* kill query message */
 
 /* Last Error Message */
 "Last Error Message" = "Last Error Message";
 
 /* Last Used entry in favorites menu */
 "Last Used" = "Last Used";
-
-/* range for json type */
-"Limited to @@max_allowed_packet" = "Limited to @@max_allowed_packet";
 
 /* Loading table task string */
 "Loading %@..." = "Loading %@...";
@@ -1901,33 +1476,6 @@
 /* Low memory export summary */
 "Low memory" = "Low memory";
 
-/* range of decimal */
-"M (precision): Up to 65 digits\nD (scale): 0 to 30 digits" = "M (precision): Up to 65 digits\nD (scale): 0 to 30 digits";
-
-/* range for blob type
- range for varbinary type */
-"M: %@ to %@ bytes" = "M: %1$@ to %2$@ bytes";
-
-/* range for text type
- range for varchar type */
-"M: %@ to %@ characters" = "M: %1$@ to %2$@ characters";
-
-/* range for longtext type */
-"M: %@ to %@ characters (4 GiB)" = "M: %1$@ to %2$@ characters (4 GiB)";
-
-/* range for binary type */
-"M: 0 to 255 bytes" = "M: 0 to 255 bytes";
-
-/* range for char type */
-"M: 0 to 255 characters" = "M: 0 to 255 characters";
-
-/* range for bit type */
-"M: 1 (default) to 64" = "M: 1 (default) to 64";
-
-/* connection view : ssl : key file picker : wrong format error description */
-
-/* connection view : ssl : client cert picker : wrong format error description */
-
 /* match field menu item */
 "Match Field" = "Match Field";
 
@@ -1946,18 +1494,11 @@
 /* Maximum text length is set to %llu. Inserted text was truncated. */
 "Maximum text length is set to %llu. Inserted text was truncated." = "Maximum text length is set to %llu. Inserted text was truncated.";
 
-/* message column title */
-"Message" = "Message";
-
-/* mgtemplateengine error */
-
 /* export filename date token */
 "Month" = "Month";
 
 /* multiple selection */
 "multiple selection" = "multiple selection";
-
-/* SQLite connecting very short status message */
 
 /* sqlite 8.4 invalid auto increment title */
 "AUTO_INCREMENT is unavailable" = "AUTO_INCREMENT is unavailable";
@@ -1965,30 +1506,11 @@
 /* sqlite error message */
 "SQLite Error" = "SQLite Error";
 
-/* sqlite help */
-
-/* SQLite Help for Selection */
-
-/* SQLite Help for Word */
-
-/* sqlite help categories */
-
-/* sqlite 8.4 invalid auto increment message */
-
-/* sqlite said message */
-"SQLite said:" = "SQLite said:";
-
-/* shutdown server : error dialog : message */
-
 /* message of panel when error while adding row to db */
 "SQLite said:\n\n%@" = "SQLite said:\n\n%@";
 
 /* Preferences : Themes : Initial filename for 'Export' */
 "MyTheme" = "MyTheme";
-
-/* network preference pane name */
-
-/* network preference pane tooltip */
 
 /* file preference pane name */
 "Files" = "Files";
@@ -2007,8 +1529,6 @@
 
 /* Content Filter Manager : Initial name for new filter */
 "New Filter" = "New Filter";
-
-/* new folder placeholder name */
 
 /* Bundle Editor : Default name for a new bundle in the menu */
 "New Name" = "New Name";
@@ -2043,8 +1563,6 @@
 /* no item found message */
 "No item found" = "No item found";
 
-/* SSH tunnel could not be created because no local port could be allocated */
-
 /* database picker : shown when the search matches no database */
 "No Matching Databases" = "No Matching Databases";
 
@@ -2057,20 +1575,7 @@
 /* error that no query favorites found */
 "No query favorites found." = "No query favorites found.";
 
-/* Sqlite Help Viewer : Search : No results */
-
-/* Bundle Editor : Fallback Input source dropdown : 'none' item
- Bundle Editor : Scope=? : ? dropdown: 'None' item
- Bundle Editor : Scope=Data-Table : Input source dropdown: 'none' item
- Bundle Editor : Scope=Data-Table : Output dropdown : 'none' item
- Bundle Editor : Scope=Data-Table : Trigger dropdown : 'none' item
- Bundle Editor : Scope=Field : Input source dropdown: 'None' item
- Bundle Editor : Scope=Field : Output dropdown : 'none' item
- Bundle Editor : Scope=Field : Trigger dropdown : 'none' item
- Bundle Editor : Scope=General : Input source dropdown: 'None' item
- Bundle Editor : Scope=General : Output dropdown : 'none' item
- Bundle Editor : Scope=General : Trigger dropdown : 'none' item
- compression: none */
+/* Menu option for no bundle input, output or trigger, or no export compression. */
 "None" = "None";
 
 /* not available label */
@@ -2082,20 +1587,10 @@
 /* numeric label for color table (Prefs > Editor) */
 "Numeric" = "Numeric";
 
-/* Bundle Editor : Copy-Command-Error : OK button
- Bundle Editor : Save-and-Close-Error : OK button
- Bundle Editor : Save-Bundle-Error : OK button
- Bundle Editor : Trash-Bundle(s)-Error : OK button
- OK
- OK button
- Open Files : Bundle : Already-Installed : Delete-Old-Error : OK button
- Open Files : Bundle : Install-Error : OK button
- Open Files : Bundle : UUID : OK button
- Preferences : Network : Custom SSH client : warning dialog : accept button */
 /* table Content : rule filter editor : AND/OR popup : combine with OR */
 "OR (any condition)" = "OR (any condition)";
 
-/* table Content : rule filter editor : AND/OR popup and group rows : combine with OR */
+/* Alternative between conditions in the bundle editor. */
 "OR" = "OR";
 
 "OK" = "OK";
@@ -2109,48 +1604,29 @@
 /* Only one dragged item allowed. */
 "Only one dragged item allowed." = "Only one dragged item allowed.";
 
-
-/* open function in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Function in New Tab" = "Open Function in New Tab";
 
-/* Table List : Context Menu : duplicate connection to new window
- Table List : Gear Menu : duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Function in New Window" = "Open Function in New Window";
 
-/* open connection in new tab context menu item */
-
-/* menu item open in new window */
-
-/* open procedure in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Procedure in New Tab" = "Open Procedure in New Tab";
 
-/* Table List : Context Menu : duplicate connection to new window
- Table List : Gear Menu : duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Procedure in New Window" = "Open Procedure in New Window";
 
-/* open table in new tab title
- open table in new table title */
+/* Table list menu command that opens the selected object. */
 "Open Table in New Tab" = "Open Table in New Tab";
 
-/* Table List : Context Menu : Duplicate connection to new window
- Table List : Gear Menu : Duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open Table in New Window" = "Open Table in New Window";
 
-/* open view in new tab title
- open view in new table title */
+/* Table list menu command that opens the selected object. */
 "Open View in New Tab" = "Open View in New Tab";
 
-/* Tables List : Context Menu : Duplicate connection to new window
- Tables List : Gear Menu : Duplicate connection to new window */
+/* Table list menu command that opens the selected object. */
 "Open View in New Window" = "Open View in New Window";
-
-/* menu item open %@ in new window */
-
-
-/* optimize selected items menu item */
-
-/* optimize table menu item */
-
 
 /* Optimized type for field %@ */
 "Optimized type for field '%@'" = "Optimized type for field '%@'";
@@ -2161,14 +1637,8 @@
 /* Query favorite replacement picker label */
 "Or replace an existing favorite:" = "Or replace an existing favorite:";
 
-/* Passed parameter couldn't be interpreted. Only string or array (with 2 elements) are allowed. */
-
 /* Permission Denied */
 "Permission Denied" = "Permission Denied";
-
-/* please choose a favorite connection view label */
-
-/* message of panel when ssh details are incomplete */
 
 /* Please enter the password */
 "Please enter the password for ‘%@’:" = "Please enter the password for ‘%@’:";
@@ -2206,16 +1676,13 @@
 /* Query cancelled error */
 "Query cancelled." = "Query cancelled.";
 
-/* Query cancel by resetting connection error */
-
 /* query editor preference pane name */
 "Query Editor" = "Query Editor";
 
 /* query editor preference pane tooltip */
 "Query Editor Preferences" = "Query Editor Preferences";
 
-/* query logging currently disabled label
- query logging disabled label */
+/* Status message in the query console. */
 "Query logging is currently disabled" = "Query logging is currently disabled";
 
 /* Query favorite save sheet name label */
@@ -2224,41 +1691,11 @@
 /* query result print heading */
 "Query Result" = "Query Result";
 
-/* export source */
-
 /* Query Status */
 "Query Status" = "Query Status";
 
-/* table status : row count query failed : error title */
-"Querying row count failed" = "Querying row count failed";
-
-/* Quick connect item label */
-
 /* quote label for color table (Prefs > Editor) */
 "Quote" = "Quote";
-
-/* databsse rename unsupported informative message */
-
-/* range for serial type */
-"Range: %@ to %@" = "Range: %1$@ to %2$@";
-
-/* range for time type */
-"Range: -838:59:59.0 to 838:59:59.0\nF (precision): 0 (1s) to 6 (1µs)" = "Range: -838:59:59.0 to 838:59:59.0\nF (precision): 0 (1s) to 6 (1µs)";
-
-/* range for year type */
-"Range: 0000, 1901 to 2155" = "Range: 0000, 1901 to 2155";
-
-/* range for set type */
-"Range: 1 to 64 members\n1, 2, 3, 4 or 8 bytes storage" = "Range: 1 to 64 members\n1, 2, 3, 4 or 8 bytes storage";
-
-/* range for datetime type */
-"Range: 1000-01-01 00:00:00.0 to 9999-12-31 23:59:59.999999\nF (precision): 0 (1s) to 6 (1µs)" = "Range: 1000-01-01 00:00:00.0 to 9999-12-31 23:59:59.999999\nF (precision): 0 (1s) to 6 (1µs)";
-
-/* range for date type */
-"Range: 1000-01-01 to 9999-12-31" = "Range: 1000-01-01 to 9999-12-31";
-
-/* range for timestamp type */
-"Range: 1970-01-01 00:00:01.0 to 2038-01-19 03:14:07.999999\nF (precision): 0 (1s) to 6 (1µs)" = "Range: 1970-01-01 00:00:01.0 to 2038-01-19 03:14:07.999999\nF (precision): 0 (1s) to 6 (1µs)";
 
 /* text showing that app is reading dump */
 "Reading..." = "Reading...";
@@ -2278,8 +1715,7 @@
 /* remote error */
 "Remote Error" = "Remote Error";
 
-/* Bundle Editor : Remove-Bundle: remove button
- remove button */
+/* Button for removing the selected item. */
 "Remove" = "Remove";
 
 /* remove all button */
@@ -2303,7 +1739,6 @@
 /* removing index task status message */
 "Removing index..." = "Removing index...";
 
-
 /* rename func menu title */
 "Rename Function..." = "Rename Function...";
 
@@ -2312,12 +1747,6 @@
 
 /* rename table menu title */
 "Rename Table..." = "Rename Table...";
-
-
-/* repair selected items menu item */
-
-/* repair table menu item */
-
 
 /* Replace button */
 "Replace" = "Replace";
@@ -2328,43 +1757,8 @@
 /* Bundle Editor : Scope=Field : Output dropdown : 'replace selection' item */
 "Replace Selection" = "Replace Selection";
 
-/* description of year */
-"Represents a 4 digit year value, stored as 1 byte. Invalid values are converted to 0000 and two digit values 0 to 69 will be converted to years 2000 to 2069, resp. values 70 to 99 to years 1970 to 1999.\nThe YEAR(2) type was removed in SQLite 5.7.5." = "Represents a 4 digit year value, stored as 1 byte. Invalid values are converted to 0000 and two digit values 0 to 69 will be converted to years 2000 to 2069, resp. values 70 to 99 to years 1970 to 1999.\nThe YEAR(2) type was removed in SQLite 5.7.5.";
-
-/* description of multilinestring */
-"Represents a collection of LineStrings." = "Represents a collection of LineStrings.";
-
-/* description of geometrycollection */
-"Represents a collection of objects of any other single- or multi-valued spatial type. The only restriction being, that all objects must share a common coordinate system." = "Represents a collection of objects of any other single- or multi-valued spatial type. The only restriction being, that all objects must share a common coordinate system.";
-
-/* description of multipolygon */
-"Represents a collection of Polygons. The Polygons making up the MultiPolygon must not intersect." = "Represents a collection of Polygons. The Polygons making up the MultiPolygon must not intersect.";
-
-/* description of multipoint */
-"Represents a set of Points without specifying any kind of relation and/or order between them." = "Represents a set of Points without specifying any kind of relation and/or order between them.";
-
-/* description of point */
-"Represents a single location in coordinate space using X and Y coordinates. The point is zero-dimensional." = "Represents a single location in coordinate space using X and Y coordinates. The point is zero-dimensional.";
-
-/* description of linestring */
-"Represents an ordered set of coordinates where each consecutive pair of two points is connected by a straight line." = "Represents an ordered set of coordinates where each consecutive pair of two points is connected by a straight line.";
-
-/* connection view : get server public key help */
-
 /* required placeholder string */
 "required" = "required";
-
-/* description of smallint */
-"Requires 2 bytes storage space. M is the optional display width and does not affect the possible value range." = "Requires 2 bytes storage space. M is the optional display width and does not affect the possible value range.";
-
-/* description of mediumint */
-"Requires 3 bytes storage space. M is the optional display width and does not affect the possible value range." = "Requires 3 bytes storage space. M is the optional display width and does not affect the possible value range.";
-
-/* description of int */
-"Requires 4 bytes storage space. M is the optional display width and does not affect the possible value range. INTEGER is an alias to this type." = "Requires 4 bytes storage space. M is the optional display width and does not affect the possible value range. INTEGER is an alias to this type.";
-
-/* description of bigint */
-"Requires 8 bytes storage space. M is the optional display width and does not affect the possible value range. Note: Arithmetic operations might fail for large numbers." = "Requires 8 bytes storage space. M is the optional display width and does not affect the possible value range. Note: Arithmetic operations might fail for large numbers.";
 
 /* reset auto_increment after deletion of all rows message */
 "Reset AUTO_INCREMENT after deletion\n(only for Delete ALL ROWS IN TABLE)?" = "Reset AUTO_INCREMENT after deletion\n(only for Delete ALL ROWS IN TABLE)?";
@@ -2417,8 +1811,6 @@
 /* Title of action menu item to run current query in custom query view */
 "Run Current Query" = "Run Current Query";
 
-/* toolbar item label for switching to the Run Query tab */
-
 /* Title of button to run query just before text caret in custom query view */
 "Run Previous" = "Run Previous";
 
@@ -2440,7 +1832,7 @@
 /* Running single query string */
 "Running query..." = "Running query...";
 
-/* Save trigger button label */
+/* Button for saving edits or a query favorite. */
 "Save" = "Save";
 
 /* Save All to Favorites */
@@ -2485,18 +1877,11 @@
 /* database picker : search field placeholder */
 "Search Databases" = "Search Databases";
 
-/* Search in SQLite Documentation */
-
-/* Search in SQLite Help */
-
 /* Select Active Query */
 "Select Active Query" = "Select Active Query";
 
 /* toolbar item for selecting a db */
 "Select Database" = "Select Database";
-
-/* selected items */
-"selected items" = "selected items";
 
 /* invalid auto increment fallback field type */
 "selected" = "selected";
@@ -2519,40 +1904,25 @@
 /* table structure : indexes : delete index : no columns error : description */
 "RowPen could not find any columns belonging to this index. Maybe it has been removed already?" = "RowPen could not find any columns belonging to this index. Maybe it has been removed already?";
 
-/* Preferences : Network : Custom SSH client : warning dialog message */
-
 /* rowpen URL scheme command not supported. */
 "rowpen URL scheme command not supported." = "rowpen URL scheme command not supported.";
 
 /* rowpen url Scheme Error */
 "rowpen URL Scheme Error" = "rowpen URL Scheme Error";
 
-/* Table Structure : Collation dropdown : 'item is the same as the collation of server' marker
- Table Structure : Encoding dropdown : 'item is server default' marker */
-"Server" = "Server";
-
-/* Add Database : Charset dropdown : default item ($1 = charset name)
- Add Database : Collation dropdown : default item ($1 = collation name) */
+/* Default option in the Add Database sheet. %@ names the character set or collation. */
 "Server Default (%@)" = "Server Default (%@)";
-
-/* server processes window title (var = hostname) */
 
 /* Initial filename for 'Save session' file */
 "Session" = "Session";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as html' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as html' item
- Bundle Editor : Scope=General : Output dropdown : 'show as html' item */
+/* Output format for a command in the bundle editor. */
 "Show as HTML" = "Show as HTML";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as html tooltip' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as html tooltip' item
- Bundle Editor : Scope=General : Output dropdown : 'show as html tooltip' item */
+/* Output format for a command in the bundle editor. */
 "Show as HTML Tooltip" = "Show as HTML Tooltip";
 
-/* Bundle Editor : Scope=Data-Table : Output dropdown : 'show as text tooltip' item
- Bundle Editor : Scope=Field : Output dropdown : 'show as text tooltip' item
- Bundle Editor : Scope=General : Output dropdown : 'show as text tooltip' item */
+/* Output format for a command in the bundle editor. */
 "Show as Text Tooltip" = "Show as Text Tooltip";
 
 /* show console */
@@ -2573,29 +1943,14 @@
 /* show create view syntax menu item */
 "Show Create View Syntax..." = "Show Create View Syntax...";
 
-/* Show detail button */
-
-/* SQLite Help Viewer : Results list : Link tooltip */
-
 /* show navigator */
 "Show Navigator" = "Show Navigator";
-
-/* show tab bar */
 
 /* tooltip for toolbar item for show console */
 "Show the console which shows all SQLite commands performed by RowPen" = "Show the console which shows all SQLite commands performed by RowPen";
 
 /* Show Toolbar menu item */
 "Show Toolbar" = "Show Toolbar";
-
-/* filtered item count */
-
-/* shutdown server : confirmation dialog : shutdown button */
-
-/* shutdown server : error dialog : title */
-
-/* range of integer types */
-"Signed: %@ to %@\nUnsigned: %@ to %@" = "Signed: %1$@ to %2$@\nUnsigned: %3$@ to %4$@";
 
 /* Table Info Section : table size on disk */
 "size: %@" = "size: %@";
@@ -2608,10 +1963,6 @@
 
 /* beta build label */
 "Beta Build" = "Beta Build";
-
-/* socket connection failed title */
-
-/* socket not found title */
 
 /* Some export folders not writable explanatory text */
 "Some of the target export folders are not writable.  Please select a new export location and try again." = "Some of the target export folders are not writable.  Please select a new export location and try again.";
@@ -2631,28 +1982,6 @@
 /* Connection Secured via SSL information text */
 "Connection Secured via SSL" = "Connection Secured via SSL";
 
-/* SSH connected titlebar marker */
-
-/* SSH connecting very short status message */
-
-/* SSH connecting titlebar marker */
-
-/* SSH connection failed title */
-
-/* SSH disconnected titlebar marker */
-
-/* SSH key check error */
-
-/* title when ssh tunnel port forwarding failed */
-
-/* SSL certificate authority file check error */
-
-/* SSL certificate file check error */
-
-/* SSL requested but not used title */
-
-/* SSL key file check error */
-
 /* Standard memory export summary */
 "Standard memory" = "Standard memory";
 
@@ -2671,29 +2000,8 @@
 /* Stop query string */
 "Stop query" = "Stop query";
 
-/* description of timestamp */
-
-/* description of datetime */
-"Stores a date and time of day. The representation is YYYY-MM-DD HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00 00:00:00.0. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F." = "Stores a date and time of day. The representation is YYYY-MM-DD HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00 00:00:00.0. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F.";
-
-/* description of date */
-"Stores a date without time information. The representation is YYYY-MM-DD. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00." = "Stores a date without time information. The representation is YYYY-MM-DD. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00.";
-
-/* description of time */
-"Stores a time of day, duration or time interval. The representation is HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 00:00:00. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F." = "Stores a time of day, duration or time interval. The representation is HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 00:00:00. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F.";
-
 /* toolbar item label for switching to the Table Structure tab */
 "Structure" = "Structure";
-
-
-
-
-/* message of panel when successfully flushed privs */
-
-
-
-
-
 
 /* tooltip for toolbar item for switching to the Run Query tab */
 "Switch to the Run Query tab" = "Switch to the Run Query tab";
@@ -2707,18 +2015,13 @@
 /* tooltip for toolbar item for switching to the Table Structure tab */
 "Switch to the Table Structure tab" = "Switch to the Table Structure tab";
 
-/* tooltip for toolbar item for switching to the User Manager tab */
-
 /* description for table syntax copied notification */
 "Syntax for %@ table copied" = "Syntax for %@ table copied";
 
 /* table */
 "table" = "table";
 
-/* csv export table heading
- table
- Table Structure : Collation dropdown : 'item is the same as the collation of table' marker
- Table Structure : Encoding dropdown : 'item is table default' marker */
+/* Table heading in CSV exports and marker for inherited table settings. */
 "Table" = "Table";
 
 /* export label showing that the app is fetching data for a specific table */
@@ -2730,12 +2033,8 @@
 /* export label showing app if writing data for a specific table */
 "Table %lu of %lu (%@): Writing data..." = "Table %1$lu of %2$lu (%3$@): Writing data...";
 
-/* Bundle Editor : Scope=Data-Table : Trigger dropdown : 'table changed' item
- Bundle Editor : Scope=General : Trigger dropdown : 'table changed' item */
+/* Bundle trigger that runs when the table selection changes. */
 "Table changed" = "Table changed";
-
-/* table checksum message */
-
 
 /* table content print heading */
 "Table Content" = "Table Content";
@@ -2788,19 +2087,11 @@
 /* header for table & views list */
 "TABLES & VIEWS" = "TABLES & VIEWS";
 
-/* Connection test very short status message */
-
-/* SQLite connection test very short status message */
-
-/* SSH testing very short status message */
-
 /* text label for color table (Prefs > Editor) */
 "Text" = "Text";
 
 /* Text is too long. Maximum text length is set to %llu. */
 "Text is too long. Maximum text length is set to %llu." = "Text is too long. Maximum text length is set to %llu.";
-
-/* Release notes dialog title thanking user for upgrade */
 
 /* Open Files : Bundle : Install-Error : Destination path already exists error dialog message */
 "The Bundle ‘%@’ already exists." = "The Bundle ‘%@’ already exists.";
@@ -2818,8 +2109,6 @@
 "view '%@'" = "view '%@'";
 
 "‘%@’ Bundle contains legacy components" = "‘%@’ Bundle contains legacy components";
-
-/* message while reading a spf file which matches non-supported formats. */
 
 /* the color theme ‘%@’ already exists. */
 "The color theme ‘%@’ already exists." = "The color theme ‘%@’ already exists.";
@@ -2848,14 +2137,8 @@
 /* unsaved theme informative message */
 "The current color theme is unsaved. Do you want to proceed without saving it?" = "The current color theme is unsaved. Do you want to proceed without saving it?";
 
-/* Short important release note for swap of custom query buttons */
-
 /* the following default bundles were updated:\n%@\nyour modifications were stored as “(user)”. */
 "The following default Bundles were updated:\n%@\nYour modifications were stored as “(user)”." = "The following default Bundles were updated:\n%@\nYour modifications were stored as “(user)”.";
-
-/* favorites export error informative message */
-
-/* favorites import error informative message */
 
 /* table structure : indexes : delete index : error 1553 : description */
 "The foreign key relationship '%@' has a dependency on index '%@'. This relationship must be removed before the index can be deleted.\n\nAre you sure you want to continue to delete the relationship and the index? This action cannot be undone." = "The foreign key relationship '%1$@' has a dependency on index '%2$@'. This relationship must be removed before the index can be deleted.\n\nAre you sure you want to continue to delete the relationship and the index? This action cannot be undone.";
@@ -2872,8 +2155,6 @@
 /* message of panel when no rows have been affected after writing to the db */
 "The row was not written to the SQLite database. You probably haven't changed anything.\nReload the table to be sure that the row exists and use a primary key for your table.\n(This error can be turned off in the preferences.)" = "The row was not written to the SQLite database. You probably haven't changed anything.\nReload the table to be sure that the row exists and use a primary key for your table.\n(This error can be turned off in the preferences.)";
 
-/* export : import settings : file version error description ($1 = is version, $2 = list of supported versions); note: the u00A0 is a non-breaking space, do not add more whitespace. */
-
 /* Query favorite replacement explanation */
 "The selected favorite keeps its name and location." = "The selected favorite keeps its name and location.";
 
@@ -2886,36 +2167,11 @@
 /* export : import settings : file error description */
 "The selected file is either not a valid SPF file or severely corrupted." = "The selected file is either not a valid SPF file or severely corrupted.";
 
-/* dialog authentication prompt : fallback message when the server sends no prompt text */
-
-/* dialog authentication prompt : warning shown when a password is asked for over a plaintext connection */
-
-/* dialog authentication prompt : warning before sending an answer over TLS without verified server identity */
-/* description of tinyint */
-"The smallest integer type, requires 1 byte storage space. M is the optional display width and does not affect the possible value range." = "The smallest integer type, requires 1 byte storage space. M is the optional display width and does not affect the possible value range.";
-
-/* message of panel when connection to socket failed because optional socket could not be found */
-
 /* sql import : charset error alert : detail message */
 "The SQL file uses utf8mb4 encoding, but your SQLite version only supports the limited utf8 subset.\n\nYou can continue the import, but any non-BMP characters in the SQL file (eg. some typographic and scientific special characters, archaic CJK logograms, emojis) will be unrecoverably lost!" = "The SQL file uses utf8mb4 encoding, but your SQLite version only supports the limited utf8 subset.\n\nYou can continue the import, but any non-BMP characters in the SQL file (eg. some typographic and scientific special characters, archaic CJK logograms, emojis) will be unrecoverably lost!";
 
 /* SQL file open error */
 "The SQL file you selected could not be found or read." = "The SQL file you selected could not be found or read.";
-
-
-/* Prompt for SSH password when direct fetch failed */
-
-/* SSH tunnel authentication failed message */
-
-/* SSH tunnel unexpectedly closed */
-
-/* SSH tunnel was closed by remote host message */
-
-/* SSH tunnel forwarding port connection refused message */
-
-/* SSH tunnel unable to bind to local port message */
-
-/* SSH tunnel failed or timed out message */
 
 /* message of panel when loading of table failed and presumably due to used filter argument */
 "The table data couldn't be loaded presumably due to used filter clause. \n\nSQLite said: %@" = "The table data couldn't be loaded presumably due to used filter clause. \n\nSQLite said: %@";
@@ -2955,46 +2211,6 @@
 /* table structure : indexes : delete index : error 1553, no FK found : description */
 "This index cannot be deleted, because it is used by an existing foreign key relationship.\n\nPlease remove the relationship, before trying to remove this index.\n\nSQLite said: %@" = "This index cannot be deleted, because it is used by an existing foreign key relationship.\n\nPlease remove the relationship, before trying to remove this index.\n\nSQLite said: %@";
 
-/* description of serial */
-"This is an alias for BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE." = "This is an alias for BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE.";
-
-/* description of dec
- description of fixed
- description of numeric */
-"This is an alias for DECIMAL." = "This is an alias for DECIMAL.";
-
-/* description of double real */
-"This is an alias for DOUBLE, unless REAL_AS_FLOAT is configured." = "This is an alias for DOUBLE, unless REAL_AS_FLOAT is configured.";
-
-/* description of double precision */
-"This is an alias for DOUBLE." = "This is an alias for DOUBLE.";
-
-/* description of bool
- description of boolean */
-"This is an alias for TINYINT(1)." = "This is an alias for TINYINT(1).";
-
-/* Table Structure : Collation dropdown : database marker tooltip */
-
-/* Table Structure : Collation dropdown : default marker tooltip */
-
-/* Table Structure : Collation dropdown : table marker tooltip */
-
-/* Table Structure : Collation dropdown : server marker tooltip */
-"This is the default collation of this server." = "This is the default collation of this server.";
-
-/* Table Structure : Encoding dropdown : database marker tooltip */
-
-/* Table Structure : Encoding dropdown : table marker tooltip */
-
-/* Table Structure : Encoding dropdown : server marker tooltip */
-"This is the default encoding of this server." = "This is the default encoding of this server.";
-
-/* user has no hosts informative message */
-
-/* error removing host informative message */
-
-/* shutdown server : confirmation dialog : message */
-
 /* export filename time token */
 "Time" = "Time";
 
@@ -3022,40 +2238,11 @@
 /* add index error message */
 "Unable to add index" = "Unable to add index";
 
-
-
-
-
-/* message of panel when connection to host failed due to access denied error */
-
-/* message of panel when SSH port forwarding failed */
-
-/* message of panel when connection to host failed */
-
-/* message of panel when connection to host failed */
-
-
 /* error deleting index message */
 "Unable to delete index" = "Unable to delete index";
 
 /* error deleting relation message */
 "Unable to delete relation" = "Unable to delete relation";
-
-
-
-/* unable to get list of users message */
-
-/* error killing connection message */
-
-/* error killing query message */
-
-
-
-
-/* error removing host message */
-
-
-
 
 /* message of panel when connection to db failed after selecting from popupbutton */
 "Unable to select database %@.\nPlease check you have the necessary privileges to view the database, and that the database still exists." = "Unable to select database %@.\nPlease check you have the necessary privileges to view the database, and that the database still exists.";
@@ -3069,38 +2256,14 @@
 /* warning */
 "Unknown file format" = "Unknown file format";
 
-/* unsaved changes message */
-
 /* unsaved theme message */
 "Unsaved Theme" = "Unsaved Theme";
-
-/* Preferences : Network : Custom SSH client : warning dialog title */
 
 /* export : import settings : file version error title */
 "Unsupported version for export settings!" = "Unsupported version for export settings!";
 
-/* Name for an untitled connection */
-
 /* Title of a new RowPen Document */
 "Untitled %ld" = "Untitled %ld";
-
-/* range for mediumblob type */
-"Up to %@ bytes (16 MiB)" = "Up to %@ bytes (16 MiB)";
-
-/* range for longblob type */
-"Up to %@ bytes (4 GiB)" = "Up to %@ bytes (4 GiB)";
-
-/* range for mediumtext type */
-"Up to %@ characters (16 MiB)" = "Up to %@ characters (16 MiB)";
-
-/* range for enum type */
-"Up to %@ distinct members (<%@ in practice)\n1-2 bytes storage" = "Up to %1$@ distinct members (<%2$@ in practice)\n1-2 bytes storage";
-
-/* range for tinyblob type */
-"Up to 255 bytes" = "Up to 255 bytes";
-
-/* range for tinytext type */
-"Up to 255 characters" = "Up to 255 characters";
 
 /* Open Files : Bundle : Already-Installed : Update button */
 "Update" = "Update";
@@ -3123,18 +2286,8 @@
 /* URL scheme command was terminated by user */
 "URL scheme command was terminated by user" = "URL scheme command was terminated by user";
 
-/* URL scheme command %@ unsupported */
-
-/* Use 127.0.0.1 button */
-
-/* use standard connection button */
-
-/* user has no hosts message */
-
 /* user-defined value */
 "User-defined value" = "User-defined value";
-
-/* toolbar item label for switching to the User Manager tab */
 
 /* CSV Field Mapping : Table View : Tooltip for fields with NULL value */
 "Value will be imported as SQLite NULL" = "Value will be imported as SQLite NULL";
@@ -3142,15 +2295,11 @@
 /* variable label for color table (Prefs > Editor) */
 "Variable" = "Variable";
 
-/* version */
-
 /* export header version label */
 "Version" = "Version";
 
 /* view */
 "view" = "view";
-
-/* Release notes button title */
 
 /* header for view info pane */
 "VIEW INFORMATION" = "VIEW INFORMATION";
@@ -3166,12 +2315,6 @@
 
 /* warning */
 "Warning" = "Warning";
-
-/* Short important release note for why password prompts may occur */
-
-/* Important release notes informational text, single change */
-
-/* Important release notes informational text, multiple changes */
 
 /* WHERE clause not valid */
 "WHERE clause not valid" = "WHERE clause not valid";
@@ -3212,30 +2355,14 @@
 /* You cannot delete the last field in a table. Delete the table instead. */
 "You cannot delete the last field in a table. Delete the table instead." = "You cannot delete the last field in a table. Delete the table instead.";
 
-/* SSL connection requested but not established error detail */
-
 /* Query Favorites : List : Section Heading : current connection document : tooltip (arg is the name of the spf file) */
 "‘%@’ based favorites" = "‘%@’ based favorites";
 
 /* table column header. Read: 'Showing all content filters for fields of type %@' (ContentFilterManager) */
 "‘%@’ Fields Content Filters" = "‘%@’ Fields Content Filters";
 
-/* Export file already exists message */
-
-/* Bundle Editor : Outline View : Bundle item : tooltip */
-
-/* Export file creation error title */
-
-/* %@ couldn't be parsed. You can edit the column setup but the column will not be shown in the Content view; please report this issue to the RowPen team using the Help menu item. */
-
-/* connection view : ssl : client cert file picker : wrong format error title */
-
-/* connection view : ssl : key file picker : wrong format error title */
-
 /* text shown when there are App Sandbox Issues */
 "App Sandbox Issue" = "App Sandbox Issue";
-
-/* Stale Bookmarks error title */
 
 /* App Sandbox info link text */
 "App Sandbox Info" = "App Sandbox Info";
@@ -3246,24 +2373,11 @@
 /* error while selecting file message */
 "The selected file is not a valid file.\n\nPlease try again.\n\nClass: %@" = "The selected file is not a valid file.\n\nPlease try again.\n\nClass: %@";
 
-/* known hosts not writable error message */
-
-/* known hosts is invalid message */
-
-/* known hosts contains quote message */
-
-/* SSH Tunnel Debugging menu and window title */
-"SSH Tunnel Debugging Info" = "SSH Tunnel Debugging Info";
-
-/* Question to user to see if they would like to re-request access */
-
 /* single stale bookmark alert message */
 "RowPen found 1 stale secure bookmark. You can continue launching now, or open Files preferences to refresh or revoke it." = "RowPen found 1 stale secure bookmark. You can continue launching now, or open Files preferences to refresh or revoke it.";
 
 /* multiple stale bookmarks alert message */
 "RowPen found %d stale secure bookmarks. You can continue launching now, or open Files preferences to refresh or revoke them." = "RowPen found %d stale secure bookmarks. You can continue launching now, or open Files preferences to refresh or revoke them.";
-
-/* Question to user to see if they would like to request access to missing bookmarks */
 
 /* single missing bookmark alert message */
 "RowPen found 1 missing secure bookmark. You can request access now, or cancel and update it later in Files preferences." = "RowPen found 1 missing secure bookmark. You can request access now, or cancel and update it later in Files preferences.";
@@ -3271,18 +2385,8 @@
 /* multiple missing bookmarks alert message */
 "RowPen found %d missing secure bookmarks. You can request access now, or cancel and update them later in Files preferences." = "RowPen found %d missing secure bookmarks. You can request access now, or cancel and update them later in Files preferences.";
 
-/* known hosts advance menu item title */
-
-/* The answer, yes */
-
 /* open files preferences button */
 "Open Files Preferences" = "Open Files Preferences";
-
-/* request access button */
-
-/* Shown to remind users of their stale bookmarks */
-
-/* Title for Stale Secure Bookmarks help window */
 
 /* Title for Export Error alert */
 "Export Error" = "Export Error";
@@ -3290,19 +2394,11 @@
 /* Message for Export Error alert */
 "Error while writing to the export file. Could not open file: %@" = "Error while writing to the export file. Could not open file: %@";
 
-/* Message for User window error */
-
-/* Title for User window error */
-
 /* Title for Stale Bookmark file selection dialog */
 "Please re-select the file '%@' in order to restore RowPen's access." = "Please re-select the file '%@' in order to restore RowPen's access.";
 
 /* Title for File Preference file selection dialog */
 "Please choose a file or folder to grant RowPen access to." = "Please choose a file or folder to grant RowPen access to.";
-
-/* Title for Network Preference ssh config file selection dialog */
-
-/* Title for Network Preference ssh known hosts file selection dialog */
 
 /* Message for field editor JSON segment when JSON is invalid */
 "Invalid JSON" = "Invalid JSON";
@@ -3312,10 +2408,6 @@
 
 /* Error message when a bash task fails to start */
 "Couldn't launch task.\nException reason: %@\n ENV length: %lu" = "Couldn't launch task.\nException reason: %@\n ENV length: %lu";
-
-/* Error message title when we failed to create new connection view */
-
-/* New Connection Error informative message */
 
 /* new version is available alert title */
 "A new version is available" = "A new version is available";
@@ -3335,23 +2427,11 @@
 /* downloading new version window message */
 "Downloading RowPen - %@" = "Downloading RowPen - %@";
 
-/* downloading new version time remaining estimate text */
-
 /* downloading new version failure alert title */
 "Download Failed" = "Download Failed";
 
-/* Tool tip for the Show alert when update is available preference on the Notifications pane */
-"Only available for GitHub downloads" = "Only available for GitHub downloads";
-
 /* Tool tip warning for when the user sets auto-complete delay to zero */
 "WARNING: Setting the auto-complete delay to 0.0 can result in strange output." = "WARNING: Setting the auto-complete delay to 0.0 can result in strange output.";
-
-/* downloading new version bytes of bytes done */
-
-/* Time zone set failed informative message */
-
-/* Menu item title for checking for updates */
-"Check for Updates..." = "Check for Updates...";
 
 /* Warning message during connection in case the variable skip-show-database is set to ON */
 "The skip-show-database variable of the database server is set to ON. Thus, you won't be able to list databases unless you have the SHOW DATABASES privilege.\n\nHowever, the databases are still accessible directly through SQL queries depending on your privileges." = "The skip-show-database variable of the database server is set to ON. Thus, you won't be able to list databases unless you have the SHOW DATABASES privilege.\n\nHowever, the databases are still accessible directly through SQL queries depending on your privileges.";
@@ -3359,18 +2439,14 @@
 /* Error alert title when the request to GitHub fails */
 "GitHub Request Failed" = "GitHub Request Failed";
 
-/* Info alert title when there are Newer Releases Available */
+/* Alert title when the installed version is current. */
 "No Newer Release Available" = "No Newer Release Available";
 
-/* Info alert message when there are Newer Releases Available */
+/* Alert message when the installed version is current. */
 "You are currently running the latest release." = "You are currently running the latest release.";
 
 /* Alert button, disable the warning when skip-show-database is set to on */
 "Never show this again" = "Never show this again";
-
-/* Info alert when editing a generated column */
-
-/* Release note / info modal about change in latest release about column behavior */
 
 /* Menu option to pin a view to the top of the list of tables */
 "Pin View" = "Pin View";
@@ -3408,127 +2484,17 @@
 /* rowpen URL scheme error: LaunchFavorite alert description (favorite name not found) */
 "The variable in the ?name= query parameter could not be matched with any of your favorites." = "The variable in the ?name= query parameter could not be matched with any of your favorites.";
 
-/* Vault connection: invalid host or port supplied */
-
-/* Vault connection: HTTP error from Vault API (%d = HTTP status code) */
-
-/* Vault connection: response body could not be parsed (%@ = detail) */
-
-/* Vault OIDC login: user cancelled the browser flow */
-
-/* Vault OIDC login: could not open a local callback port */
-
-/* Vault OIDC login: browser callback did not arrive within the timeout */
-
-/* Vault OIDC login: callback query string was malformed (%@ = detail) */
-
-/* Vault auth manager: Vault host or credentials path not configured */
-
-/* Vault auth manager: OIDC login flow failed */
-
-/* Vault auth manager: credentials endpoint returned an error */
-
-/* Vault auth manager: credentials endpoint returned empty username/password */
-
-/* Vault connect-time validation: Vault host field is empty */
-
-/* Vault connect-time validation: credentials path field is empty */
-
-/* Vault connect-time validation: DB host field is empty */
-
-/* Vault connection: error sheet title when credential generation fails */
-
-/* Vault save-favorite validation: DB host field is empty */
-
-/* Vault save-favorite validation: Vault host field is empty */
-
-/* Vault save-favorite validation: credentials path field is empty */
-
 /* Cell context menu filter submenu title */
 "Filter by Selected Value" = "Filter by Selected Value";
 
-/* MCP pref: enable checkbox */
-
-/* MCP pref: port label */
-
-/* MCP pref: port hint */
-
-/* MCP pref: choose button */
-
-/* MCP preference pane name */
-
-/* MCP preference pane tooltip */
-
-/* MCP pref: invalid port alert */
-
-/* MCP pref: port range */
-
-/* MCP pref: open panel prompt */
-
-/* MCP pref: open panel message */
-
-/* MCP pref: status disabled */
-
-/* MCP pref: status running */
-
-/* MCP pref: status stopped */
-
-/* MCP start error title */
-
-/* MCP start error message */
-
-/* MCP pref: read-only checkbox */
-
-/* MCP pref: server row label */
-
-/* MCP pref: export row label */
-
-/* MCP pref: endpoint row label */
-
-/* MCP pref: copy endpoint button */
+/* Copy command in the Edit menu, query console and table views. */
 "Copy" = "Copy";
-
-/* MCP pref: endpoint hint */
-
-/* AWS console sign-in (aws login) error: profile is missing login_session configuration */
-
-/* AWS console sign-in (aws login) error: no cached session on disk */
-
-/* AWS console sign-in (aws login) error: the sign-in session can no longer be renewed */
-
-/* AWS console sign-in (aws login) error: cached session file could not be parsed */
-
-/* AWS IAM Identity Center (aws sso login) error: profile is missing SSO configuration */
-
-/* AWS IAM Identity Center (aws sso login) error: no cached token on disk */
-
-/* AWS IAM Identity Center (aws sso login) error: cached token has expired */
-
-/* AWS IAM Identity Center (aws sso login) error: network request failed */
-
-/* AWS IAM Identity Center (aws sso login) error: response could not be parsed */
-
-/* AWS IAM Identity Center (aws sso login) error: portal denied the request */
-
-/* AWS IAM Identity Center (aws sso login) error: portal request timed out */
-
-/* Import prompt */
 
 /* show optimized field type fallback estimate message */
 "%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version." = "%@\n\nEstimated from current column values because PROCEDURE ANALYSE() is unavailable on this server version.";
 
-/* Multiple duplicates found */
-
-/* 1 duplicate found */
-
-/* Duplicate connection prompt */
-
-/* STS error */
-
 /* PHP serialized editor add child button */
 "Add Child" = "Add Child";
-
-/* Allowed query parameters are */
 
 /* show optimized field type fallback query error message */
 "An error occurred while estimating an optimized field type.\n\nSQLite said: %@" = "An error occurred while estimating an optimized field type.\n\nSQLite said: %@";
@@ -3542,39 +2508,11 @@
 /* PHP serialized editor array type */
 "Array" = "Array";
 
-/* MFA authenticate button */
-
-/* dialog authentication prompt : alert title */
-
-/* AWS authorization failed alert title */
-
-/* AWS directory authorize button */
-
-/* AWS authorization required save message */
-
-/* AWS authorization required message */
-
-/* AWS authorization required title */
-
-/* IAM auth error */
-
-/* AWS credentials error */
-
-/* IAM auth error */
-
-/* AWS IAM auth failed title */
-
-/* MFA dialog title */
-
-/* AWS credentials error */
-
 /* PHP serialized editor boolean type */
 "Boolean" = "Boolean";
 
 /* PHP serialized editor boolean validation error */
 "Boolean values must be true/false or 1/0." = "Boolean values must be true/false or 1/0.";
-
-/* SSH config file error alert title */
 
 /* PHP serialized editor reference add validation error */
 "Cannot add entries while PHP references are present." = "Cannot add entries while PHP references are present.";
@@ -3585,42 +2523,14 @@
 /* PHP serialized editor reference delete validation error */
 "Cannot delete entries while PHP references are present." = "Cannot delete entries while PHP references are present.";
 
-/* Choose file button */
-
-/* Standalone connection window title */
-
-/* message when database selection fails */
-
 /* Connection header */
 "Connection" = "Connection";
-
-/* Connection string copied without password */
-
-/* Connection string with password copied */
-
-/* Copy connection string */
-
-/* Copy with password button */
-
-/* Copy without password button */
-
-/* message shown when local network privacy settings deep link fails */
-
-/* Create new action */
 
 /* content tab : rule filter : drop zone prompt */
 "Drop a value here, or click to add a filter" = "Drop a value here, or click to add a filter";
 
-/* Duplicate connection found */
-
-/* Duplicate connections found */
-
 /* PHP serialized data editor menu item */
 "Edit PHP Serialized Data as Tree" = "Edit PHP Serialized Data as Tree";
-
-/* AWS IAM empty token error */
-
-/* Error parsing connection string */
 
 /* estimating optimized field type task status message */
 "Estimating optimized field type..." = "Estimating optimized field type...";
@@ -3631,18 +2541,6 @@
 /* PHP serialized editor expected delimiter error */
 "Expected delimiter '%c'." = "Expected delimiter '%c'.";
 
-/* IAM auth error */
-
-/* AWS credentials error */
-
-/* IAM auth error */
-
-/* AWS authorization failed alert message */
-
-/* IAM auth error */
-
-/* AWS credentials error */
-
 /* PHP serialized editor float type */
 "Float" = "Float";
 
@@ -3652,40 +2550,14 @@
 /* PHP serialized editor float validation error */
 "Float values must be a valid number, INF, -INF, or NAN." = "Float values must be a valid number, INF, -INF, or NAN.";
 
-/* Found connection string label */
-
-/* Import connection string prompt */
-
-/* placeholder when AWS IAM auth is enabled */
-
-/* SSH config file error alert - Go to network settings button */
-
-/* Fallback password hide button title */
-
-/* Hide password tooltip */
-
 /* Import from clipboard button */
 "Import from Clipboard" = "Import from Clipboard";
-
-/* Import from clipboard or file */
 
 /* PHP serialized editor integer type */
 "Integer" = "Integer";
 
 /* PHP serialized editor integer validation error */
 "Integer values may only contain digits and an optional leading minus sign." = "Integer values may only contain digits and an optional leading minus sign.";
-
-/* AWS credentials error */
-
-/* Invalid AWS directory alert title */
-
-/* Invalid connection string */
-
-/* Invalid MFA code title */
-
-/* RDS IAM auth error */
-
-/* STS error */
 
 /* PHP serialized editor invalid boolean error */
 "Invalid PHP boolean value." = "Invalid PHP boolean value.";
@@ -3696,25 +2568,11 @@
 /* PHP serialized editor invalid integer error */
 "Invalid PHP integer value." = "Invalid PHP integer value.";
 
-/* Invalid query parameters given */
-
-/* STS error */
-
 /* PHP serialized editor invalid count error */
 "Invalid serialized length or count." = "Invalid serialized length or count.";
 
 /* charset fallback warning title */
 "Limited Character Set Metadata" = "Limited Character Set Metadata";
-
-/* title for local network privacy alert */
-
-/* IAM auth error */
-
-/* STS error */
-
-/* Redacted connection string fallback */
-
-/* STS error */
 
 /* Menu item for standalone connection window */
 "New Connection Window" = "New Connection Window";
@@ -3737,10 +2595,6 @@
 /* open apple release notes button */
 "Open Apple Release Notes" = "Open Apple Release Notes";
 
-/* button title to open local network privacy settings */
-
-/* connection view : name field placeholder */
-
 /* PHP serialized editor invalid key error */
 "PHP array keys must be integers or strings." = "PHP array keys must be integers or strings.";
 
@@ -3753,29 +2607,11 @@
 /* PHP serialized editor maximum nesting depth error */
 "PHP serialized data exceeds the maximum supported nesting depth." = "PHP serialized data exceeds the maximum supported nesting depth.";
 
-/* connection authentication failure message */
-
-/* Invalid MFA code message */
-
-/* Invalid AWS directory alert message */
-
-/* MFA dialog message */
-
 /* removed macos runtime warning title */
 "Removed macOS Runtime" = "Removed macOS Runtime";
 
-/* SSH config file error alert - Reset to default button */
-
 /* PHP serialized editor container inspector text */
 "Select a scalar value to edit it. Arrays and objects can be expanded in the tree." = "Select a scalar value to edit it. Arrays and objects can be expanded in the tree.";
-
-/* AWS directory selection message */
-
-/* informative text for local network privacy alert (direct) */
-
-/* informative text for local network privacy alert (ssh) */
-
-/* SSH config file error alert message */
 
 /* PHP serialized editor input encoding error */
 "Serialized data cannot be encoded using the field encoding." = "Serialized data cannot be encoded using the field encoding.";
@@ -3789,21 +2625,11 @@
 /* PHP serialized editor string decoding error */
 "Serialized string could not be decoded as text." = "Serialized string could not be decoded as text.";
 
-/* Fallback password reveal button title */
-
-/* Show password checkbox */
-
-/* Skip action */
-
 /* PHP serialized editor string type */
 "String" = "String";
 
 /* PHP serialized editor string length error */
 "String length exceeds available serialized data." = "String length exceeds available serialized data.";
-
-/* STS error */
-
-/* The connection string is not valid */
 
 /* PHP serialized editor invalid tooltip */
 "The current field does not contain valid PHP serialized data." = "The current field does not contain valid PHP serialized data.";
@@ -3814,12 +2640,8 @@
 /* removed macos runtime warning message */
 "This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command." = "This Bundle attempted to run “%@”, but that runtime is not available on this macOS version.\n\nApple deprecated and removed built-in scripting runtimes from macOS updates.\n\nSource materials:\n• %@\n• %@\n\nPlease update the Bundle to use an available runtime or command.";
 
-/* connection failed title */
-
 /* Unable to get database collations for given encoding */
 "Unable to get database collations for given encoding" = "Unable to get database collations for given encoding";
-
-/* title when local network privacy settings deep link fails */
 
 /* PHP serialized editor parse error */
 "Unable to parse PHP serialized data." = "Unable to parse PHP serialized data.";
@@ -3845,68 +2667,8 @@
 /* PHP serialized editor value column */
 "Value" = "Value";
 
-/* Copy connection string password warning */
-
-/* Vault roles refresh button title */
-
-/* vault role refresh in progress title */
-
-/* vault role refresh in progress message */
-
-/* vault creds path required connect message */
-
-/* vault creds path required save message */
-
-/* Vault roles refresh – missing mount */
-
-/* Vault roles refresh – missing mount detail */
-
-/* Vault roles refresh – login confirm */
-
-/* Vault roles refresh – login confirm detail */
-
-/* Vault roles refresh – empty */
-
-/* Vault roles refresh – empty detail */
-
-/* Vault roles refresh – failure */
-
-/* Vault roles refresh – failure detail */
-
-/* Vault OIDC login already in progress */
-
-/* aws login refresh error: the user's AWS password or credentials changed */
-
-/* aws login refresh error: missing IAM permission */
-
-/* aws login refresh error: AWS rejected the refresh token */
-
-/* aws login refresh error: no region for the sign-in session */
-
-/* aws login refresh error: the .aws folder is read-only for RowPen */
-
-/* aws login refresh error: the cached DPoP key cannot be read */
-
-/* aws login refresh error: malformed response */
-
-/* aws login refresh error: request failed; %@ is the underlying error */
-
-/* AWS directory write access panel message */
-
-/* AWS directory write access panel button */
-
 /* Connection lost sheet: default title */
 "Connection Lost" = "Connection Lost";
-
-/* Connection lost sheet: default message */
-
-/* Connection lost sheet: title when the AWS session has lapsed */
-
-/* Connection lost sheet: message when the AWS session has lapsed; %@ is an AWS CLI command */
-
-/* Connection lost sheet: message when an AWS IAM token could not be generated; %@ is the AWS error description */
-
-/* Connection lost sheet: fallback AWS error description */
 
 /* Connection lost sheet: reconnect button */
 "Reconnect" = "Reconnect";
@@ -3950,16 +2712,8 @@
 /* button that reveals a file in Finder */
 "Show in Finder" = "Show in Finder";
 
-/* AWS sign-in recovery; %@ is an AWS CLI command */
-
-/* AWS IAM credentials status message */
-
 /* content tab : rule filter : drop zone tooltip while it shows the WHERE preview */
 "Click for the filter menu: add a filter or an AND/OR group, or copy the WHERE clause" = "Click for the filter menu: add a filter or an AND/OR group, or copy the WHERE clause";
-
-/* Connection error: the cleartext authentication plugin requires TLS */
-
-/* aws login refresh error: the renewed session could not be written to the cache file; %@ is the underlying error */
 
 /* rename database: a column of a recreated view that the server no longer presents; %@ is the column's signature */
 "the column '%@' is missing" = "the column '%@' is missing";
@@ -3982,14 +2736,6 @@
 /* rename database: the column signatures of the views could not be read, so the source database is kept; %1$@ target database, %2$@ source database, %3$@ server error, %4$@ and %5$@ source database */
 "The columns of the recreated views in '%@' could not be compared with those in '%@': %@ The objects were moved, and '%@' was kept; check the views and remove '%@' yourself once you are satisfied." = "The columns of the recreated views in '%1$@' could not be compared with those in '%2$@': %3$@ The objects were moved, and '%4$@' was kept; check the views and remove '%5$@' yourself once you are satisfied.";
 
-/* Error shown for a statement refused while the lost-connection question is open */
-
-/* connection view : ssh : key file picker : public key error title */
-
-/* connection view : ssl : client cert file picker : wrong format error title */
-
-/* connection view : ssl : key file picker : wrong format error title */
-
 /* Content filter: field selector search placeholder. */
 "Search Fields" = "Search Fields";
 
@@ -4001,7 +2747,6 @@
 "About RowPen" = "About RowPen";
 "Accessible Files" = "Accessible Files";
 "Active Query" = "Active Query";
-"Add Database…" = "Add Database…";
 "Add Files…" = "Add Files…";
 "Add New Row" = "Add New Row";
 "Add Column to Target Table…" = "Add Column to Target Table…";
@@ -4012,7 +2757,6 @@
 "Forward In History" = "Forward In History";
 "Clear History" = "Clear History";
 "Clear Menu" = "Clear Menu";
-"Comments:" = "Comments:";
 "Content Filter Manager" = "Content Filter Manager";
 "Convert" = "Convert";
 "Copy as SQL INSERT" = "Copy as SQL INSERT";
@@ -4072,7 +2816,6 @@
 "Limit result to:" = "Limit result to:";
 "Load Theme" = "Load Theme";
 "Move" = "Move";
-"Name" = "Name";
 "New" = "New";
 "New Database" = "New Database";
 "New Index" = "New Index";
@@ -4093,7 +2836,6 @@
 "Refresh Tables" = "Refresh Tables";
 "Remove All..." = "Remove All...";
 "Reset" = "Reset";
-"Reset AUTO_INCREMENT" = "Reset AUTO_INCREMENT";
 "Rows" = "Rows";
 "SQLite Schema" = "SQLite Schema";
 "Save as..." = "Save as...";
@@ -4109,8 +2851,6 @@
 "Status" = "Status";
 "Table Name:" = "Table Name:";
 "Terminate" = "Terminate";
-"Timing" = "Timing";
-"Trigger" = "Trigger";
 "Undo" = "Undo";
 "Variables" = "Variables";
 "Window" = "Window";
@@ -4236,7 +2976,6 @@
 "History Replaces Editor Content" = "History Replaces Editor Content";
 "INDEXES" = "INDEXES";
 "Indent New Lines" = "Indent New Lines";
-"Item" = "Item";
 "Jump to page (⌘J) or view pagination options" = "Jump to page (⌘J) or view pagination options";
 "Key Sheet" = "Key Sheet";
 "Key_name" = "Key_name";
@@ -4251,8 +2990,6 @@
 "Refresh table structure (⌘R)" = "Refresh table structure (⌘R)";
 "Remove Table..." = "Remove Table...";
 "Remove the selected item(s)" = "Remove the selected item(s)";
-"Rename" = "Rename";
-"Rename Database" = "Rename Database";
 "Rename the selected item" = "Rename the selected item";
 "Replaces the current query by the next one coming from the history." = "Replaces the current query by the next one coming from the history.";
 "Replaces the current query by the previous one coming from the history." = "Replaces the current query by the previous one coming from the history.";
@@ -4271,7 +3008,6 @@
 "Shift Right" = "Shift Right";
 "Show Completion List" = "Show Completion List";
 "Show/Hide table content filters" = "Show/Hide table content filters";
-"Source:" = "Source:";
 "Switch Default" = "Switch Default";
 "There have been errors!" = "There have been errors!";
 "Toggle Pin Table" = "Toggle Pin Table";
@@ -4444,12 +3180,12 @@
 "Query execution time label" = "Query execution time label";
 
 /* QueryFavoriteManager interface */
-"$(shell_command) – shell_command will be executed and inserts its result\n\n[press ⌘. to cancel the execution of “shell_command”]\n [only available inside of tab snippets] " = "$(shell_command) – shell_command will be executed and inserts its result\n\n[press ⌘. to cancel the execution of “shell_command”]\n [only available inside of tab snippets] ";
-"$1 – mirrored tab snippet which is a placeholder for the content of tab snippet “1”\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\n\n[may not be used inside of a tab snippet] " = "$1 – mirrored tab snippet which is a placeholder for the content of tab snippet “1”\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\n\n[may not be used inside of a tab snippet] ";
+"$(shell_command) – shell_command will be executed and inserts its result\n\n[press ⌘. to cancel the execution of “shell_command”]\n\U2028[only available inside of tab snippets]\U2028" = "$(shell_command) – shell_command will be executed and inserts its result\n\n[press ⌘. to cancel the execution of “shell_command”]\n\U2028[only available inside of tab snippets]\U2028";
+"$1 – mirrored tab snippet which is a placeholder for the content of tab snippet “1”\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\n\n[may not be used inside of a tab snippet]\U2028" = "$1 – mirrored tab snippet which is a placeholder for the content of tab snippet “1”\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\n\n[may not be used inside of a tab snippet]\U2028";
 "$SP_SELECTED_DATABASE – will be replaced by the selected database name\n\n[only available inside of tab snippets]" = "$SP_SELECTED_DATABASE – will be replaced by the selected database name\n\n[only available inside of tab snippets]";
 "$SP_SELECTED_TABLE – will be replaced by the selected table name\n\n[only available inside of tab snippets]" = "$SP_SELECTED_TABLE – will be replaced by the selected table name\n\n[only available inside of tab snippets]";
 "$SP_SELECTED_TABLES – will be replaced by a comma separated list of all selected table names\n\n[only available inside of tab snippets]" = "$SP_SELECTED_TABLES – will be replaced by a comma separated list of all selected table names\n\n[only available inside of tab snippets]";
-"${1:default_value} – tab key snippet with a definable default value which will be selected\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events] " = "${1:default_value} – tab key snippet with a definable default value which will be selected\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events] ";
+"${1:default_value} – tab key snippet with a definable default value which will be selected\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\U2028" = "${1:default_value} – tab key snippet with a definable default value which will be selected\n\n[“1” can be a number from 0 to 18 and defines the order of tab key down events]\U2028";
 "Add favorite (⌥⌘A)" = "Add favorite (⌥⌘A)";
 "Completion List:" = "Completion List:";
 "Completion Lists:" = "Completion Lists:";
@@ -4504,10 +3240,8 @@
 "No auto-increment counter" = "No auto-increment counter";
 "Table '%@' has no AUTOINCREMENT column, so there is no counter to reset." = "Table '%@' has no AUTOINCREMENT column, so there is no counter to reset.";
 "This is the default encoding of table “%@”." = "This is the default encoding of table “%@”.";
-"This is the default encoding of database “%@”." = "This is the default encoding of database “%@”.";
 "This is the default collation of encoding “%@”." = "This is the default collation of encoding “%@”.";
 "This is the default collation of table “%@”." = "This is the default collation of table “%@”.";
-"This is the default collation of database “%@”." = "This is the default collation of database “%@”.";
 "Connection data file “%@” couldn't be read. Please try to save the document under a different name.\n\nDetails: %@" = "Connection data file “%@” couldn't be read. Please try to save the document under a different name.\n\nDetails: %@";
 "Connection data file couldn't be read. (%@)" = "Connection data file couldn't be read. (%@)";
 "The chosen file “%@” contains ‘%@’ data." = "The chosen file “%@” contains ‘%@’ data.";

@@ -40,7 +40,6 @@
 #import "SPSQLParser.h"
 #import "SPIndexesController.h"
 #import "RegexKitLite.h"
-#import "SPTableFieldValidation.h"
 #import "SPThreadAdditions.h"
 #import "SPServerSupport.h"
 #import "SPExtendedTableInfo.h"
@@ -157,7 +156,7 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 		filteredTableFields = nil;
 		fieldsSortHelper = nil;
 
-		fieldValidation = [[SPTableFieldValidation alloc] init];
+
 		
 		prefs = [NSUserDefaults standardUserDefaults];
 	}
@@ -206,67 +205,8 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 	[tableSourceView setRowHeight:4.0f + NSSizeToCGSize([@"{ǞṶḹÜ∑zgyf" sizeWithAttributes:@{NSFontAttributeName : tableFont}]).height];
 	[indexesTableView setRowHeight:4.0f + NSSizeToCGSize([@"{ǞṶḹÜ∑zgyf" sizeWithAttributes:@{NSFontAttributeName : tableFont}]).height];
 
-	extraFieldSuggestions = @[
-			@"None",
-			@"auto_increment",
-			@"on update CURRENT_TIMESTAMP",
-			@"SERIAL DEFAULT VALUE"
-	];
-
-	// Note that changing the contents or ordering of this array will affect the implementation of 
-	// SPTableFieldValidation. See it's implementation file for more details.
-	typeSuggestions = [@[
-		SADatabaseTinyIntType,
-		SADatabaseSmallIntType,
-		SADatabaseMediumIntType,
-		SADatabaseIntType,
-		SADatabaseBigIntType,
-		SADatabaseFloatType,
-		SADatabaseDoubleType,
-		SADatabaseDoublePrecisionType,
-		SADatabaseRealType,
-		SADatabaseDecimalType,
-		SADatabaseBitType,
-		SADatabaseSerialType,
-		SADatabaseBoolType,
-		SADatabaseBoolean,
-		SADatabaseDecType,
-		SADatabaseFixedType,
-		SADatabaseNumericType,
-		@"--------",
-		SADatabaseCharType,
-		SADatabaseVarCharType,
-		SADatabaseTinyTextType,
-		SADatabaseTextType,
-		SADatabaseMediumTextType,
-		SADatabaseLongTextType,
-		SADatabaseTinyBlobType,
-		SADatabaseMediumBlobType,
-		SADatabaseBlobType,
-		SADatabaseLongBlobType,
-		SADatabaseBinaryType,
-		SADatabaseVarBinaryType,
-		SADatabaseJsonType,
-		SADatabaseEnumType,
-		SADatabaseSetType,
-		@"--------",
-		SADatabaseDateType,
-		SADatabaseDatetimeType,
-		SADatabaseTimestampType,
-		SADatabaseTimeType,
-		SADatabaseYearType,
-		@"--------",
-		SADatabaseGeometryType,
-		SADatabasePointType,
-		SADatabaseLineStringType,
-		SADatabasePolygonType,
-		SADatabaseMultiPointType,
-		SADatabaseMultiLineStringType,
-		SADatabaseMultiPolygonType,
-		SADatabaseGeometryCollectionType,
-	] mutableCopy];
-
-	[fieldValidation setFieldTypes:typeSuggestions];
+	extraFieldSuggestions = @[@"None"];
+	typeSuggestions = [SASQLiteColumnType suggestionsWithStrict:NO];
 	
 	// Add observers for document task activity
 	[[NSNotificationCenter defaultCenter] addObserver:self
@@ -356,7 +296,7 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 	BOOL allowNull = [[[tableDataInstance statusValueForKey:@"Engine"] uppercaseString] isEqualToString:@"CSV"] ? NO : [prefs boolForKey:SPNewFieldsAllowNulls];
 	
 	[[self activeFieldsSource] insertObject:[NSMutableDictionary
-							   dictionaryWithObjects:[NSArray arrayWithObjects:@"", @"INT", @"", @"0", @"0", @"0", allowNull ? @"1" : @"0", @"", [prefs stringForKey:SPNullValue], @"None", @"", nil]
+							   dictionaryWithObjects:[NSArray arrayWithObjects:@"", @"INTEGER", @"", @"0", @"0", @"0", allowNull ? @"1" : @"0", @"", [prefs stringForKey:SPNullValue], @"None", @"", nil]
 							   forKeys:@[@"name", @"type", @"length", @"unsigned", @"zerofill", @"binary", @"null", @"Key", @"default", @"Extra", @"comment"]]
 					  atIndex:insertIndex];
 
@@ -960,9 +900,9 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 
 	NSDictionary *theRow = [[self activeFieldsSource] safeObjectAtIndex:currentlyEditingRow];
 	
-	if ([self _isSQLite84AutoIncrementRuleExtraValue:[theRow objectForKey:@"Extra"]] && ![self _fieldTypeAllowsAutoIncrement:[theRow objectForKey:@"type"]]) {
-		[self _showInvalidAutoIncrementAlertForFieldType:[theRow objectForKey:@"type"]];
-		return NO;
+	if ([SASQLiteColumnType isBlankName:theRow[@"name"]]) {
+		[self cancelRowEditing];
+		return YES;
 	}
 
 	NSString *database = [[tableDocumentInstance database] backtickQuotedString];
@@ -1043,234 +983,10 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 	}
 }
 
-/**
- * Takes the column definition from a dictionary and returns the it to be used
- * with an ALTER statement, e.g.:
- *  `col1` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT
- */
+/** Builds the SQLite declaration for ADD COLUMN. */
 - (NSString *)_buildPartialColumnDefinitionString:(NSDictionary *)theRow
 {
-	NSMutableString *queryString;
-	BOOL fieldDefIncludesLen = NO;
-	
-	NSString *theRowType = @"";
-	NSString *theRowExtra = @"";
-    NSString *theRowGeneratedAlways = @"";
-
-	BOOL specialFieldTypes = NO;
-
-	if ([theRow objectForKey:@"type"])
-		theRowType = [[[theRow objectForKey:@"type"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
-
-	if ([theRow objectForKey:@"Extra"])
-		theRowExtra = [[[theRow objectForKey:@"Extra"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
-
-    if ([theRow objectForKey:@"generatedalways"])
-        theRowGeneratedAlways = [[[theRow objectForKey:@"generatedalways"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
-
-	queryString = [NSMutableString stringWithString:[[theRow objectForKey:@"name"] backtickQuotedString]];
-
-	[queryString appendString:@" "];
-	[queryString appendString:theRowType];
-
-	// Check for pre-defined field type SERIAL
-	if([theRowType isEqualToString:@"SERIAL"]) {
-		specialFieldTypes = YES;
-    }
-    
-	// Check for pre-defined field type BOOL(EAN)
-	else if([theRowType rangeOfRegex:@"(?i)bool(ean)?"].length) {
-		specialFieldTypes = YES;
-
-		if ([[theRow objectForKey:@"null"] integerValue] == 0) {
-			[queryString appendString:@"\n NOT NULL"];
-		} else {
-			[queryString appendString:@"\n NULL"];
-		}
-		// If a NULL value has been specified, and NULL is allowed, specify DEFAULT NULL
-		if ([[theRow objectForKey:@"default"] isEqualToString:[prefs objectForKey:SPNullValue]]) 
-		{
-			if ([[theRow objectForKey:@"null"] integerValue] == 1) {
-				[queryString appendString:@"\n DEFAULT NULL "];
-			}
-		}
-		else if (![(NSString *)[theRow objectForKey:@"default"] length]) {
-			;
-		}
-		// Otherwise, use the provided default
-		else {
-			[queryString appendFormat:@"\n DEFAULT %@ ", [sqliteConnection escapeAndQuoteString:[theRow objectForKey:@"default"]]];
-		}
-	}
-
-	// Check for Length specification
-	else if ([theRow objectForKey:@"length"] && [[[theRow objectForKey:@"length"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] length]) {
-		fieldDefIncludesLen = YES;
-		[queryString appendFormat:@"(%@)", [theRow objectForKey:@"length"]];
-	}
-
-	if(!specialFieldTypes) {
-
-		if ([theRowType isEqualToString:@"JSON"] || [theRowType isEqualToString:@"UUID"]) {
-			// we "see" JSON as a string, but it is not internally to SQLite and so doesn't allow CHARACTER SET/BINARY/COLLATE either.
-		}
-		else if ([fieldValidation isFieldTypeString:theRowType]) {
-			// Add CHARSET
-			NSString *fieldEncoding = [theRow objectForKey:@"encodingName"];
-			if([fieldEncoding length]) {
-				[queryString appendFormat:@"\n CHARACTER SET %@", fieldEncoding];
-			}
-
-			if ([[theRow objectForKey:@"binary"] integerValue] == 1) {
-				[queryString appendString:@"\n BINARY"];
-			}
-			else {
-				// ADD COLLATE
-				// Note: a collate without charset is valid in SQLite. The charset can be determined from a collation.
-				NSString *fieldCollation = [theRow objectForKey:@"collationName"];
-				if([fieldCollation length]) {
-					[queryString appendFormat:@"\n COLLATE %@", fieldCollation];
-				}
-			}
-
-		}
-		else if ([fieldValidation isFieldTypeNumeric:theRowType] && (![theRowType isEqualToString:@"BIT"])) {
-
-			if ([[theRow objectForKey:@"unsigned"] integerValue] == 1) {
-				[queryString appendString:@"\n UNSIGNED"];
-			}
-
-			if ( [[theRow objectForKey:@"zerofill"] integerValue] == 1) {
-				[queryString appendString:@"\n ZEROFILL"];
-			}
-		}
-
-        // Don't provide NULL / NOT NULL for generated field
-        if (![theRowGeneratedAlways length]) {
-            if ([[theRow objectForKey:@"null"] integerValue] == 0 || [theRowExtra isEqualToString:@"SERIAL DEFAULT VALUE"]) {
-                [queryString appendString:@"\n NOT NULL"];
-            }
-            else {
-                [queryString appendString:@"\n NULL"];
-            }
-        }
-
-		// Don't provide any defaults for auto-increment & generated field
-		if (![theRowExtra isEqualToString:@"AUTO_INCREMENT"] && ![theRowGeneratedAlways length]) {
-			NSArray *matches;
-			NSString *defaultValue = [theRow objectForKey:@"default"];
-            // Check if defaultValue is an expression - Must be surrunded by ( and )
-            BOOL defaultValueIsExpression = NO;
-            BOOL defaultValueIsString = NO;
-            if ([defaultValue length]) {
-                NSString *trimmedWhiteSpace = [defaultValue stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-                // if trimmed string is empty, revert to original to avoid crash
-                if ([trimmedWhiteSpace isEqualToString: @""]) {
-                  trimmedWhiteSpace = defaultValue;
-                }
-                unichar firstChar = [trimmedWhiteSpace characterAtIndex:0];
-                unichar lastChar = [trimmedWhiteSpace characterAtIndex:[trimmedWhiteSpace length] - 1];
-                // Check if defaultValue is an expression
-                if (lastChar == ')') {
-                    // To check if brackets appear in pairs, then we assume the string is possibly an expression
-                    // if it's expression by this check so query will be executed and an error will be shown
-                    // TODO: Best possible solution would be checking the input value against the list of known functions/keywords
-                    NSUInteger checkBracketPairs = 0;
-                    for (NSUInteger i = 0; i < [trimmedWhiteSpace length]; i++) {
-                        if ([trimmedWhiteSpace characterAtIndex:i] == '(') {
-                          checkBracketPairs++;
-                        } else if ([trimmedWhiteSpace characterAtIndex:i] == ')') {
-                          checkBracketPairs--;
-                        }
-                    }
-                  
-                  // it means brackets are in pairs
-                  if (checkBracketPairs == 0) {
-                    defaultValueIsExpression = YES;
-                  }
-                }
-                // Check if defaultValue is a string in quotes (single or double)
-                else if ( ((firstChar == '"') && (lastChar == '"')) || ((firstChar == '\'') && (lastChar == '\'')) ) {
-                    defaultValueIsString = YES;
-                }
-            }
-
-            if([defaultValue length] == 0) {
-                //DON'T APPEND AN EMPTY DEFAULT VALUE CLAUSE
-            }
-
-			// If a NULL value has been specified, and NULL is allowed, specify DEFAULT NULL
-			else if ([defaultValue isEqualToString:[prefs objectForKey:SPNullValue]])
-			{
-				if ([[theRow objectForKey:@"null"] integerValue] == 1) {
-					[queryString appendString:@"\n DEFAULT NULL"];
-				}
-			}
-			// Otherwise, if CURRENT_TIMESTAMP was specified for timestamps/datetimes, use that
-			else if ([theRowType isInArray:@[@"TIMESTAMP",@"DATETIME"]] &&
-					[(matches = [[defaultValue uppercaseString] captureComponentsMatchedByRegex:SPCurrentTimestampPattern]) count])
-			{
-				[queryString appendString:@"\n DEFAULT CURRENT_TIMESTAMP"];
-				NSString *userLen = [matches objectAtIndex:1];
-				// sqlite 5.6.4+ allows DATETIME(n) for fractional seconds, which in turn requires CURRENT_TIMESTAMP(n) with the same n!
-				// Also, if the user explicitly added one we should never ignore that.
-				if([userLen length] || fieldDefIncludesLen) {
-					[queryString appendFormat:@"(%@)",([userLen length]? userLen : [theRow objectForKey:@"length"])];
-				}
-			}
-			// If the field is of type BIT, permit the use of single qoutes and also don't quote the default value.
-			// For example, use DEFAULT b'1' as opposed to DEFAULT 'b\'1\'' which results in an error.
-			else if ([theRowType isEqualToString:@"BIT"]) {
-				[queryString appendFormat:@"\n DEFAULT %@", defaultValue];
-			}
-            // *CHAR, *TEXT and *ENUM must be wrapped with single or double quotes for empty string and other default value. Expression are provided as is. TIMESTAMP, DATETIME and DATE must always be wrapped in quotes.
-            else if ([theRowType hasSuffix:@"CHAR"] || [theRowType hasSuffix:@"TEXT"] || [theRowType hasSuffix:@"ENUM"] || [theRowType isInArray:@[@"TIMESTAMP",@"DATETIME",@"DATE",@"INET4",@"INET6"]]) {
-                // If default value is not an expresion or a string, add quotes.
-                if (!defaultValueIsExpression && !defaultValueIsString)
-                    [queryString appendFormat:@"\n DEFAULT %@", [sqliteConnection escapeAndQuoteString:defaultValue]];
-                else
-                    [queryString appendFormat:@"\n DEFAULT %@", defaultValue];
-            }
-			//for ENUM field type
-			else if (([defaultValue length]==0) && [theRowType isEqualToString:@"ENUM"]) {
-				[queryString appendFormat:@" "];
-			}
-            // Otherwise, use the provided default (Can be an expression, int value....)
-            else  {
-                [queryString appendFormat:@"\n DEFAULT %@", defaultValue];
-//                [queryString appendFormat:@"\n DEFAULT %@", [sqliteConnection escapeAndQuoteString:defaultValue]];
-            }
-		}
-
-        // Generated field - set keywords GENERATED ALWAYS AS
-        if ([theRowExtra isEqualToString:@"VIRTUAL GENERATED"] || [theRowExtra isEqualToString:@"STORED GENERATED"]) {
-            [queryString appendFormat:@"\n %@", @"GENERATED ALWAYS AS"];
-        // Other extra
-        } else if ([theRowExtra length] && ![theRowExtra isEqualToString:@"NONE"]) {
-			[queryString appendFormat:@"\n %@", theRowExtra];
-			//fix our own default item if needed
-			if([theRowExtra isEqualToString:@"ON UPDATE CURRENT_TIMESTAMP"] && fieldDefIncludesLen) {
-				[queryString appendFormat:@"(%@)",[theRow objectForKey:@"length"]];
-			}
-		}
-	}
-
-	// Unparsed details - column formats, storage, reference definitions
-	if ([(NSString *)[theRow objectForKey:@"unparsed"] length]) {
-		[queryString appendFormat:@"\n %@", [theRow objectForKey:@"unparsed"]];
-	}
-
-    // Generated field can be VIRTUAL or STORED
-    if ([theRowGeneratedAlways length]) {
-        [queryString appendFormat:@"\n %@", [theRow objectForKey:@"generatedalways"]];
-    }
-
-    // Any column comments
-    if ([(NSString *)[theRow objectForKey:@"comment"] length]) {
-        [queryString appendFormat:@"\n COMMENT %@", [sqliteConnection escapeAndQuoteString:[theRow objectForKey:@"comment"]]];
-    }
-
-	return queryString;
+	return [SASQLiteColumnType definitionFor:theRow nullDisplay:[prefs stringForKey:SPNullValue]];
 }
 
 /**
@@ -1645,146 +1361,9 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 	// Process the indexes into a local array of dictionaries
 	NSArray *tableIndexes = [self convertIndexResultToArray:indexResult];
 
-	// Set the Key column
-	for (NSDictionary *index in tableIndexes)
-	{
-		for (id field in theTableFields)
-		{
-			if ([[field objectForKey:@"name"] isEqualToString:[index objectForKey:@"Column_name"]]) {
-				if ([[index objectForKey:@"Key_name"] isEqualToString:@"PRIMARY"]) {
-					[field setObject:@"PRI" forKey:@"Key"];
-				}
-				else {
-					if ([[field objectForKey:@"typegrouping"] isEqualToString:@"geometry"] &&
-						[[index objectForKey:@"Index_type"] isEqualToString:@"SPATIAL"] &&
-						![field objectForKey:@"Key"]) {
-						[field setObject:@"SPA" forKey:@"Key"];
-					}
-					else {
-						[field setObject:[[index objectForKey:@"Non_unique"] isEqualToString:@"1"] ? @"MUL" : @"UNI" forKey:@"Key"];
-					}
-				}
-
-				break;
-			}
-		}
-	}
-
-
-	// Process all the fields to normalise keys and add additional information
-	for (id theField in theTableFields)
-	{
-		NSString *type = [[[theField objectForKey:@"type"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
-
-		if([type isEqualToString:@"JSON"]) {
-			// SQLite 5.7 manual:
-			// "SQLite handles strings used in JSON context using the utf8mb4 character set and utf8mb4_bin collation.
-			//  Strings in other character set are converted to utf8mb4 as necessary."
-			[theField safeSetObject:@"utf8mb4" forKey:@"encodingName"];
-			[theField safeSetObject:@"utf8mb4_bin" forKey:@"collationName"];
-			[theField safeSetObject:@1 forKey:@"binary"];
-		}
-		else if ([fieldValidation isFieldTypeString:type]) {
-			// The SQLite 4.1 manual says:
-			//
-			// SQLite chooses the column character set and collation in the following manner:
-			//   1. If both CHARACTER SET X and COLLATE Y were specified, then character set X and collation Y are used.
-			//   2. If CHARACTER SET X was specified without COLLATE, then character set X and its default collation are used.
-			//   3. If COLLATE Y was specified without CHARACTER SET, then the character set associated with Y and collation Y.
-			//   4. Otherwise, the table character set and collation are used.
-			NSString *encoding  = [theField objectForKey:@"encoding"];
-			NSString *collation = [theField objectForKey:@"collation"];
-			if(encoding) {
-				if(collation) {
-					// 1
-				}
-				else {
-					collation = [databaseDataInstance getDefaultCollationForEncoding:encoding]; // 2
-				}
-			}
-			else {
-				if(collation) {
-					encoding = [databaseDataInstance getEncodingFromCollation:collation]; // 3
-				}
-				else {
-					encoding = [tableDataInstance tableEncoding]; //4
-					collation = [tableDataInstance statusValueForKey:@"Collation"];
-					if(!collation) {
-						// should not happen, as the TABLE STATUS output always(?) includes the collation
-						collation = [databaseDataInstance getDefaultCollationForEncoding:encoding];
-					}
-				}
-			}
-
-			// SQLite < 4.1 does not support collations (they are part of the charset), it will be nil there
-            if(collation != nil){
-                [theField safeSetObject:collation forKey:@"collationName"];
-            }
-            else{
-                SPLog(@"collation was nil");
-            }
-            if(encoding != nil){
-                [theField safeSetObject:encoding forKey:@"encodingName"];
-            }
-            else{
-                SPLog(@"encoding was nil");
-            }
-
-			// Set BINARY if collation ends with _bin for convenience
-			if (![collation isNSNull] && [collation hasSuffix:@"_bin"]) {
-				[theField setObject:@1 forKey:@"binary"];
-			}
-		}
-
-		// Get possible values if the field is an enum or a set
-		if (([type isEqualToString:@"ENUM"] || [type isEqualToString:@"SET"]) && [theField objectForKey:@"values"]) {
-			[theTableEnumLists setObject:[NSArray arrayWithArray:[theField objectForKey:@"values"]] forKey:[theField objectForKey:@"name"]];
-			[theField setObject:[NSString stringWithFormat:@"'%@'", [[theField objectForKey:@"values"] componentsJoinedByString:@"','"]] forKey:@"length"];
-		}
-
-		// Join length and decimals if any
-		if ([theField objectForKey:@"decimals"])
-			[theField setObject:[NSString stringWithFormat:@"%@,%@", [theField objectForKey:@"length"], [theField objectForKey:@"decimals"]] forKey:@"length"];
-
-		// Normalize default
-		if (![theField objectForKey:@"default"]) {
-			[theField setObject:@"" forKey:@"default"];
-		}
-		else if ([[theField objectForKey:@"default"] isNSNull]) {
-			[theField setObject:[prefs stringForKey:SPNullValue] forKey:@"default"];
-		}
-        else if ([type hasSuffix:@"CHAR"] || [type hasSuffix:@"TEXT"] || [type hasSuffix:@"ENUM"]) {
-            [theField setObject:[sqliteConnection escapeAndQuoteString:[theField objectForKey:@"default"]] forKey:@"default"];
-        }
-
-		// Init Extra field
-		[theField setObject:@"None" forKey:@"Extra"];
-
-		// Check for auto_increment and set Extra accordingly
-		if ([[theField objectForKey:@"autoincrement"] integerValue]) {
-			[theField setObject:@"auto_increment" forKey:@"Extra"];
-		}
-
-        // Check for "generated always virtual | stored" and set Extra accordingly
-        if ([theField objectForKey:@"generatedalways"]) {
-            if ([[theField objectForKey:@"generatedalways"] isEqual:@"VIRTUAL"]) {
-                [theField setObject:@"VIRTUAL GENERATED" forKey:@"Extra"];
-            } else if ([[theField objectForKey:@"generatedalways"] isEqual:@"STORED"]) {
-                [theField setObject:@"STORED GENERATED" forKey:@"Extra"];
-            }
-        }
-
-		// For timestamps/datetime check to see whether "on update CURRENT_TIMESTAMP"  and set Extra accordingly
-		else if ([type isInArray:@[@"TIMESTAMP",@"DATETIME"]] && [[theField objectForKey:@"onupdatetimestamp"] boolValue]) {
-			NSString *ouct = @"on update CURRENT_TIMESTAMP";
-			// restore a length parameter if the field has fractional seconds.
-			// the parameter of current_timestamp MUST match the field's length in that case, so we can just 'guess' it.
-			NSString *fieldLen = [theField objectForKey:@"length"];
-			if([fieldLen length] && ![fieldLen isEqualToString:@"0"]) {
-				ouct = [ouct stringByAppendingFormat:@"(%@)",fieldLen];
-			}
-			[theField setObject:ouct forKey:@"Extra"];
-		}
+	for (NSMutableDictionary *field in theTableFields) {
+		field[@"Key"] = [SASQLiteColumnType indexLabelWithPrimary:[field[@"isprimarykey"] boolValue] indexes:tableIndexes column:field[@"name"]];
+		field[@"default"] = field[@"defaultSQL"] ?: @"";
 	}
 
 	// Set up the table details for the new table, and request an data/interface update
@@ -1867,6 +1446,8 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 
 	// Update the fields and indexes stores
 	[tableFields safeSetArray:[tableDetails safeObjectForKey:@"tableFields"]];
+	typeSuggestions = [SASQLiteColumnType suggestionsWithStrict:[[[tableFields firstObject] objectForKey:@"strict"] boolValue]];
+	[[[tableSourceView tableColumnWithIdentifier:@"type"] dataCell] reloadData];
 
 	[indexesController setFields:tableFields];
 	[indexesController setIndexes:[tableDetails safeObjectForKey:@"tableIndexes"]];
@@ -2131,18 +1712,6 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 				[self _showInvalidAutoIncrementAlertForFieldType:[currentRow objectForKey:@"type"]];
 			}
 
-			// If type is BLOB or TEXT reset DEFAULT since these field types don't allow a default
-			if ([[currentRow objectForKey:@"type"] hasSuffix:@"TEXT"] ||
-				[[currentRow objectForKey:@"type"] hasSuffix:@"BLOB"] ||
-				[[currentRow objectForKey:@"type"] hasPrefix:@"INET"] ||
-				[[currentRow objectForKey:@"type"] isEqualToString:@"JSON"] ||
-				[fieldValidation isFieldTypeGeometry:[currentRow objectForKey:@"type"]] ||
-				([fieldValidation isFieldTypeDate:[currentRow objectForKey:@"type"]] && ![[currentRow objectForKey:@"type"] isEqualToString:@"YEAR"]))
-			{
-				[currentRow setObject:@"" forKey:@"default"];
-				[currentRow setObject:@"" forKey:@"length"];
-			}
-
 			[tableSourceView reloadData];
 		}
 		return;
@@ -2295,60 +1864,8 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 		[aCell setEnabled:NO];
 	}
 	else {
-		// Validate cell against current field type
-		NSString *rowType;
-		NSDictionary *row = [[self activeFieldsSource] safeObjectAtIndex:rowIndex];
-
-		if ((rowType = [row objectForKey:@"type"])) {
-			rowType = [[rowType stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] uppercaseString];
-		}
-
-		// Only string fields allow encoding settings, but JSON only uses utf8mb4
-		if (([[tableColumn identifier] isEqualToString:@"encoding"])) {
-			[aCell setEnabled:(![rowType isEqualToString:@"JSON"] && [fieldValidation isFieldTypeString:rowType])];
-		}
-
-		// Only string fields allow collation settings and string field is not set to BINARY since BINARY sets the collation to *_bin
-		else if ([[tableColumn identifier] isEqualToString:@"collation"]) {
-			// JSON always uses utf8mb4_bin which is already covered by this logic
-			[aCell setEnabled:([fieldValidation isFieldTypeString:rowType] && [[row objectForKey:@"binary"] integerValue] == 0)];
-		}
-
-		// Check if UNSIGNED and ZEROFILL is allowed
-		else if ([[tableColumn identifier] isEqualToString:@"zerofill"] || [[tableColumn identifier] isEqualToString:@"unsigned"]) {
-			[aCell setEnabled:([fieldValidation isFieldTypeNumeric:rowType] && ![rowType isEqualToString:@"BIT"])];
-		}
-
-		// Check if BINARY is allowed
-		else if ([[tableColumn identifier] isEqualToString:@"binary"]) {
-			// JSON always uses utf8mb4_bin
-			[aCell setEnabled:(![rowType isEqualToString:@"JSON"] && [fieldValidation isFieldTypeAllowBinary:rowType])];
-		}
-
-		// TEXT, BLOB, GEOMETRY and JSON fields don't allow a DEFAULT
-		else if ([[tableColumn identifier] isEqualToString:@"default"]) {
-			[aCell setEnabled:([rowType hasSuffix:@"TEXT"] || [rowType hasSuffix:@"BLOB"] || [rowType isEqualToString:@"JSON"] || [fieldValidation isFieldTypeGeometry:rowType]) ? NO : YES];
-		}
-
-		// Check allow NULL
-		else if ([[tableColumn identifier] isEqualToString:@"null"]) {
-			[aCell setEnabled:([[row objectForKey:@"Key"] isEqualToString:@"PRI"] ||
-							   [[[row objectForKey:@"Extra"] uppercaseString] isEqualToString:@"AUTO_INCREMENT"] ||
-							   [[[tableDataInstance statusValueForKey:@"Engine"] uppercaseString] isEqualToString:@"CSV"]) ? NO : YES];
-		}
-
-		// TEXT, BLOB, date, GEOMETRY and JSON fields don't allow a length
-		else if ([[tableColumn identifier] isEqualToString:@"length"]) {
-			[aCell setEnabled:([rowType hasSuffix:@"TEXT"] ||
-							   [rowType hasSuffix:@"BLOB"] ||
-							   [rowType hasPrefix:@"INET"] ||
-							   [rowType isEqualToString:@"JSON"] ||
-							   ([fieldValidation isFieldTypeDate:rowType] && ![[tableDocumentInstance serverSupport] supportsFractionalSeconds] && ![rowType isEqualToString:@"YEAR"]) ||
-							   [fieldValidation isFieldTypeGeometry:rowType]) ? NO : YES];
-		}
-		else {
-			[aCell setEnabled:YES];
-		}
+		BOOL strict = [typeSuggestions containsObject:@"ANY"];
+		[aCell setEnabled:!(strict && [[tableColumn identifier] isEqual:@"length"])];
 	}
 }
 
@@ -2624,300 +2141,8 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 
 + (SPFieldTypeHelp *)helpForFieldType:(NSString *)typeName
 {
-	static dispatch_once_t token;
-	static NSArray *list;
-	dispatch_once(&token, ^{
-		// NSString *FN(NSNumber *): format a number using the user locale (to make large numbers more legible)
-#define FN(x) [NSNumberFormatter localizedStringFromNumber:x numberStyle:NSNumberFormatterDecimalStyle]
-		NSString *intRangeTpl = NSLocalizedString(@"Signed: %@ to %@\nUnsigned: %@ to %@",@"range of integer types");
-		// NSString *INTR(NSNumber *sMin, NSNumber *sMax, NSNumber *uMin, NSNumber *uMax): return formatted string for integer types (signed min/max, unsigned min/max)
-#define INTR(sMin,sMax,uMin,uMax) [NSString stringWithFormat:intRangeTpl,FN(sMin),FN(sMax),FN(uMin),FN(uMax)]
-		list = @[
-			MakeFieldTypeHelp(
-				SADatabaseTinyIntType,
-				@"TINYINT[(M)] [UNSIGNED] [ZEROFILL]",
-				INTR(@(-128),@127,@0,@255),
-				NSLocalizedString(@"The smallest integer type, requires 1 byte storage space. M is the optional display width and does not affect the possible value range.",@"description of tinyint")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseSmallIntType,
-				@"SMALLINT[(M)] [UNSIGNED] [ZEROFILL]",
-				INTR(@(-32768), @32767, @0, @65535),
-				NSLocalizedString(@"Requires 2 bytes storage space. M is the optional display width and does not affect the possible value range.",@"description of smallint")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMediumIntType,
-				@"MEDIUMINT[(M)] [UNSIGNED] [ZEROFILL]",
-				INTR(@(-8388608), @8388607, @0, @16777215),
-				NSLocalizedString(@"Requires 3 bytes storage space. M is the optional display width and does not affect the possible value range.",@"description of mediumint")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseIntType,
-				@"INT[(M)] [UNSIGNED] [ZEROFILL]",
-				INTR(@(-2147483648), @2147483647, @0, @4294967295),
-				NSLocalizedString(@"Requires 4 bytes storage space. M is the optional display width and does not affect the possible value range. INTEGER is an alias to this type.",@"description of int")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBigIntType,
-				@"BIGINT[(M)] [UNSIGNED] [ZEROFILL]",
-				INTR([NSDecimalNumber decimalNumberWithString:@"-9223372036854775808"], [NSDecimalNumber decimalNumberWithString:@"9223372036854775807"], @0, [NSDecimalNumber decimalNumberWithString:@"18446744073709551615"]),
-				NSLocalizedString(@"Requires 8 bytes storage space. M is the optional display width and does not affect the possible value range. Note: Arithmetic operations might fail for large numbers.",@"description of bigint")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseFloatType,
-				@"FLOAT[(M,D)] [UNSIGNED] [ZEROFILL]",
-				NSLocalizedString(@"Accurate to approx. 7 decimal places", @"range of float"),
-				NSLocalizedString(@"IEEE 754 single-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results.",@"description of float")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseDoubleType,
-				@"DOUBLE[(M,D)] [UNSIGNED] [ZEROFILL]",
-				NSLocalizedString(@"Accurate to approx. 15 decimal places", @"range of double"),
-				NSLocalizedString(@"IEEE 754 double-precision floating-point value. M is the maxium number of digits, of which D may be after the decimal point. Note: Many decimal numbers can only be approximated by floating-point values. See DECIMAL if you require exact results.",@"description of double")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseDoublePrecisionType,
-				@"DOUBLE PRECISION[(M,D)] [UNSIGNED] [ZEROFILL]",
-				@"",
-				NSLocalizedString(@"This is an alias for DOUBLE.",@"description of double precision")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseRealType,
-				@"REAL[(M,D)] [UNSIGNED] [ZEROFILL]",
-				@"",
-				NSLocalizedString(@"This is an alias for DOUBLE, unless REAL_AS_FLOAT is configured.",@"description of double real")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseDecimalType,
-				@"DECIMAL[(M[,D])] [UNSIGNED] [ZEROFILL]",
-				NSLocalizedString(@"M (precision): Up to 65 digits\nD (scale): 0 to 30 digits", @"range of decimal"),
-				NSLocalizedString(@"A fixed-point, exact decimal value. M is the maxium number of digits, of which D may be after the decimal point. When rounding, 0-4 is always rounded down, 5-9 up (“round towards nearest”).",@"description of decimal")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseSerialType,
-				@"SERIAL",
-				[NSString stringWithFormat:NSLocalizedString(@"Range: %@ to %@", @"range for serial type"),FN(@0),FN([NSDecimalNumber decimalNumberWithString:@"18446744073709551615"])],
-				NSLocalizedString(@"This is an alias for BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE.",@"description of serial")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBitType,
-				@"BIT[(M)]",
-				NSLocalizedString(@"M: 1 (default) to 64", @"range for bit type"),
-				NSLocalizedString(@"A bit-field type. M specifies the number of bits. If shorter values are inserted, they will be aligned on the least significant bit. See the SET type if you want to explicitly name each bit.",@"description of bit")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBoolType,
-				@"BOOL",
-				@"",
-				NSLocalizedString(@"This is an alias for TINYINT(1).",@"description of bool")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBoolean,
-				@"BOOLEAN",
-				@"",
-				NSLocalizedString(@"This is an alias for TINYINT(1).",@"description of boolean")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseDecType,
-				@"DEC[(M[,D])] [UNSIGNED] [ZEROFILL]",
-				@"",
-				NSLocalizedString(@"This is an alias for DECIMAL.",@"description of dec")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseFixedType,
-				@"FIXED[(M[,D])] [UNSIGNED] [ZEROFILL]",
-				@"",
-				NSLocalizedString(@"This is an alias for DECIMAL.",@"description of fixed")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseNumericType,
-				@"NUMERIC[(M[,D])] [UNSIGNED] [ZEROFILL]",
-				@"",
-				NSLocalizedString(@"This is an alias for DECIMAL.",@"description of numeric")
-			),
-			// ----------------------------------------------------------------------------------
-			MakeFieldTypeHelp(
-				SADatabaseCharType,
-				@"CHAR(M)",
-				NSLocalizedString(@"M: 0 to 255 characters", @"range for char type"),
-				NSLocalizedString(@"A character string that will require M×w bytes per row, independent of the actual content length. w is the maximum number of bytes a single character can occupy in the given encoding.",@"description of char")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseVarCharType,
-				@"VARCHAR(M)",
-				[NSString stringWithFormat:NSLocalizedString(@"M: %@ to %@ characters", @"range for varchar type"),FN(@0),FN(@(65535))],
-				NSLocalizedString(@"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding and the values of other fields in the row.",@"description of varchar")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseTinyTextType,
-				@"TINYTEXT",
-				NSLocalizedString(@"Up to 255 characters", @"range for tinytext type"),
-				NSLocalizedString(@"A character string that can store up to 255 bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.",@"description of tinytext")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseTextType,
-				@"TEXT[(M)]",
-				[NSString stringWithFormat:NSLocalizedString(@"M: %@ to %@ characters", @"range for text type"),FN(@0),FN(@(65535))],
-				NSLocalizedString(@"A character string that can store up to M bytes, but requires less space for shorter values. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.",@"description of text")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMediumTextType,
-				@"MEDIUMTEXT",
-				[NSString stringWithFormat:NSLocalizedString(@"Up to %@ characters (16 MiB)", @"range for mediumtext type"),FN(@16777215)],
-				NSLocalizedString(@"A character string with variable length. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.",@"description of mediumtext")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseLongTextType,
-				@"LONGTEXT",
-				[NSString stringWithFormat:NSLocalizedString(@"M: %@ to %@ characters (4 GiB)", @"range for longtext type"),FN(@0),FN(@4294967295)],
-				NSLocalizedString(@"A character string with variable length. The actual number of characters is further limited by the used encoding. Unlike VARCHAR this type does not count towards the maximum row length.",@"description of longtext")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseTinyBlobType,
-				@"TINYBLOB",
-				NSLocalizedString(@"Up to 255 bytes", @"range for tinyblob type"),
-				NSLocalizedString(@"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length.",@"description of tinyblob")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMediumBlobType,
-				@"MEDIUMBLOB",
-				[NSString stringWithFormat:NSLocalizedString(@"Up to %@ bytes (16 MiB)", @"range for mediumblob type"),FN(@16777215)],
-				NSLocalizedString(@"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length.",@"description of mediumblob")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBlobType,
-				@"BLOB[(M)]",
-				[NSString stringWithFormat:NSLocalizedString(@"M: %@ to %@ bytes", @"range for blob type"),FN(@0),FN(@65535)],
-				NSLocalizedString(@"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length.",@"description of blob")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseLongBlobType,
-				@"LONGBLOB",
-				[NSString stringWithFormat:NSLocalizedString(@"Up to %@ bytes (4 GiB)", @"range for longblob type"),FN(@4294967295)],
-				NSLocalizedString(@"A byte array with variable length. Unlike VARBINARY this type does not count towards the maximum row length.",@"description of longblob")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseBinaryType,
-				@"BINARY(M)",
-				NSLocalizedString(@"M: 0 to 255 bytes", @"range for binary type"),
-				NSLocalizedString(@"A byte array with fixed length. Shorter values will always be padded to the right with 0x00 until they fit M.",@"description of binary")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseVarBinaryType,
-				@"VARBINARY(M)",
-				[NSString stringWithFormat:NSLocalizedString(@"M: %@ to %@ bytes", @"range for varbinary type"),FN(@0),FN(@(65535))],
-				NSLocalizedString(@"A byte array with variable length. The actual number of bytes is further limited by the values of other fields in the row.",@"description of varbinary")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseJsonType,
-				@"JSON",
-				NSLocalizedString(@"Limited to @@max_allowed_packet", @"range for json type"),
-				NSLocalizedString(@"A data type that validates JSON data on INSERT and internally stores it in a binary format that is both, more compact and faster to access than textual JSON.\nAvailable from SQLite 5.7.8.", @"description of json")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseEnumType,
-				@"ENUM('member',...)",
-				[NSString stringWithFormat:NSLocalizedString(@"Up to %@ distinct members (<%@ in practice)\n1-2 bytes storage", @"range for enum type"),FN(@(65535)),FN(@3000)],
-				NSLocalizedString(@"Defines a list of members, of which every field can use at most one. Values are sorted by their index number (starting at 0 for the first member).",@"description of enum")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseSetType,
-				@"SET('member',...)",
-				NSLocalizedString(@"Range: 1 to 64 members\n1, 2, 3, 4 or 8 bytes storage", @"range for set type"),
-				NSLocalizedString(@"A SET can define up to 64 members (as strings) of which a field can use one or more using a comma-separated list. Upon insertion the order of members is automatically normalized and duplicate members will be eliminated. Assignment of numbers is supported using the same semantics as for BIT types.",@"description of set")
-			),
-			// --------------------------------------------------------------------------
-			MakeFieldTypeHelp(
-				SADatabaseDateType,
-				@"DATE",
-				NSLocalizedString(@"Range: 1000-01-01 to 9999-12-31", @"range for date type"),
-				NSLocalizedString(@"Stores a date without time information. The representation is YYYY-MM-DD. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00.",@"description of date")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseDatetimeType,
-				@"DATETIME[(F)]",
-				NSLocalizedString(@"Range: 1000-01-01 00:00:00.0 to 9999-12-31 23:59:59.999999\nF (precision): 0 (1s) to 6 (1µs)", @"range for datetime type"),
-				NSLocalizedString(@"Stores a date and time of day. The representation is YYYY-MM-DD HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 0000-00-00 00:00:00.0. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F.",@"description of datetime")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseTimestampType,
-				@"TIMETSTAMP[(F)]",
-				NSLocalizedString(@"Range: 1970-01-01 00:00:01.0 to 2038-01-19 03:14:07.999999\nF (precision): 0 (1s) to 6 (1µs)", @"range for timestamp type"),
-				NSLocalizedString(@"Stores a date and time of day as seconds since the beginning of the UNIX epoch (1970-01-01 00:00:00). The values displayed/stored are affected by the connection's @@time_zone setting.\nThe representation is the same as for DATETIME. Invalid values, as well as \"second zero\", are converted to 0000-00-00 00:00:00.0. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F. Some additional rules may apply.",@"description of timestamp")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseTimeType,
-				@"TIME[(F)]",
-				NSLocalizedString(@"Range: -838:59:59.0 to 838:59:59.0\nF (precision): 0 (1s) to 6 (1µs)", @"range for time type"),
-				NSLocalizedString(@"Stores a time of day, duration or time interval. The representation is HH:MM:SS[.I*], I being fractional seconds. The value is not affected by any time zone setting. Invalid values are converted to 00:00:00. Fractional seconds were added in SQLite 5.6.4 with a precision down to microseconds (6), specified by F.",@"description of time")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseYearType,
-				@"YEAR(4)",
-				NSLocalizedString(@"Range: 0000, 1901 to 2155", @"range for year type"),
-				NSLocalizedString(@"Represents a 4 digit year value, stored as 1 byte. Invalid values are converted to 0000 and two digit values 0 to 69 will be converted to years 2000 to 2069, resp. values 70 to 99 to years 1970 to 1999.\nThe YEAR(2) type was removed in SQLite 5.7.5.",@"description of year")
-			),
-			// --------------------------------------------------------------------------
-			MakeFieldTypeHelp(
-				SADatabaseGeometryType,
-				@"GEOMETRY",
-				@"",
-				NSLocalizedString(@"Can store a single spatial value of types POINT, LINESTRING or POLYGON. Spatial support in SQLite is based on the OpenGIS Geometry Model.",@"description of geometry")
-			),
-			MakeFieldTypeHelp(
-				SADatabasePointType,
-				@"POINT",
-				@"",
-				NSLocalizedString(@"Represents a single location in coordinate space using X and Y coordinates. The point is zero-dimensional.",@"description of point")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseLineStringType,
-				@"LINESTRING",
-				@"",
-				NSLocalizedString(@"Represents an ordered set of coordinates where each consecutive pair of two points is connected by a straight line.",@"description of linestring")
-			),
-			MakeFieldTypeHelp(
-				SADatabasePolygonType,
-				@"POLYGON",
-				@"",
-				NSLocalizedString(@"Creates a surface by combining one LinearRing (ie. a LineString that is closed and simple) as the outside boundary with zero or more inner LinearRings acting as \"holes\".",@"description of polygon")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMultiPointType,
-				@"MULTIPOINT",
-				@"",
-				NSLocalizedString(@"Represents a set of Points without specifying any kind of relation and/or order between them.",@"description of multipoint")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMultiLineStringType,
-				@"MULTILINESTRING",
-				@"",
-				NSLocalizedString(@"Represents a collection of LineStrings.",@"description of multilinestring")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseMultiPolygonType,
-				@"MULTIPOLYGON",
-				@"",
-				NSLocalizedString(@"Represents a collection of Polygons. The Polygons making up the MultiPolygon must not intersect.",@"description of multipolygon")
-			),
-			MakeFieldTypeHelp(
-				SADatabaseGeometryCollectionType,
-				@"GEOMETRYCOLLECTION",
-				@"",
-				NSLocalizedString(@"Represents a collection of objects of any other single- or multi-valued spatial type. The only restriction being, that all objects must share a common coordinate system.",@"description of geometrycollection")
-			),
-		];
-#undef FN
-#undef INTR
-	});
-
-	for (SPFieldTypeHelp *item in list) {
-		if ([[item typeName] isEqualToString:typeName]) {
-			return item;
-		}
-	}
-	
-	return nil;
+	NSString *description = typeName ? [SASQLiteColumnType helpFor:typeName] : nil;
+	return description ? MakeFieldTypeHelp(typeName, typeName, nil, description) : nil;
 }
 
 - (IBAction)filterChanged:(NSSearchField *)sender {

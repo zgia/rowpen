@@ -30,7 +30,6 @@
 //  More info at <https://github.com/sequelpro/sequelpro>
 
 @class SPDatabaseDocument;
-@class SPTableFieldValidation;
 @class SPTableData;
 @class SPDatabaseData;
 @class SPTablesList;
@@ -94,7 +93,6 @@
 
 	SADatabaseConnection *sqliteConnection;
 	
-	SPTableFieldValidation *fieldValidation;
 
 	NSString *selectedTable;
 	NSMutableArray *tableFields, *filteredTableFields;
@@ -103,7 +101,7 @@
 	NSInteger currentlyEditingRow;
 	NSUserDefaults *prefs;
 	NSArray *collations;
-	@public NSMutableArray *typeSuggestions;
+	NSArray<NSString *> *typeSuggestions;
 	NSArray *extraFieldSuggestions;
 	BOOL isCurrentExtraAutoIncrement;
 	NSString *autoIncrementIndex;

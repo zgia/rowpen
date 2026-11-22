@@ -129,6 +129,8 @@ typedef NS_OPTIONS(NSUInteger, SADatabaseClientFlags) {
 - (SADatabaseResult *)rowCountForTable:(NSString *)table inDatabase:(NSString *)databaseName;
 /// Object name and its stored CREATE statement, in that order.
 - (SADatabaseResult *)definitionForObject:(NSString *)object inDatabase:(NSString *)databaseName;
+/// Visible columns, including generated columns, with the owning table's strict flag.
+- (SADatabaseResult *)columnMetadataForTable:(NSString *)table inDatabase:(NSString *)databaseName;
 
 #pragma mark - Queries
 

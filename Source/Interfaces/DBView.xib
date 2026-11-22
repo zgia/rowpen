@@ -462,7 +462,7 @@
                                                                                             <tableColumnResizingMask key="resizingMask" userResizable="YES" />
                                                                                         </tableColumn>
                                                                                         <tableColumn identifier="Key" editable="NO" width="26" minWidth="26" maxWidth="60" id="247">
-                                                                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Key">
+                                                                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Column index">
                                                                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog" />
                                                                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog" />
                                                                                             </tableHeaderCell>
@@ -540,7 +540,7 @@
                                                                                         <modifierMask key="keyEquivalentModifierMask" />
                                                                                         <menu key="submenu" title="View Columns" id="8056">
                                                                                             <items>
-                                                                                                <menuItem title="Key" state="on" tag="7" id="8057">
+                                                                                                <menuItem title="Column index" state="on" tag="7" id="8057">
                                                                                                     <modifierMask key="keyEquivalentModifierMask" />
                                                                                                     <connections>
                                                                                                         <action selector="toggleColumnView:" target="69" id="8062" />

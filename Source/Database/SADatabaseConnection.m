@@ -995,6 +995,19 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
                               [self quotedIdentifierForSchema:table]]];
 }
 
+- (SADatabaseResult *)columnMetadataForTable:(NSString *)table inDatabase:(NSString *)databaseName
+{
+    NSString *schema = [self escapeAndQuoteString:databaseName ?: _database ?: @"main"];
+    NSString *name = [self escapeAndQuoteString:table];
+    NSString *sql = [NSString stringWithFormat:
+        @"SELECT x.cid, x.name, x.type, x.\"notnull\", x.dflt_value, x.pk, x.hidden, t.strict, "
+         "(t.wr = 0 AND x.pk = 1 AND upper(x.type) = 'INTEGER' AND NOT EXISTS "
+         "(SELECT 1 FROM pragma_index_list(t.name, t.schema) WHERE origin = 'pk')) AS rowid_alias "
+         "FROM pragma_table_list AS t JOIN pragma_table_xinfo(t.name, t.schema) AS x "
+         "WHERE t.schema = %@ COLLATE NOCASE AND t.name = %@ COLLATE NOCASE AND x.hidden <> 1 ORDER BY x.cid", schema, name];
+    return [self queryString:sql];
+}
+
 - (SADatabaseResult *)definitionForObject:(NSString *)object inDatabase:(NSString *)databaseName
 {
     return [self queryString:[NSString stringWithFormat:

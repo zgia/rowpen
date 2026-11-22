@@ -102,6 +102,7 @@ typedef NS_ENUM(NSInteger, SPTableContentFilterSource) {
 	NSArray *columnFilterTerms;
 	NSMutableArray *keys;
 	NSMutableArray *oldRow;
+	NSArray *initialNewRow;
 	NSUInteger tableRowsCount;
 	NSUInteger previousTableRowsCount;
 	NSNumber *sortCol;

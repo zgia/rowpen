@@ -238,6 +238,7 @@
 		514B40A82F68412000369718 /* Credits.md in Resources */ = {isa = PBXBuildFile; fileRef = 514B40A52F68412000369718 /* Credits.md */; };
 		514DD98925FACF1500EA3B3B /* SPDatabaseDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514DD98825FACF1500EA3B3B /* SPDatabaseDocument.swift */; };
 		517412382573E8F900EB6935 /* EditorQuickLookTypes.plist in Resources */ = {isa = PBXBuildFile; fileRef = 517412372573E8F900EB6935 /* EditorQuickLookTypes.plist */; };
+		5174E44FB4CD5909CDE820EB /* SASQLiteColumnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 011DBE8C11158E5F471F073F /* SASQLiteColumnType.swift */; };
 		517E4512257A954000ED333B /* ContentFilters.plist in Resources */ = {isa = PBXBuildFile; fileRef = 517E4511257A954000ED333B /* ContentFilters.plist */; };
 		5193502F2567D2FB001272B5 /* CollectionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5193502E2567D2FB001272B5 /* CollectionExtension.swift */; };
 		519350302567D2FB001272B5 /* CollectionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5193502E2567D2FB001272B5 /* CollectionExtension.swift */; };
@@ -345,10 +346,10 @@
 		5AF0C3030000000000000002 /* SPFieldEditorController+PHPSerialized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AF0C3030000000000000001 /* SPFieldEditorController+PHPSerialized.swift */; };
 		5DB3C7CF73628DF0DA31F02E /* SATableListCellRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AA6EC7ADA69D8FCD7F2CAF /* SATableListCellRenderer.swift */; };
 		611305032C11E4536300CE70 /* SADatabaseConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */; };
-		CA39D6EFD20EC65FFE0991AF /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; };
 		624E13DFBB2F343500B94705 /* SADatabaseScopedValueCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81815809CB9EBE53E9D2AA2A /* SADatabaseScopedValueCacheTests.swift */; };
 		6437BC4ED2B743D251F18C2F /* SAFieldEditorCommitPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E86B9CAE3B927AC789893E /* SAFieldEditorCommitPolicyTests.swift */; };
 		65F52CC824AE21D600FED3CB /* SPFilePreferencePane.m in Sources */ = {isa = PBXBuildFile; fileRef = 65F52CC724AE21D600FED3CB /* SPFilePreferencePane.m */; };
+		667DD18884D64F668F98436D /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; };
 		69BF3B916722A604CA457EA5 /* SPSplitView.m in Sources */ = {isa = PBXBuildFile; fileRef = 58DF9F7215AB8509003B4330 /* SPSplitView.m */; };
 		6CB1977AAE8D7D64B7593E66 /* SPBundleManagerAdditionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CAA1A274071383C33F2E4C /* SPBundleManagerAdditionsTests.swift */; };
 		6DAF151173D7547AF9A1B054 /* SAFavoritesListKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E726ADD33AEF104225FDAFFB /* SAFavoritesListKeys.swift */; };
@@ -357,6 +358,7 @@
 		6F1A0C2E8B3D4A5F90172C05 /* SAFavoritesListKeysTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1A0C2E8B3D4A5F90172C04 /* SAFavoritesListKeysTests.swift */; };
 		73F70A961E4E547500636550 /* SPJSONFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 73F70A951E4E547500636550 /* SPJSONFormatter.m */; };
 		74F016E15075A5E5D9A47D72 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 4EC3F4998B8B05A9EA672A58 /* libsqlite3.tbd */; };
+		7651B9BEF03FED0D4DE24FF0 /* SASQLiteColumnType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 011DBE8C11158E5F471F073F /* SASQLiteColumnType.swift */; };
 		77BAF2BFA8B8163A11014DA5 /* SATableListCellRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95AA6EC7ADA69D8FCD7F2CAF /* SATableListCellRenderer.swift */; };
 		794358DD6B1C4070943C021B /* SAEditorTokensTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAE8AEB5768B402AAF04C961 /* SAEditorTokensTests.swift */; };
 		7B182E1F0D6218CA522A86D4 /* SATableListCellRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BD851B6D129D345188D5E5 /* SATableListCellRendererTests.swift */; };
@@ -461,7 +463,6 @@
 		C3CC038CEF7E1E23F9448349 /* SAJSONValueDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A471CEAAB050FAB47FBF8503 /* SAJSONValueDetector.swift */; };
 		C3D891759933FA88761B91F1 /* SAMarkedTextInputState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2617B1FEDA3776DCA242666C /* SAMarkedTextInputState.swift */; };
 		C689AA77D9A5DC9B25B1082C /* SADatabaseConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */; };
-		667DD18884D64F668F98436D /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; };
 		C812F06F0D4A95968C1B0154 /* SABundleVersionUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4262EAB6230F7996EC17A13A /* SABundleVersionUpdater.swift */; };
 		C9AD7C781676138000234EEE /* database-small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C9AD7C771676138000234EEE /* database-small@2x.png */; };
 		C9AD7C7B1676158C00234EEE /* toolbar-switch-to-sql.png in Resources */ = {isa = PBXBuildFile; fileRef = C9AD7C791676158C00234EEE /* toolbar-switch-to-sql.png */; };
@@ -472,6 +473,8 @@
 		C9C9944E1678BCFA001F5DA8 /* table-small@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C9C9944C1678BCFA001F5DA8 /* table-small@2x.png */; };
 		C9F92712162D39E60051CB2E /* toolbar-switch-to-browse.png in Resources */ = {isa = PBXBuildFile; fileRef = C9F92711162D39E60051CB2E /* toolbar-switch-to-browse.png */; };
 		C9F92714162D39FE0051CB2E /* toolbar-switch-to-browse@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C9F92713162D39FE0051CB2E /* toolbar-switch-to-browse@2x.png */; };
+		CA2A834F102D3731C3797732 /* SASQLiteColumnTypeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F22DBE1D6EEA3852DBBFF9 /* SASQLiteColumnTypeTests.swift */; };
+		CA39D6EFD20EC65FFE0991AF /* SASQLCipher.c in Sources */ = {isa = PBXBuildFile; fileRef = DF4920CF06D141F53FF01FCF /* SASQLCipher.c */; settings = {COMPILER_FLAGS = "-w -O2 -DNDEBUG=1 -fno-modules"; }; };
 		CF0000012F8C000600C4C14A /* SACellFilterOperatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0000022F8C000600C4C14A /* SACellFilterOperatorTests.swift */; };
 		CF0000032F8C000600C4C14A /* SACellFilterOperator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0000042F8C000600C4C14A /* SACellFilterOperator.swift */; };
 		CF0000052F8C000600C4C14A /* SACellFilterOperator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0000042F8C000600C4C14A /* SACellFilterOperator.swift */; };
@@ -613,6 +616,7 @@
 
 /* Begin PBXFileReference section */
 		0002BD43DA307433795D7EBA /* SATypeAheadSelectionLoadTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SATypeAheadSelectionLoadTests.swift; sourceTree = "<group>"; };
+		011DBE8C11158E5F471F073F /* SASQLiteColumnType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLiteColumnType.swift; sourceTree = "<group>"; };
 		0830448F21CA14E21CB9D255 /* SACompletionWindowLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SACompletionWindowLayout.swift; sourceTree = "<group>"; };
 		1058C7A7FEA54F5311CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
 		112730551180788A000737FD /* SPTableCopyTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SPTableCopyTest.m; sourceTree = "<group>"; };
@@ -850,7 +854,7 @@
 		3876E15B1CC0BA0300D85154 /* SPTableFooterPopUpButtonCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SPTableFooterPopUpButtonCell.h; sourceTree = "<group>"; };
 		3876E15C1CC0BA0300D85154 /* SPTableFooterPopUpButtonCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SPTableFooterPopUpButtonCell.m; sourceTree = "<group>"; };
 		38C613721C8977E600B3B6EF /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
-		38F37194182F0621008EB031 /* readme.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = readme.md; sourceTree = "<group>"; };
+		38F37194182F0621008EB031 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
 		3A5E919815BD0CE10B6D64FA /* SAFieldPickerButton.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SAFieldPickerButton.swift; sourceTree = "<group>"; };
 		3EDCC01965F2A0E35B9547D8 /* SATypeAheadSelectionLoad.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SATypeAheadSelectionLoad.swift; sourceTree = "<group>"; };
 		41534AFDB4C512CF9996D5E0 /* SASQLiteImportStatementsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLiteImportStatementsTests.swift; sourceTree = "<group>"; };
@@ -1224,15 +1228,16 @@
 		DD00DD00DD00DD00DD000002 /* SPFilterRuleTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SPFilterRuleTextField.swift; sourceTree = "<group>"; };
 		DD00DD00DD00DD00DD000004 /* SPFilterRuleEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SPFilterRuleEditor.swift; sourceTree = "<group>"; };
 		DD00DD00DD00DD00DD000006 /* SPRuleFilterDropBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SPRuleFilterDropBox.swift; sourceTree = "<group>"; };
+		DF4920CF06D141F53FF01FCF /* SASQLCipher.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = SASQLCipher.c; sourceTree = "<group>"; };
 		E493E247AF6923B8D97D7C37 /* SASQLiteDump.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLiteDump.swift; sourceTree = "<group>"; };
 		E726ADD33AEF104225FDAFFB /* SAFavoritesListKeys.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OutlineViews/SAFavoritesListKeys.swift; sourceTree = "<group>"; };
 		EC23B8A2720007CC603932B3 /* SAMarkedTextInputStateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SAMarkedTextInputStateTests.swift; sourceTree = "<group>"; };
 		EC963BC8D32F5BF63842F4AF /* SATypeAheadMatcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SATypeAheadMatcher.swift; sourceTree = "<group>"; };
 		ED6AC28123000BCB7363F94A /* SAKeyboardShortcutTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SAKeyboardShortcutTests.swift; sourceTree = "<group>"; };
 		F2C579DE7A5CF887DB114A54 /* SATableReloadRetryPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SATableReloadRetryPolicy.swift; sourceTree = "<group>"; };
+		F2F22DBE1D6EEA3852DBBFF9 /* SASQLiteColumnTypeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLiteColumnTypeTests.swift; sourceTree = "<group>"; };
 		F4C0BDAE2E9F4D5E8A1B0201 /* SecureBookmarkManagerStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureBookmarkManagerStub.swift; sourceTree = "<group>"; };
 		F7838F780FAD45843F6435C2 /* SADatabaseConnection.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = SADatabaseConnection.m; sourceTree = "<group>"; };
-		DF4920CF06D141F53FF01FCF /* SASQLCipher.c */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.c; path = SASQLCipher.c; sourceTree = "<group>"; };
 		F7878B22CA20B0D814D30C42 /* SAQueryFavoriteStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SAQueryFavoriteStore.swift; sourceTree = "<group>"; };
 		FCEF99FB5CFC7CB4FFB946BD /* SASQLExportDataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SASQLExportDataTests.swift; sourceTree = "<group>"; };
 		FD0E72E92C38DC0E007EF348 /* SATableHeaderView.swift */ = {isa = PBXFileReference; indentWidth = 4; lastKnownFileType = sourcecode.swift; path = SATableHeaderView.swift; sourceTree = "<group>"; };
@@ -1669,6 +1674,7 @@
 				51AA84012FDE000100C4C14A /* SAAutoIncrementRuleSupport.swift */,
 				8AEACD304316A0931DF8ED26 /* TableSortHelper.swift */,
 				A7ACDE2976621AED3A95AE30 /* SAFieldRemovalTask.swift */,
+				011DBE8C11158E5F471F073F /* SASQLiteColumnType.swift */,
 			);
 			name = "Table Structure";
 			path = TableStructure;
@@ -2163,7 +2169,7 @@
 				969178A424A5640D0012ED42 /* Default Themes */,
 				2A37F4C3FDCFA73011CA2CEA /* Frameworks */,
 				19C28FB0FE9D524F11CA2CBB /* Products */,
-				38F37194182F0621008EB031 /* readme.md */,
+				38F37194182F0621008EB031 /* README.md */,
 				17E641430EF01E90001BC333 /* Resources */,
 				17E641420EF01E8A001BC333 /* Source */,
 				380F4EF20FC0B67A00B0BFD7 /* Unit Tests */,
@@ -2294,6 +2300,7 @@
 				4EE829C7C9508068FC885123 /* SADatabasePickerModelTests.swift */,
 				4B3D3164DC901AD15EA417AA /* SAFieldPickerTests.swift */,
 				2280C00477FFF2F3210DDCF3 /* SAFieldRemovalTaskTests.swift */,
+				F2F22DBE1D6EEA3852DBBFF9 /* SASQLiteColumnTypeTests.swift */,
 			);
 			name = Other;
 			sourceTree = "<group>";
@@ -2976,6 +2983,8 @@
 				BC30544B749124DA1F743EC6 /* SAFieldRemovalTaskTests.swift in Sources */,
 				92EDDC8464D3934B504D1B91 /* SASQLiteImportStatements.swift in Sources */,
 				0699197211B748E07DED4BDC /* SASQLiteImportStatementsTests.swift in Sources */,
+				5174E44FB4CD5909CDE820EB /* SASQLiteColumnType.swift in Sources */,
+				CA2A834F102D3731C3797732 /* SASQLiteColumnTypeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3250,6 +3259,7 @@
 				DAAF4E87A2939024F6A427A9 /* SADatabaseFilePicker.swift in Sources */,
 				99C30AD26F16A9EAD99FAC6A /* SASQLiteDump.swift in Sources */,
 				2B43FA7DE80F7EA4B16E2F5D /* SASQLiteImportStatements.swift in Sources */,
+				7651B9BEF03FED0D4DE24FF0 /* SASQLiteColumnType.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3505,7 +3515,7 @@
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "net-zgia.rowpen";
+				PRODUCT_BUNDLE_IDENTIFIER = net.zgia.rowpen;
 				PRODUCT_MODULE_NAME = RowPen;
 				PRODUCT_NAME = RowPen;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -3717,7 +3727,7 @@
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "net-zgia.rowpen-beta";
+				PRODUCT_BUNDLE_IDENTIFIER = "net.zgia.rowpen-beta";
 				PRODUCT_MODULE_NAME = RowPen;
 				PRODUCT_NAME = "RowPen Beta";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -3832,7 +3842,7 @@
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "net-zgia.rowpen";
+				PRODUCT_BUNDLE_IDENTIFIER = net.zgia.rowpen;
 				PRODUCT_MODULE_NAME = RowPen;
 				PRODUCT_NAME = RowPen;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -3884,7 +3894,7 @@
 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "net-zgia.rowpen";
+				PRODUCT_BUNDLE_IDENTIFIER = net.zgia.rowpen;
 				PRODUCT_MODULE_NAME = RowPen;
 				PRODUCT_NAME = RowPen;
 				PROVISIONING_PROFILE_SPECIFIER = "";

@@ -548,25 +548,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
         [[tablesListInstance onMainThread] makeTableListFilterHaveFocus];
     }
 
-    NSUInteger serverMajorVersion = [sqliteConnection serverMajorVersion];
-    NSUInteger serverMinorVersion = [sqliteConnection serverMinorVersion];
-
-    BOOL supportsInetTypes = [[sqliteConnection serverVersionString] containsString:@"MariaDB"]
-    && (serverMajorVersion > 10 || (serverMajorVersion == 10 && serverMinorVersion >= 10));
-
-    if (supportsInetTypes) {
-        if (![tableSourceInstance->typeSuggestions containsObject:SADatabaseInet4Type]) {
-            [tableSourceInstance->typeSuggestions addObject:@"--------"];
-            [tableSourceInstance->typeSuggestions addObject:SADatabaseInet4Type];
-            [tableSourceInstance->typeSuggestions addObject:SADatabaseInet6Type];
-        }
-    } else {
-        [tableSourceInstance->typeSuggestions removeObject:SADatabaseInet4Type];
-        [tableSourceInstance->typeSuggestions removeObject:SADatabaseInet6Type];
-        if ([tableSourceInstance->typeSuggestions.lastObject isEqual:@"--------"]) {
-            [tableSourceInstance->typeSuggestions removeLastObject];
-        }
-    }
 }
 
 /**
