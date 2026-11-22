@@ -1,0 +1,16 @@
+{
+	Name = "RowPen Suite";
+	Description = "RowPen specific classes.";
+	Classes = {
+		SPAppController = {
+			Name = application;
+			PluralName = applications;
+			Description = "RowPen's top level scripting object.";
+		};
+		SPDatabaseDocument = {
+			Name = document;
+			PluralName = documents;
+			Description = "A RowPen document.";
+		};
+	};
+}
