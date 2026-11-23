@@ -3102,7 +3102,7 @@
 "Enter as hexadecimal string (⌘H)" = "按十六進位輸入（⌘H）";
 "Enter as integer (⌘I)" = "按整數輸入（⌘I）";
 "Enter as octal number (⌘O)" = "按八進位輸入（⌘O）";
-"Hex" = "十六進位";
+"Hex" = "Hex";
 "Hexadecimal:" = "十六進位：";
 "Image" = "圖像";
 "Integer:" = "整數：";
