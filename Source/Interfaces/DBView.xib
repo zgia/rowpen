@@ -328,6 +328,12 @@
                                                     <modifierMask key="keyEquivalentModifierMask" />
                                                     <menu key="submenu" title="Export" id="7929">
                                                         <items>
+                                                            <menuItem title="As SQL file..." tag="0" id="sa-selected-sql-item">
+                                                                <modifierMask key="keyEquivalentModifierMask" />
+                                                                <connections>
+                                                                    <action selector="exportSelectedTablesAs:" target="-2" id="sa-selected-sql-action" />
+                                                                </connections>
+                                                            </menuItem>
                                                             <menuItem title="As CSV file..." tag="1" id="7932">
                                                                 <modifierMask key="keyEquivalentModifierMask" />
                                                                 <connections>
@@ -2994,6 +3000,12 @@ Gw
                     <modifierMask key="keyEquivalentModifierMask" />
                     <menu key="submenu" title="Export" id="7052">
                         <items>
+                            <menuItem title="As SQL file..." tag="0" id="sa-context-sql-item">
+                                <modifierMask key="keyEquivalentModifierMask" />
+                                <connections>
+                                    <action selector="exportSelectedTablesAs:" target="-2" id="sa-context-sql-action" />
+                                </connections>
+                            </menuItem>
                             <menuItem title="As CSV file..." tag="1" id="7053">
                                 <modifierMask key="keyEquivalentModifierMask" />
                                 <connections>

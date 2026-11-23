@@ -2933,6 +2933,8 @@
 "Allow Null" = "允許 NULL";
 "Alter Database" = "修改資料庫";
 "As CSV file..." = "匯出為 CSV 檔案…";
+/* Export the selected tables from the table list. */
+"As SQL file..." = "匯出為 SQL 檔案…";
 "As XML file..." = "匯出為 XML 檔案…";
 "Auto-completion" = "自動補齊";
 "Auto-pair Characters" = "自動補齊成對字元";

@@ -2942,6 +2942,8 @@
 "Allow Null" = "Allow Null";
 "Alter Database" = "Alter Database";
 "As CSV file..." = "As CSV file...";
+/* Export the selected tables from the table list. */
+"As SQL file..." = "As SQL file...";
 "As XML file..." = "As XML file...";
 "Auto-completion" = "Auto-completion";
 "Auto-pair Characters" = "Auto-pair Characters";
