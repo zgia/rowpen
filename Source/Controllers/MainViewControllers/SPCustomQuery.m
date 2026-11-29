@@ -763,8 +763,8 @@ typedef void (^QueryProgressHandler)(QueryProgress *);
                 // If more than one table name is found set resultTableName to nil.
                 // resultTableName will be set to the original table name (not defined via AS) provided by sqlite return
                 // and the resultTableName can differ due to case-sensitive/insensitive settings!.
-                NSString *resultTableName = [[cqColumnDefinition objectAtIndex:0] objectForKey:@"org_table"];
-                NSString *resultDatabaseName = [[cqColumnDefinition objectAtIndex:0] objectForKey:@"db"];
+                NSString *resultTableName = [[cqColumnDefinition firstObject] objectForKey:@"org_table"];
+                NSString *resultDatabaseName = [[cqColumnDefinition firstObject] objectForKey:@"db"];
                 for(id field in cqColumnDefinition) {
                     if(![[field objectForKey:@"org_table"] isEqualToString:resultTableName]) {
                         resultTableName = nil;
