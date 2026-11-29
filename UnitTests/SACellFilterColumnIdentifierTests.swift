@@ -44,6 +44,15 @@ final class SACellFilterColumnIdentifierTests: XCTestCase {
         XCTAssertEqual(SACellFilterColumnIdentifier.storageIndex(forVisibleColumn: 0, in: table), 0)
     }
 
+    func testVisibleColumnResolvesLegacyObjectiveCNumericIdentifier() {
+        let table = NSTableView()
+        let column = NSTableColumn()
+        column.setValue(NSNumber(value: 7), forKey: #keyPath(NSTableColumn.identifier))
+        table.addTableColumn(column)
+
+        XCTAssertEqual(SACellFilterColumnIdentifier.storageIndex(forVisibleColumn: 0, in: table), 7)
+    }
+
     /// Verifies out-of-range positions and non-index identifiers resolve to -1.
     func testVisibleColumnOutOfRangeOrInvalidIdentifierResolvesToMinusOne() {
         let table = NSTableView()

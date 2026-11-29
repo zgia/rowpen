@@ -100,7 +100,7 @@ import AppKit
         }
 
         guard let tableColumn = table.tableColumns[safe: visibleColumn],
-              let storageColumnNumber = SACellFilterColumnIdentifier.storageIndex(from: tableColumn.identifier) else {
+              let storageColumnNumber = SACellFilterColumnIdentifier.storageIndex(for: tableColumn) else {
             return
         }
         let storageColumn = storageColumnNumber.intValue

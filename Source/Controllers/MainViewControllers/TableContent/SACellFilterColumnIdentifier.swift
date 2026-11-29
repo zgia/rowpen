@@ -37,6 +37,12 @@ import AppKit
         return NSNumber(value: index)
     }
 
+    @nonobjc static func storageIndex(for column: NSTableColumn) -> NSNumber? {
+        // Legacy Objective-C callers can store an NSNumber. Reading the typed
+        // Swift property first would try to bridge that object as an NSString.
+        return storageIndex(from: column.value(forKey: #keyPath(NSTableColumn.identifier)))
+    }
+
     /// Resolves the storage index of the column shown at a visible position.
     ///
     /// Result tables let the user reorder columns by dragging, and the column
@@ -54,7 +60,7 @@ import AppKit
         let tableColumns = tableView.tableColumns
         guard visibleColumn >= 0,
               visibleColumn < tableColumns.count,
-              let index = storageIndex(from: tableColumns[visibleColumn].identifier) else {
+              let index = storageIndex(for: tableColumns[visibleColumn]) else {
             return -1
         }
         return index.intValue
