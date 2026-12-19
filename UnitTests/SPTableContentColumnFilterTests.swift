@@ -299,6 +299,56 @@ final class SARuleFilterDropBoxLayoutCycleTests: XCTestCase {
 /// so it is driven through selectors and KVC.
 final class SARuleFilterPendingStarterTests: XCTestCase {
 
+    func testSelectingSQLiteFieldsBuildsPreviewAndRestoresNullFilters() throws {
+        let fields: [(name: String, declaration: String, strict: Bool)] = [
+            ("id", "INTEGER", false), ("deleted_at", "DATETIME", false),
+            ("amount", "DECIMAL(10,2)", false), ("active", "BOOLEAN", false),
+            ("score", "REAL", false), ("name", "VARCHAR(128)", false),
+            ("data", "BLOB", false), ("untyped", "", false), ("mixed", "ANY", true)
+        ]
+        let columns = fields.map { field in
+            ["name": field.name, "typegrouping": SASQLiteColumnType.group(for: field.declaration, strict: field.strict)]
+        }
+        let (controller, editor) = try makeBoundController(columns: columns)
+        controller.setValue(true, forKey: "enabled")
+        call(controller, "addStarterFilterExpression")
+
+        for field in fields.dropFirst() + fields.prefix(1) {
+            try chooseField(field.name, in: editor)
+            XCTAssertEqual(checkbox(in: editor)?.state, .on)
+            XCTAssertTrue(whereClause(of: controller).contains("`\(field.name)` = ''"), field.declaration)
+            let rule = try XCTUnwrap(serializedFilter(of: controller))
+            for op in ["IS NULL", "IS NOT NULL"] {
+                var nullRule = rule
+                nullRule["filterComparison"] = op
+                nullRule["filterValues"] = [String]()
+                restore(nullRule, in: controller)
+                XCTAssertTrue(whereClause(of: controller).contains("`\(field.name)` \(op)"), field.declaration)
+            }
+            restore(rule, in: controller)
+        }
+    }
+
+    func testUnknownGroupingDoesNotSelectMenuSeparatorAsOperator() throws {
+        let (controller, editor) = try makeBoundController(columns: [
+            ["name": "id", "typegrouping": "integer"],
+            ["name": "unsupported", "typegrouping": "unknown"]
+        ])
+        controller.setValue(true, forKey: "enabled")
+        call(controller, "addStarterFilterExpression")
+        try chooseField("unsupported", in: editor)
+        XCTAssertEqual(whereClause(of: controller), "")
+        try chooseField("id", in: editor)
+        XCTAssertTrue(whereClause(of: controller).contains("`id` = ''"))
+    }
+
+    private func chooseField(_ name: String, in editor: NSRuleEditor) throws {
+        let picker = try XCTUnwrap(editor.displayValues(forRow: 0)[1] as? SAFieldPickerButton)
+        let model = picker.makePickerModel()
+        model.query = name
+        model.chooseHighlighted()
+    }
+
     /// Verifies the seeded row starts unchecked and is no filter.
     func testSeededStarterRowStartsUncheckedAndIsNoFilter() throws {
         let (controller, editor) = try makeBoundController()

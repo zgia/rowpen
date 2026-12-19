@@ -106,9 +106,9 @@ import Foundation
         switch typeGrouping {
         case "date":
             return "date"
-        case "string", "binary", "textdata", "blobdata", "enum":
+        case "string", "binary", "textdata", "blobdata", "enum", "any":
             return "string"
-        case "bit", "integer", "float":
+        case "bit", "integer", "float", "numeric":
             return "number"
         case "geometry":
             return "spatial"
@@ -151,18 +151,21 @@ import Foundation
         return pairs
     }
 
-    private static let numberTypeGroupings: Set<String> = ["bit", "integer", "float"]
+    private static let numberTypeGroupings: Set<String> = ["bit", "integer", "float", "numeric"]
     private static let stringTypeGroupings: Set<String> = ["string", "textdata", "enum"]
 
     private static let supportedTypeGroupings = [
         "bit",
         "integer",
         "float",
+        "numeric",
         "date",
         "string",
         "textdata",
         "binary",
         "blobdata",
+        // STRICT ANY preserves the storage class, so only offer NULL tests for arbitrary cells.
+        "any",
         "enum",
         "geometry",
     ]

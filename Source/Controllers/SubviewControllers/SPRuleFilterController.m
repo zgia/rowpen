@@ -1330,28 +1330,17 @@ static void _addIfNotNil(NSMutableArray *array, id toAdd);
 		return @[];
 	}
 
-	NSString *fieldTypeGrouping;
-	if([colNode typegrouping]) {
-		fieldTypeGrouping = [NSString stringWithString:[colNode typegrouping]];
-	}
-	else {
-		return @[];
-	}
-
+	NSString *fieldTypeGrouping = [colNode typegrouping];
 	NSMutableArray *compareItems = [NSMutableArray array];
 	
 	// compareType is the saved filterType and the user-defined filter key;
 	// definitionGroup holds the built-in definitions (differs only for BIT).
 	NSString *compareType = [SACellFilterOperator ruleFilterGroupForTypeGrouping:fieldTypeGrouping];
 	NSString *definitionGroup = [SACellFilterOperator filterDefinitionGroupForTypeGrouping:fieldTypeGrouping];
-	if (![compareType length]) {
-		NSBeep();
-		NSLog(@"ERROR: unknown type for comparision: in %@", fieldTypeGrouping);
+	// The rule editor picks the first child by default. A separator cannot be a filter.
+	if (![[contentFilters objectForKey:definitionGroup] count]) {
+		return @[];
 	}
-
-	// Add IS NULL and IS NOT NULL as they should always be available
-	// [compareField addItemWithTitle:@"IS NULL"];
-	// [compareField addItemWithTitle:@"IS NOT NULL"];
 
 	// Remove user-defined filters first
 	if([numberOfDefaultFilters objectForKey:definitionGroup]) {

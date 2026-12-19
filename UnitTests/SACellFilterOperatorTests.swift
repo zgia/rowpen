@@ -24,6 +24,7 @@ final class SACellFilterOperatorTests: XCTestCase {
         XCTAssertEqual(serializedNames(for: "bit"), expected)
         XCTAssertEqual(serializedNames(for: "integer"), expected)
         XCTAssertEqual(serializedNames(for: "float"), expected)
+        XCTAssertEqual(serializedNames(for: "numeric"), expected)
     }
 
     /// Verifies date type groupings expose the exact date comparison labels.
@@ -43,10 +44,11 @@ final class SACellFilterOperatorTests: XCTestCase {
         XCTAssertEqual(serializedNames(for: "enum"), expected)
     }
 
-    /// Verifies binary and blob columns only advertise NULL-safe operators.
-    func testBinaryAndBlobOnlyAdvertiseNullOperators() {
+    /// Verifies columns that can contain arbitrary bytes only advertise NULL-safe operators.
+    func testBinaryBlobAndStrictAnyOnlyAdvertiseNullOperators() {
         XCTAssertEqual(serializedNames(for: "binary"), ["IS NULL", "IS NOT NULL"])
         XCTAssertEqual(serializedNames(for: "blobdata"), ["IS NULL", "IS NOT NULL"])
+        XCTAssertEqual(serializedNames(for: "any"), ["IS NULL", "IS NOT NULL"])
     }
 
     /// Verifies geometry columns only advertise NULL-safe operators.
@@ -84,7 +86,7 @@ final class SACellFilterOperatorTests: XCTestCase {
     /// Verifies advertised operator pairs cover only concrete catalog entries.
     func testAdvertisedPairsCoverEveryCatalogEntry() {
         let pairs = SACellFilterOperator.allAdvertisedPairs()
-        XCTAssertEqual(pairs.count, 62)
+        XCTAssertEqual(pairs.count, 72)
         XCTAssertFalse(pairs.contains { $0.typeGrouping.isEmpty })
         XCTAssertFalse(pairs.contains { $0.typeGrouping == "unknown_type_group" })
     }
