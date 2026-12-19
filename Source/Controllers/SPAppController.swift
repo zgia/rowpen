@@ -81,10 +81,6 @@ extension SPAppController {
         tabManager.activeWindowController?.databaseDocument.toggleConsole()
     }
 
-    @IBAction func toggleNavigator(_ sender: Any) {
-        tabManager.activeWindowController?.databaseDocument.toggleNavigator()
-    }
-
     // MARK: Database menu actions
 
     @IBAction func showGotoDatabase(_ sender: Any) {

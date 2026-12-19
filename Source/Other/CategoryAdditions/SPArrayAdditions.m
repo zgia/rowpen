@@ -81,21 +81,6 @@
 	return result;
 }
 
-- (NSString *)componentsJoinedByPeriodAndBacktickQuoted
-{
-	NSMutableString *result = [NSMutableString string];
-	[result setString:@""];
-	
-	for (NSString *component in self)
-	{
-		if ([result length])
-			[result appendString: @"."];
-
-		[result appendString:[component backtickQuotedString]];
-	}
-	return result;
-}
-
 - (NSString *)componentsJoinedByPeriodAndBacktickQuotedAndIgnoreFirst
 {
 	NSMutableString *result = [NSMutableString string];

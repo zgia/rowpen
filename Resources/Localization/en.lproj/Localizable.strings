@@ -16,9 +16,6 @@
 "Duplicate the current connection tab" = "Duplicate the current connection tab";
 "Open…" = "Open…";
 "Open a SQLite database, SQL script, connection file, or session" = "Open a SQLite database, SQL script, connection file, or session";
-
-/* Button in an unconnected database window. */
-"Open SQLite Database…" = "Open SQLite Database…";
 "Save Connection" = "Save Connection";
 "Save active connection" = "Save active connection";
 "Save all opened connection windows and tabs respectively" = "Save all opened connection windows and tabs respectively";
@@ -384,9 +381,6 @@
 /* table content : editing : error message description when parsing as hex string failed */
 "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too." = "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too.";
 
-/* active connection window is busy. please wait and try again. tooltip */
-"Active connection window is busy. Please wait and try again." = "Active connection window is busy. Please wait and try again.";
-
 /* header for activities pane */
 "ACTIVITIES" = "ACTIVITIES";
 
@@ -503,9 +497,6 @@
 
 /* error deleting relation informative message */
 "An error occurred while trying to delete the relation '%@'.\n\nSQLite said: %@" = "An error occurred while trying to delete the relation '%1$@'.\n\nSQLite said: %2$@";
-
-/* error importing table informative message */
-"An error occurred while trying to import a table via: \n%@\n\n\nSQLite said: %@" = "An error occurred while trying to import a table via: \n%1$@\n\n\nSQLite said: %2$@";
 
 /* error resetting auto_increment informative message */
 "An error occurred while trying to reset AUTO_INCREMENT of table '%@'.\n\nSQLite said: %@" = "An error occurred while trying to reset AUTO_INCREMENT of table '%1$@'.\n\nSQLite said: %2$@";
@@ -729,9 +720,6 @@
 /* Close menu item */
 "Close" = "Close";
 
-/* collation label (Navigator) */
-"Collation" = "Collation";
-
 /* collation connection: %@ */
 "collation connection: %@" = "collation connection: %@";
 
@@ -930,9 +918,6 @@
 /* Query snippet default value placeholder */
 "default_value" = "default_value";
 
-/* definer label (Navigator) */
-"Definer" = "Definer";
-
 /* definer: %@ */
 "definer: %@" = "definer: %@";
 
@@ -1011,9 +996,6 @@
 /* Document query favorite scope */
 "Document" = "Document";
 
-/* dtd identifier label (Navigator) */
-"DTD Identifier" = "DTD Identifier";
-
 /* text showing that app is writing dump */
 "Dumping..." = "Dumping...";
 
@@ -1046,9 +1028,6 @@
 
 /* empty query message */
 "Empty query" = "Empty query";
-
-/* encoding label (Navigator) */
-"Encoding" = "Encoding";
 
 /* Table Info Section : $1 = table charset */
 "encoding: %1$@" = "encoding: %1$@";
@@ -1134,9 +1113,6 @@
 /* error while fetching the optimized field type message */
 "Error while fetching the optimized field type" = "Error while fetching the optimized field type";
 
-/* error while importing table message */
-"Error while importing table" = "Error while importing table";
-
 /* Title of the alert when bundle installation fails. */
 "Error while installing Bundle" = "Error while installing Bundle";
 
@@ -1161,9 +1137,6 @@
 /* Bundle Editor : BLOB dropdown : 'exclude BLOB' item */
 "exclude BLOB" = "exclude BLOB";
 
-/* execution privilege label (Navigator) */
-"Execution Privilege" = "Execution Privilege";
-
 /* execution privilege: %@ */
 "execution privilege: %@" = "execution privilege: %@";
 
@@ -1184,9 +1157,6 @@
 
 /* text showing that the application is exporting SQL */
 "Exporting SQL" = "Exporting SQL";
-
-/* extra label (Navigator) */
-"Extra" = "Extra";
 
 /* table structure : indexes : delete index : no columns error : title */
 "Failed to remove index '%@'" = "Failed to remove index '%@'";
@@ -1245,9 +1215,6 @@
 /* filter tables menu item */
 "Filter Tables" = "Filter Tables";
 
-/* filtering failed. please try again. tooltip */
-"Filtering failed. Please try again." = "Filtering failed. Please try again.";
-
 /* Filtering table task description */
 "Filtering table..." = "Filtering table...";
 
@@ -1298,9 +1265,6 @@
 
 /* hide console */
 "Hide Console" = "Hide Console";
-
-/* hide navigator */
-"Hide Navigator" = "Hide Navigator";
 
 /* Hide Toolbar menu item */
 "Hide Toolbar" = "Hide Toolbar";
@@ -1407,12 +1371,6 @@
 /* table content : editing : error message title when parsing as hex string failed */
 "Invalid hexadecimal value" = "Invalid hexadecimal value";
 
-/* is deterministic label (Navigator) */
-"Is Deterministic" = "Is Deterministic";
-
-/* is nullable label (Navigator) */
-"Is Nullable" = "Is Nullable";
-
 /* is updatable: %@ */
 "is updatable: %@" = "is updatable: %@";
 
@@ -1422,7 +1380,7 @@
 /* javascript exception */
 "JavaScript Exception" = "JavaScript Exception";
 
-/* key label (Navigator) */
+/* Key column in the PHP serialized editor */
 "Key" = "Key";
 
 /* SQLite integer column type help */
@@ -1649,9 +1607,6 @@
 /* print page menu item title */
 "Print Page…" = "Print Page…";
 
-/* privileges label (Navigator) */
-"Privileges" = "Privileges";
-
 /* procedure */
 "procedure" = "procedure";
 
@@ -1774,9 +1729,6 @@
 
 /* Restoring session task description */
 "Restoring session..." = "Restoring session...";
-
-/* return type label (Navigator) */
-"Return Type" = "Return Type";
 
 /* return type: %@ */
 "return type: %@" = "return type: %@";
@@ -1943,9 +1895,6 @@
 /* show create view syntax menu item */
 "Show Create View Syntax..." = "Show Create View Syntax...";
 
-/* show navigator */
-"Show Navigator" = "Show Navigator";
-
 /* tooltip for toolbar item for show console */
 "Show the console which shows all SQLite commands performed by RowPen" = "Show the console which shows all SQLite commands performed by RowPen";
 
@@ -1975,9 +1924,6 @@
 
 /* spatial index menu item title */
 "SPATIAL" = "SPATIAL";
-
-/* sql data access label (Navigator) */
-"SQL Data Access" = "SQL Data Access";
 
 /* Connection Secured via SSL information text */
 "Connection Secured via SSL" = "Connection Secured via SSL";
@@ -2116,12 +2062,6 @@
 /* table column list mismatch informative message */
 "The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table." = "The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table.";
 
-/* the connection is busy. please wait and try again tooltip */
-"The connection is busy. Please wait and try again." = "The connection is busy. Please wait and try again.";
-
-/* the connection of the active connection window is not identical tooltip */
-"The connection of the active connection window is not identical." = "The connection of the active connection window is not identical.";
-
 /* Connection lost during import error message */
 "The connection to the server was lost during the import.  The import is only partially complete." = "The connection to the server was lost during the import.  The import is only partially complete.";
 
@@ -2229,7 +2169,7 @@
 /* truncate tables menu item */
 "Truncate Tables" = "Truncate Tables";
 
-/* type label (Navigator) */
+/* Type column in the table structure and PHP serialized editor */
 "Type" = "Type";
 
 /* type declaration header */
@@ -2812,7 +2752,6 @@
 "Insert" = "Insert";
 "Insert NULL value" = "Insert NULL value";
 "Interface" = "Interface";
-"Keyboard Shortcuts" = "Keyboard Shortcuts";
 "Limit result to:" = "Limit result to:";
 "Load Theme" = "Load Theme";
 "Move" = "Move";
@@ -3171,12 +3110,6 @@
 "Remove Field" = "Remove Field";
 "Remove indexed field" = "Remove indexed field";
 "Storage Type:" = "Storage Type:";
-
-/* Navigator interface */
-"Navigator" = "Navigator";
-"Reload all (⌘R)" = "Reload all (⌘R)";
-"Synchronize connection window selection with Navigator (⌥⌘S)" = "Synchronize connection window selection with Navigator (⌥⌘S)";
-"sync" = "sync";
 
 /* ProgressIndicatorLayer interface */
 "Query execution time label" = "Query execution time label";

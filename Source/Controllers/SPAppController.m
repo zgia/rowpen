@@ -263,20 +263,12 @@ static const double SPDelayBeforeCheckingForNewReleases = 10;
 
         if (spfDict) {
             [newWindowController.databaseDocument setState:spfDict];
-        }
-
-        // Ask for a SQLite database to open.  SQLite has no "server" to
-        // reconnect to, so the file chooser is the connection screen.  The
-        // prompt is deferred: a file passed to the app (double-click, `open`,
-        // drag onto the Dock icon) arrives through -application:openFiles:
-        // right after this method returns, and must not be pre-empted by a
-        // modal panel.
-        if (!spfDict) {
+        } else {
+            // Finder may open a database in another window just after launch.
+            // Close the initial window only if it is still unused.
             SPDatabaseDocument *initialDocument = newWindowController.databaseDocument;
             dispatch_async(dispatch_get_main_queue(), ^{
-                if (![initialDocument getConnection] && !self.didOpenDatabaseAtLaunch) {
-                    [initialDocument connect];
-                } else if (self.didOpenDatabaseAtLaunch && ![initialDocument getConnection] && !initialDocument.connectionController.filePath) {
+                if (self.didOpenDatabaseAtLaunch && ![initialDocument getConnection] && !initialDocument.connectionController.filePath) {
                     [initialDocument.parentWindowController close];
                 }
             });
@@ -477,10 +469,6 @@ static const double SPDelayBeforeCheckingForNewReleases = 10;
         return ([[self frontDocument] getConnection] != nil);
     }
     if (action == @selector(openAboutPanel:) || action == @selector(openPreferences:)) {
-        return YES;
-    }
-
-    if (action == @selector(viewKeyboardShortcuts:)) {
         return YES;
     }
 
@@ -1374,14 +1362,6 @@ static const double SPDelayBeforeCheckingForNewReleases = 10;
 - (IBAction)visitFAQWebsite:(id)sender
 {
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:SPLOCALIZEDURL_FAQ]];
-}
-
-/**
- * Opens the 'Keyboard Shortcuts' page in the default browser.
- */
-- (IBAction)viewKeyboardShortcuts:(id)sender
-{
-    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:SPLOCALIZEDURL_KEYBOARDSHORTCUTS]];
 }
 
 #pragma mark -

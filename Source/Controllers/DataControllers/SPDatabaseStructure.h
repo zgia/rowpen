@@ -38,7 +38,6 @@
 	SADatabaseConnection *sqliteConnection;
 
 	NSMutableDictionary *structure;
-	NSMutableArray *allKeysofDbStructure;
 
 	NSMutableArray *structureRetrievalThreads;
 
@@ -56,13 +55,11 @@
 - (SADatabaseConnection *)connection;
 - (SPDatabaseDocument *)delegate;
 
-// Structure retrieval from the server
+// Structure retrieval for SQL completion
 - (void)queryDbStructureInBackgroundWithUserInfo:(NSDictionary *)userInfo;
-- (void)queryDbStructureWithUserInfo:(NSDictionary*)userInfo;
 - (BOOL)isQueryingDatabaseStructure;
 
 // Structure information
 - (NSDictionary *)structure;
-- (NSArray *)allStructureKeys;
 
 @end

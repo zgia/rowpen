@@ -42,7 +42,6 @@
 #import "SPExportController.h"
 #import "SPSplitView.h"
 #import "SPQueryController.h"
-#import "SPNavigatorController.h"
 #import "SPSQLParser.h"
 #import "SPTableData.h"
 #import "SPDatabaseData.h"
@@ -392,7 +391,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
     }
 
     _isConnected = YES;
-    [self.parentWindowController databaseDidOpen];
     sqliteConnection = theConnection;
     sqliteConnection.delegate = self;
     sqliteConnection.delegateQueryLogging = [prefs boolForKey:SPConsoleEnableLogging];
@@ -624,16 +622,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
  */
 - (void)selectDatabase:(NSString *)database item:(NSString *)item
 {
-    // Do not update the navigator since nothing is changed
-    [[SPNavigatorController sharedNavigatorController] setIgnoreUpdate:NO];
-
-    // If Navigator runs in syncMode let it follow the selection
-    if ([[[SPNavigatorController sharedNavigatorController] onMainThread] syncMode]) {
-        NSString *schemaPath = [SADatabaseListManager navigatorSchemaPathWithConnectionID:[self connectionID]
-                                                                   selectedDatabaseTitle:[chooseDatabaseButton titleOfSelectedItem]];
-        [[SPNavigatorController sharedNavigatorController] selectPath:schemaPath];
-    }
-
     // Start a task
     [self startTaskWithDescription:[NSString stringWithFormat:NSLocalizedString(@"Loading database '%@'...", @"Loading database task string"), database]];
 
@@ -889,21 +877,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
     });
 }
 
-- (BOOL)navigatorSchemaPathExistsForDatabase:(NSString*)dbname
-{
-    return [[SPNavigatorController sharedNavigatorController] schemaPathExistsForConnection:[self connectionID] andDatabase:dbname];
-}
-
-- (NSDictionary*)getDbStructure
-{
-    return [[SPNavigatorController sharedNavigatorController] dbStructureForConnection:[self connectionID]];
-}
-
-- (NSArray *)allSchemaKeys
-{
-    return [[SPNavigatorController sharedNavigatorController] allSchemaKeysForConnection:[self connectionID]];
-}
-
 - (void)showGotoDatabase {
     if(!gotoDatabaseController) {
         gotoDatabaseController = [[SPGotoDatabaseController alloc] init];
@@ -971,23 +944,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
 - (void) setQueryMode:(NSInteger)theQueryMode
 {
     _queryMode = theQueryMode;
-}
-
-#pragma mark -
-#pragma mark Navigator methods
-
-/**
- * Shows or hides the navigator
- */
-- (void)toggleNavigator {
-    BOOL isNavigatorVisible = [[[SPNavigatorController sharedNavigatorController] window] isVisible];
-
-    // Show or hide the navigator
-    [[[SPNavigatorController sharedNavigatorController] window] setIsVisible:(!isNavigatorVisible)];
-
-    if (!isNavigatorVisible) {
-        [[SPNavigatorController sharedNavigatorController] updateEntriesForConnection:self];
-    }
 }
 
 #pragma mark -
@@ -2529,11 +2485,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
         return ([[SPQueryController sharedQueryController] consoleMessageCount] > 0);
     }
 
-    // Show/hide console
-    if (action == @selector(toggleNavigator:)) {
-        [menuItem setTitle:([[[SPNavigatorController sharedNavigatorController] window] isVisible]) ? NSLocalizedString(@"Hide Navigator", @"hide navigator") : NSLocalizedString(@"Show Navigator", @"show navigator")];
-    }
-
     // Focus on table content filter
     if (action == @selector(focusOnTableContentFilter:) || action == @selector(showFilterTable:)) {
         return ([self table] != nil && [[self table] isNotEqualTo:@""]);
@@ -2878,8 +2829,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
         [killTask launch];
         [killTask waitUntilExit];
     }
-
-    [[SPNavigatorController sharedNavigatorController] performSelectorOnMainThread:@selector(removeConnection:) withObject:[self connectionID] waitUntilDone:YES];
 
     // Note that this call does not need to be removed in release builds as leaks analysis output is only
     // dumped if [[SPLogger logger] setDumpLeaksOnTermination]; has been called first.
@@ -4171,15 +4120,6 @@ static _Atomic int SPDatabaseDocumentInstanceCounter = 0;
 
         return;
     }
-
-    // Remove db from navigator and completion list array,
-    // do to threading we have to delete it from 'allDatabases' directly
-    // before calling navigator
-    [allDatabases removeObject:[self database]];
-
-    // This only deletes the db and refreshes the navigator since nothing is changed
-    // that's why we can run this on main thread
-    [databaseStructureRetrieval queryDbStructureWithUserInfo:nil];
 
     [self setDatabases];
 

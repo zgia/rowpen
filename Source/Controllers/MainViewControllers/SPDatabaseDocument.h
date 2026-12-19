@@ -243,8 +243,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)makeTableListFilterHaveFocus:(nullable id)sender;
 - (nullable NSArray *)allDatabaseNames;
 - (nullable NSArray *)allSystemDatabaseNames;
-- (nullable NSDictionary *)getDbStructure;
-- (nullable NSArray *)allSchemaKeys;
 
 // Task progress and notification methods
 - (void)startTaskWithDescription:(nonnull NSString *)description;
@@ -405,7 +403,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)goForwardInHistory;
 - (void)toggleConsole;
 - (void)showConsole;
-- (void)toggleNavigator;
 
 #pragma mark Database menu
 

@@ -31,7 +31,6 @@
 #import "SPDatabaseStructure.h"
 #import "SPDatabaseDocument.h"
 #import "SPTablesList.h"
-#import "RegexKitLite.h"
 #import "SPThreadAdditions.h"
 #import "rowpen-Swift.h"
 #import <pthread.h>
@@ -40,7 +39,7 @@
 
 - (void)_destroy:(NSNotification *)notification;
 
-- (void)_updateGlobalVariablesWithStructure:(NSDictionary *)aStructure keys:(NSArray *)theKeys;
+- (void)_updateGlobalVariablesWithStructure:(NSDictionary *)aStructure;
 - (void)_cloneConnectionFromConnection:(SADatabaseConnection *)aConnection;
 - (BOOL)_ensureConnectionUnsafe; // Use _checkConnection instead, where possible
 
@@ -81,10 +80,9 @@
 		// Start with no root connection
 		sqliteConnection = nil;
 
-		// Set up empty structure and keys storage
+		// Set up the document’s schema cache
 		structureRetrievalThreads = [[NSMutableArray alloc] init];
 		structure = [[NSMutableDictionary alloc] initWithCapacity:1];
-		allKeysofDbStructure = [[NSMutableArray alloc] initWithCapacity:20];
 
 		[[NSNotificationCenter defaultCenter] addObserver:self
 		                                         selector:@selector(_destroy:)
@@ -133,25 +131,19 @@
 }
 
 #pragma mark -
-#pragma mark Structure retrieval from the server
+#pragma mark Structure retrieval for SQL completion
 
 - (void)queryDbStructureInBackgroundWithUserInfo:(NSDictionary *)userInfo
 {
-	[NSThread detachNewThreadWithName:SPCtxt(@"SPNavigatorController database structure querier", self.delegate)
+	[NSThread detachNewThreadWithName:SPCtxt(@"SQL completion schema query", self.delegate)
 							   target:self
 							 selector:@selector(queryDbStructureWithUserInfo:)
 							   object:userInfo];
 }
 
-/**
- * Updates the dict containing the structure of all available databases (mainly for completion/navigator)
- * executed on the helper connection.
- * Should always be executed on a background thread. // JCS: but it calls delegate getDbStructure which eventually calls initWithWindowNibName .. which needs to be on main
- */
 - (void)queryDbStructureWithUserInfo:(NSDictionary *)userInfo
 {
 	@autoreleasepool {
-		BOOL structureWasUpdated = NO;
 
 		[self _addToListAndWaitForFrontCancellingOtherThreads:[[userInfo objectForKey:@"cancelQuerying"] boolValue]];
 		if([[NSThread currentThread] isCancelled]) {
@@ -159,19 +151,13 @@
 			return;
 		}
 
-		// This thread is now first on the stack, and about to process the structure.
-		[[NSNotificationCenter defaultCenter] postNotificationName:@"SPDBStructureIsUpdating" object:self];
+		NSString *connectionID = [self.delegate connectionID];
+		if ([connectionID length] < 2) {
+			[self _removeThreadFromList];
+			return;
+		}
 
-		NSString *connectionID = ([self.delegate respondsToSelector:@selector(connectionID)])? [NSString stringWithString:[self.delegate connectionID]] : @"_";
-
-		// Re-init with already cached data from navigator controller
-		NSMutableDictionary *queriedStructure = [NSMutableDictionary dictionary];
-		NSDictionary *dbstructure = [self.delegate getDbStructure];
-		if (dbstructure) [queriedStructure setDictionary:[NSMutableDictionary dictionaryWithDictionary:dbstructure]];
-
-		NSMutableArray *queriedStructureKeys = [NSMutableArray array];
-		NSArray *dbStructureKeys = [self.delegate allSchemaKeys];
-		if (dbStructureKeys) [queriedStructureKeys setArray:dbStructureKeys];
+		NSMutableDictionary *queriedStructure = [NSMutableDictionary dictionaryWithDictionary:[[self structure] objectForKey:connectionID]];
 
 		// Retrieve all the databases known of by the delegate
 		NSMutableArray *connectionDatabases = [NSMutableArray array];
@@ -182,24 +168,16 @@
 		for (id db in connectionDatabases) {
 			NSString *dbid = [NSString stringWithFormat:@"%@%@%@", connectionID, SPUniqueSchemaDelimiter, db];
 			if(![queriedStructure objectForKey:dbid]) {
-				structureWasUpdated = YES;
 				[queriedStructure setObject:db forKey:dbid];
-				[queriedStructureKeys addObject:dbid];
 			}
 		}
 
-		// Check the existing databases in the 'structure' and 'allKeysOfDbStructure' stores,
-		// and remove any that are no longer found in the connectionDatabases list (indicating deletion).
-		// Iterate through extracted keys to avoid <NSCFDictionary> mutation while being enumerated.
+		// Drop schemas that are no longer attached.
 		NSArray *keys = [queriedStructure allKeys];
 		for(id key in keys) {
 			NSString *db = [[key componentsSeparatedByString:SPUniqueSchemaDelimiter] objectAtIndex:1];
 			if(![connectionDatabases containsObject:db]) {
-				structureWasUpdated = YES;
 				[queriedStructure removeObjectForKey:key];
-				NSPredicate *predicate = [NSPredicate predicateWithFormat:@"NOT SELF BEGINSWITH %@", [NSString stringWithFormat:@"%@%@", key, SPUniqueSchemaDelimiter]];
-				[queriedStructureKeys filterUsingPredicate:predicate];
-				[queriedStructureKeys removeObject:key];
 			}
 		}
 
@@ -235,16 +213,9 @@
 
 		// If it has been determined that no new structure needs to be retrieved, clean up and return.
 		if (!shouldQueryStructure) {
-			// Update the global variables
-			[self _updateGlobalVariablesWithStructure:queriedStructure keys:queriedStructureKeys];
-
-			if(structureWasUpdated) {
-				// Notify that the structure querying has been performed
-				[[NSNotificationCenter defaultCenter] postNotificationName:@"SPDBStructureWasUpdated" object:self];
-			}
-
-			// Remove this thread from the processing stack
+			[self _updateGlobalVariablesWithStructure:queriedStructure];
 			[self _removeThreadFromList];
+			return;
 		}
 
 		// Retrieve the tables and views for this database from SPTablesList
@@ -273,31 +244,10 @@
 			return;
 		}
 
-#if 0
-		// For future usage - currently unused
-		// If the affected item name and type - for example, table type and table name - were supplied, extract it.
-		NSString *affectedItem = nil;
-		NSInteger affectedItemType = -1;
-		if([userInfo objectForKey:@"affectedItem"]) {
-			affectedItem = [userInfo objectForKey:@"affectedItem"];
-			if([userInfo objectForKey:@"affectedItemType"])
-				affectedItemType = [[userInfo objectForKey:@"affectedItemType"] intValue];
-			else
-				affectedItem = nil;
-		}
-#endif
-
-		// Delete all stored data for the database to be updated, leaving the structure key
-		[queriedStructure safeRemoveObjectForKey:db_id];
-		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"NOT SELF BEGINSWITH %@", [NSString stringWithFormat:@"%@%@", db_id, SPUniqueSchemaDelimiter]];
-		[queriedStructureKeys filterUsingPredicate:predicate];
-
 		// Set up the database as an empty mutable dictionary ready for tables, and store a reference
 		[queriedStructure safeSetObject:[NSMutableDictionary dictionary] forKey:db_id];
 		NSMutableDictionary *databaseStructure = [queriedStructure objectForKey:db_id];
-		structureWasUpdated = YES;
 
-		NSUInteger uniqueCounter = 0; // used to make field data unique
 		SADatabaseResult *theResult;
 
 		// Loop through the known tables and views, retrieving details for each
@@ -315,130 +265,21 @@
 			 return;
 		 }
 
-            NSString *theQuery = [NSString stringWithFormat:@"SHOW FULL COLUMNS FROM %@ FROM %@", [aTableName backtickQuotedString], [currentDatabase backtickQuotedString]];
-            SPLog(@"aTableName: %@", aTableName);
+			theResult = [sqliteConnection columnMetadataForTable:aTableName inDatabase:currentDatabase];
+			if (!theResult) continue;
 
-			// Retrieve the column details
-			theResult = [sqliteConnection queryString:theQuery];
-			if (!theResult) {
-				continue;
-			}
-			[theResult setDefaultRowReturnType:SADatabaseResultRowAsArray];
-			[theResult setReturnDataAsStrings:YES];
-
-			// Add a structure key for this table
 			NSString *table_id = [NSString stringWithFormat:@"%@%@%@", db_id, SPUniqueSchemaDelimiter, aTableName];
-			[queriedStructureKeys addObject:table_id];
-
-			// Add a mutable dictionary to the structure and store a reference
-			NSMutableDictionary *tableStructure = [NSMutableDictionary dictionary];
-			[databaseStructure setObject:tableStructure forKey:table_id];
-
-			// Loop through the fields, extracting details for each
-			for (NSArray *row in theResult) {
-
-				NSString *field = [row firstObject];
-				NSString *type = [row safeObjectAtIndex:1];
-				NSString *type_display = [type stringByReplacingOccurrencesOfRegex:@"\\(.*?,.*?\\)" withString:@"(…)"];
-				NSString *collation = [row safeObjectAtIndex:2];
-				NSString *isnull = [row safeObjectAtIndex:3];
-				NSString *key = [row safeObjectAtIndex:4];
-				NSString *def = [row safeObjectAtIndex:5];
-				NSString *extra = [row safeObjectAtIndex:6];
-				NSString *priv = @"";
-				NSString *comment = @"";
-				if ([row count] > 7) priv = [row safeObjectAtIndex:7];
-				if ([row count] > 8) comment = [row safeObjectAtIndex:8];
-
-				NSString *charset = @"";
-				if (![collation isNSNull]) {
-					NSArray *a = [collation componentsSeparatedByString:@"_"];
-					charset = [a firstObject];
-				}
-
-				// Add a structure key for this field
-				NSString *field_id = [NSString stringWithFormat:@"%@%@%@", table_id, SPUniqueSchemaDelimiter, field];
-				[queriedStructureKeys addObject:field_id];
-
-                NSMutableArray *tmpDetailArray = [[NSMutableArray alloc] init];
-                [tmpDetailArray safeAddObject:type];
-                [tmpDetailArray safeAddObject:def];
-                [tmpDetailArray safeAddObject:isnull];
-                [tmpDetailArray safeAddObject:charset];
-                [tmpDetailArray safeAddObject:collation];
-                [tmpDetailArray safeAddObject:key];
-                [tmpDetailArray safeAddObject:extra];
-                [tmpDetailArray safeAddObject:priv];
-                [tmpDetailArray safeAddObject:comment];
-                [tmpDetailArray safeAddObject:type_display];
-                [tmpDetailArray safeAddObject:[NSNumber numberWithUnsignedLongLong:uniqueCounter]];
-
-				[tableStructure setObject:tmpDetailArray forKey:field_id];
-				[tableStructure setObject:[aTableDict objectForKey:@"type"] forKey:@"  struct_type  "];
-				uniqueCounter++;
-			}
+			databaseStructure[table_id] = [SASQLCompletionScope tableWithMetadata:theResult.allRows
+			                                                               key:table_id
+			                                                              type:aTableDict[@"type"]
+			                                                         delimiter:SPUniqueSchemaDelimiter];
 
 			// Allow a tiny pause between iterations
 			usleep(10);
 		}
 
-		// If the SQLite version is higher than 5, also retrieve function/procedure details via the information_schema table
-		if ([sqliteConnection serverMajorVersion] >= 5) {
-			// check the connection.
-			// also NO if thread is cancelled which is fine, too (same consequence).
-			if(![self _checkConnection]) {
-				[self _removeThreadFromList];
-				return;
-			}
-
-			// Retrieve the column details (only those we need so we don't fetch the whole function body which might be huge)
-			theResult = [sqliteConnection queryString:[NSString stringWithFormat:@"SELECT SPECIFIC_NAME, ROUTINE_TYPE, DTD_IDENTIFIER, IS_DETERMINISTIC, SQL_DATA_ACCESS, SECURITY_TYPE, DEFINER FROM `information_schema`.`ROUTINES` WHERE `ROUTINE_SCHEMA` = %@", [currentDatabase tickQuotedString]]];
-			[theResult setReturnDataAsStrings:YES]; //TODO workaround for #2700 with sqlite 8.0 (see #2699)
-			[theResult setDefaultRowReturnType:SADatabaseResultRowAsArray];
-
-			// Loop through the rows and extract the function details
-			for (NSArray *row in theResult) {
-				NSString *fname         =   [row firstObject];
-				NSNumber *type          = ([[row safeObjectAtIndex:1] isEqualToString:@"FUNCTION"]) ? @(SPTableTypeFunc) : @(SPTableTypeProc);
-				NSString *dtd           =   [row safeObjectAtIndex:2];
-				NSString *det           =   [row safeObjectAtIndex:3];
-				NSString *dataaccess    =   [row safeObjectAtIndex:4];
-				NSString *security_type =   [row safeObjectAtIndex:5];
-				NSString *definer       =   [row safeObjectAtIndex:6];
-
-				// Generate "table" and "field" names and add to structure key store
-				NSString *table_id = [NSString stringWithFormat:@"%@%@%@", db_id, SPUniqueSchemaDelimiter, fname];
-				NSString *field_id = [NSString stringWithFormat:@"%@%@%@", table_id, SPUniqueSchemaDelimiter, fname];
-				[queriedStructureKeys addObject:table_id];
-				[queriedStructureKeys addObject:field_id];
-
-				// Ensure that a dictionary exists for this "table" name
-				if(![[queriedStructure valueForKey:db_id] valueForKey:table_id]) {
-					[[queriedStructure valueForKey:db_id] setObject:[NSMutableDictionary dictionary] forKey:table_id];
-				}
-
-                NSMutableArray *tmpDetailArray = [[NSMutableArray alloc] init];
-                [tmpDetailArray safeAddObject:dtd];
-                [tmpDetailArray safeAddObject:dataaccess];
-                [tmpDetailArray safeAddObject:det];
-                [tmpDetailArray safeAddObject:security_type];
-                [tmpDetailArray safeAddObject:definer];
-                [tmpDetailArray safeAddObject:[NSNumber numberWithUnsignedLongLong:uniqueCounter]];
-
-				// Add the "field" details
-				[[[queriedStructure valueForKey:db_id] valueForKey:table_id] setObject:tmpDetailArray forKey:field_id];
-				[[[queriedStructure valueForKey:db_id] valueForKey:table_id] setObject:type forKey:@"  struct_type  "];
-				uniqueCounter++;
-			}
-		}
-
 		// Update the global variables
-		[self _updateGlobalVariablesWithStructure:queriedStructure keys:queriedStructureKeys];
-
-		if(structureWasUpdated) {
-			// Notify that the structure querying has been performed
-			[[NSNotificationCenter defaultCenter] postNotificationName:@"SPDBStructureWasUpdated" object:self];
-		}
+		[self _updateGlobalVariablesWithStructure:queriedStructure];
 
 		// Remove this thread from the processing stack
 		[self _removeThreadFromList];
@@ -467,18 +308,6 @@
 	pthread_mutex_unlock(&dataLock);
 
 	return d;
-}
-
-/**
- * Returns all keys of the db structure
- */
-- (NSArray *)allStructureKeys
-{
-	pthread_mutex_lock(&dataLock);
-	NSArray *r = [NSArray arrayWithArray:allKeysofDbStructure];
-	pthread_mutex_unlock(&dataLock);
-
-	return r;
 }
 
 
@@ -517,7 +346,7 @@
 /**
  * Update the global variables, using the data lock for multithreading safety.
  */
-- (void)_updateGlobalVariablesWithStructure:(NSDictionary *)aStructure keys:(NSArray *)theKeys
+- (void)_updateGlobalVariablesWithStructure:(NSDictionary *)aStructure
 {
 
 	NSString *connectionID = [self.delegate connectionID];
@@ -528,7 +357,6 @@
 	pthread_mutex_lock(&dataLock);
 
 	[structure setObject:aStructure forKey:connectionID];
-	[allKeysofDbStructure setArray:theKeys];
 
 	pthread_mutex_unlock(&dataLock);
 }

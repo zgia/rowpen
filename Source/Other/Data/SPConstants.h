@@ -232,7 +232,6 @@ typedef enum
 #define SPLOCALIZEDURL_FAQ                 @"https://github.com/zgia/RowPen/issues"
 #define SPLOCALIZEDURL_DOCUMENTATION       SPDevURL
 #define SPLOCALIZEDURL_CONTACT             @"https://github.com/zgia/RowPen/issues"
-#define SPLOCALIZEDURL_KEYBOARDSHORTCUTS   NSLocalizedString(@"https://sequel-ace.com/shortcuts.html", @"Localized keyboard shortcuts page - do not localize if no translated webpage is available")
 #define SPLOCALIZEDURL_CONNECTIONHELP      NSLocalizedString(@"https://sequel-ace.com/get-started/", @"Localized connection help page - do not localize if no translated webpage is available")
 #define SPLOCALIZEDURL_BUNDLEEDITORHELP    NSLocalizedString(@"https://sequel-ace.com/bundles/", @"Localized help page for bundle editor - do not localize if no translated webpage is available")
 #define SPLOCALIZEDURL_CONTENTFILTERHELP   NSLocalizedString(@"https://sequel-ace.com/filters/", @"Localized help page for content filter - do not localize if no translated webpage is available")

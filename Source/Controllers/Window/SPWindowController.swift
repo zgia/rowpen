@@ -29,8 +29,6 @@
 //  More info at <https://github.com/Sequel-Ace/Sequel-Ace>
 
 import Cocoa
-import SnapKit
-import SwiftUI
 
 @objc final class SPWindowController: NSWindowController {
 
@@ -55,8 +53,6 @@ import SwiftUI
 
     // MARK: - Accessory
     private lazy var tabAccessoryView: SPWindowTabAccessory = SPWindowTabAccessory()
-    private let openDatabaseAccessory = NSTitlebarAccessoryViewController()
-
 
     deinit {
         print("Deinit called")
@@ -87,22 +83,8 @@ private extension SPWindowController {
     func setupAppearance() {
         databaseDocument.updateWindowTitle(self)
 
-
         window?.contentView?.addSubview(databaseDocument.databaseView())
         databaseDocument.databaseView().frame = window?.contentView?.frame ?? NSRect(x: 0, y: 0, width: 800, height: 400)
-
-        let openButton = NSHostingView(rootView: Button { [weak self] in
-            guard let self, let path = SADatabaseFilePicker.choosePath() else { return }
-            self.databaseDocument.connectionController().filePath = path
-            self.databaseDocument.connect()
-        } label: {
-            Label(NSLocalizedString("Open SQLite Database…", comment: "Button in an unconnected database window"),
-                  systemImage: "folder")
-        }.padding(8))
-        openButton.frame.size = openButton.fittingSize
-        openDatabaseAccessory.layoutAttribute = .bottom
-        openDatabaseAccessory.view = openButton
-        window?.addTitlebarAccessoryViewController(openDatabaseAccessory)
 
         if #available(macOS 10.13, *) {
             window?.tab.accessoryView = tabAccessoryView
@@ -114,10 +96,6 @@ private extension SPWindowController {
 // MARK: - Public API
 
 @objc extension SPWindowController {
-    func databaseDidOpen() {
-        openDatabaseAccessory.removeFromParent()
-    }
-
     func updateWindow(title: String, tabTitle: String) {
         window?.title = title
         if #available(macOS 10.13, *) {

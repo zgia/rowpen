@@ -42,7 +42,6 @@
 #import "SPTableTextFieldCell.h"
 #import "RegexKitLite.h"
 #import "SPDatabaseData.h"
-#import "SPNavigatorController.h"
 #import "SPHistoryController.h"
 #import "SPServerSupport.h"
 #import "SPAppController.h"
@@ -150,8 +149,6 @@ static NSString *SPNewTableCollation    = @"SPNewTableCollation";
 												 name:SPDocumentTaskEndNotification
 											   object:tableDocumentInstance];
 	
-	[tablesListView registerForDraggedTypes:@[SADragPasteboard.navigatorTableDataType]];
-
 	//create the charset helper
 
 	NSFont *tableFont = [NSUserDefaults getFont];
@@ -1719,21 +1716,6 @@ static NSString *SPNewTableCollation    = @"SPNewTableCollation";
 	selectedTableType = newType;
 	
 	[tableDocumentInstance loadTable:selectedTableName ofType:selectedTableType];
-
-	if ([[SPNavigatorController sharedNavigatorController] syncMode]) {
-		NSMutableString *schemaPath = [NSMutableString string];
-		
-		[schemaPath setString:[tableDocumentInstance connectionID]];
-		
-		if ([tableDocumentInstance database] && [[tableDocumentInstance database] length]) {
-			[schemaPath appendString:SPUniqueSchemaDelimiter];
-			[schemaPath appendString:[tableDocumentInstance database]];
-			[schemaPath appendString:SPUniqueSchemaDelimiter];
-			[schemaPath appendString:selectedTableName];
-		}
-		
-		[[SPNavigatorController sharedNavigatorController] selectPath:schemaPath];
-	}
 }
 
 /**
@@ -1846,34 +1828,6 @@ static NSString *SPNewTableCollation    = @"SPNewTableCollation";
 		NSFont *tableFont = [NSUserDefaults getFont];
 		return 4.0f + NSSizeToCGSize([@"{ǞṶḹÜ∑zgyf" sizeWithAttributes:@{NSFontAttributeName : tableFont}]).height;
 	}
-}
-
-- (BOOL)tableView:(NSTableView *)aTableView acceptDrop:(id <NSDraggingInfo>)info row:(NSInteger)row dropOperation:(NSTableViewDropOperation)operation
-{
-	NSPasteboard *pboard = [info draggingPasteboard];
-
-	// tables were dropped coming from the Navigator
-	if ( [[pboard types] containsObject:SADragPasteboard.navigatorTableDataType] ) {
-		NSString *query = [pboard stringForType:SADragPasteboard.navigatorTableDataType];
-		if(!query) return NO;
-
-		[sqliteConnection queryString:query assertingDatabase:[tableDocumentInstance database]];
-		if ([sqliteConnection queryErrored]) {
-			[NSAlert createWarningAlertWithTitle:NSLocalizedString(@"Error while importing table", @"error while importing table message") message:[NSString stringWithFormat:NSLocalizedString(@"An error occurred while trying to import a table via: \n%@\n\n\nSQLite said: %@", @"error importing table informative message"), query, [sqliteConnection lastErrorMessage]] callback:nil];
-			return NO;
-		}
-		[self updateTables:nil];
-		return YES;
-	}
-
-	return NO;
-}
-
-- (NSDragOperation)tableView:(NSTableView *)aTableView validateDrop:(id < NSDraggingInfo >)info proposedRow:(NSInteger)row proposedDropOperation:(NSTableViewDropOperation)operation
-{
-	[tablesListView setDropRow:row dropOperation:NSTableViewDropAbove];
-	
-	return NSDragOperationCopy;
 }
 
 #pragma mark -

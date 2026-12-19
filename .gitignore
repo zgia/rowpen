@@ -36,3 +36,5 @@ vendor
 
 # Local build artifacts used by the agent workflow
 .build/
+
+build.sh

@@ -120,7 +120,7 @@ final class SADragPasteboardTests: XCTestCase {
     /// legacy names these drags used before the migration ("SequelProPasteboard",
     /// "SSLCipherPboardType") failed exactly that way.
     func testShippedPasteboardTypesAreAcceptedByNSPasteboardItem() {
-        for type in [SADragPasteboard.tableRowType, SADragPasteboard.sslCipherType] {
+        for type in [SADragPasteboard.tableRowType, SADragPasteboard.sslCipherType, SADragPasteboard.dragRowType] {
             let item = SADragPasteboard.item(string: "payload", forType: type)
 
             XCTAssertEqual(item.types, [NSPasteboard.PasteboardType(type)], type)
@@ -133,25 +133,9 @@ final class SADragPasteboardTests: XCTestCase {
             SADragPasteboard.tableRowType,
             SADragPasteboard.sslCipherType,
             SADragPasteboard.dragRowType,
-            SADragPasteboard.navigatorSchemaPathsType,
-            SADragPasteboard.navigatorTableDataType,
         ]
 
         XCTAssertEqual(Set(all).count, all.count, "pasteboard types must not collide")
-    }
-
-    /// The drag-out types are subject to the same UTI rule, and two of them are
-    /// renames of legacy names ("SPNavigatorPasteboardDragType",
-    /// "SPNavigatorTableDataPasteboardDragType") that would have been rejected.
-    func testDragOutPasteboardTypesAreAcceptedByNSPasteboardItem() {
-        for type in [SADragPasteboard.dragRowType,
-                     SADragPasteboard.navigatorSchemaPathsType,
-                     SADragPasteboard.navigatorTableDataType] {
-            let item = SADragPasteboard.item(string: "payload", forType: type)
-
-            XCTAssertEqual(item.types, [NSPasteboard.PasteboardType(type)], type)
-            XCTAssertEqual(item.string(forType: NSPasteboard.PasteboardType(type)), "payload", type)
-        }
     }
 
     // MARK: - Whole-drag payloads
@@ -233,41 +217,12 @@ final class SADragPasteboardTests: XCTestCase {
         XCTAssertEqual(read, ["columnName": "id", "value": "7"])
     }
 
-    func testAttachedDataSurvivesRoundTrip() throws {
-        let pasteboard = makePasteboard()
-        writeMarkers(0..<2, to: pasteboard)
-        let archive = try NSKeyedArchiver.archivedData(withRootObject: ["db\u{FFF8}tbl"],
-                                                       requiringSecureCoding: true)
-
-        XCTAssertTrue(SADragPasteboard.attach(data: archive,
-                                              forType: SADragPasteboard.navigatorSchemaPathsType,
-                                              to: pasteboard))
-
-        let read = pasteboard.data(forType: NSPasteboard.PasteboardType(SADragPasteboard.navigatorSchemaPathsType))
-        XCTAssertEqual(read, archive)
-    }
-
-    func testAttachedStringSurvivesRoundTrip() {
-        let pasteboard = makePasteboard()
-        writeMarkers(0..<1, to: pasteboard)
-        let query = "CREATE TABLE IF NOT EXISTS `t` SELECT * FROM `db`.`t`"
-
-        XCTAssertTrue(SADragPasteboard.attach(string: query,
-                                              forType: SADragPasteboard.navigatorTableDataType,
-                                              to: pasteboard))
-
-        XCTAssertEqual(pasteboard.string(forType: NSPasteboard.PasteboardType(SADragPasteboard.navigatorTableDataType)),
-                       query)
-    }
-
     /// A writer that refused every row leaves nothing to hang the payload on.
     func testAttachingToAnEmptyPasteboardReportsFailure() {
         let pasteboard = makePasteboard()
         pasteboard.clearContents()
 
         XCTAssertFalse(SADragPasteboard.attach(dragString: "payload", to: pasteboard))
-        XCTAssertFalse(SADragPasteboard.attach(string: "x", forType: SADragPasteboard.navigatorTableDataType, to: pasteboard))
-        XCTAssertFalse(SADragPasteboard.attach(data: Data([1, 2]), forType: SADragPasteboard.navigatorSchemaPathsType, to: pasteboard))
         XCTAssertFalse(SADragPasteboard.attach(propertyList: ["a": "b"], forType: SPCellValuePasteboard.pasteboardRowTypeRaw, to: pasteboard))
     }
 
@@ -288,61 +243,6 @@ final class SADragPasteboardTests: XCTestCase {
     }
 
     // MARK: - Payload field resolution
-
-    func testSchemaPathStripsTheLeadingConnectionID() {
-        let path = SADragPasteboard.schemaPath(fromKey: "conn123\u{FFF8}mydb\u{FFF8}mytable",
-                                               delimiter: "\u{FFF8}")
-
-        XCTAssertEqual(path, "mydb\u{FFF8}mytable")
-    }
-
-    /// The regex this replaced was non-greedy, so only the first segment goes.
-    func testSchemaPathStripsOnlyTheFirstSegment() {
-        XCTAssertEqual(SADragPasteboard.schemaPath(fromKey: "a/b/c", delimiter: "/"), "b/c")
-    }
-
-    func testSchemaPathLeavesAKeyWithoutADelimiterAlone() {
-        XCTAssertEqual(SADragPasteboard.schemaPath(fromKey: "justaname", delimiter: "\u{FFF8}"),
-                       "justaname")
-    }
-
-    func testSchemaPathHandlesATrailingDelimiter() {
-        XCTAssertEqual(SADragPasteboard.schemaPath(fromKey: "conn\u{FFF8}", delimiter: "\u{FFF8}"), "")
-    }
-
-    func testSchemaPathWithAnEmptyDelimiterIsANoOp() {
-        XCTAssertEqual(SADragPasteboard.schemaPath(fromKey: "conn\u{FFF8}db", delimiter: ""),
-                       "conn\u{FFF8}db")
-    }
-
-    /// Splitting on the first occurrence also fixes a latent regex quirk: `.`
-    /// does not match newlines in ICU, so `^.*?<delim>` left such a key
-    /// unstripped.
-    func testSchemaPathStripsEvenWhenTheKeyContainsANewline() {
-        XCTAssertEqual(SADragPasteboard.schemaPath(fromKey: "co\nnn\u{FFF8}db", delimiter: "\u{FFF8}"),
-                       "db")
-    }
-
-    // MARK: - Navigator drag refusal
-
-    // The whole-drag writer joined paths with "ignore first component", so a
-    // connection or a database produced nothing and the drag was refused.
-
-    func testATableOrDeeperPathCarriesText() {
-        XCTAssertTrue(SADragPasteboard.carriesDragText(schemaPath: "mydb\u{FFF8}mytable", delimiter: "\u{FFF8}"))
-        XCTAssertTrue(SADragPasteboard.carriesDragText(schemaPath: "mydb\u{FFF8}mytable\u{FFF8}col", delimiter: "\u{FFF8}"))
-    }
-
-    /// A database, once its connection ID is stripped, is a single component —
-    /// dragging one alone used to be refused and must stay refused.
-    func testASingleComponentPathCarriesNoText() {
-        XCTAssertFalse(SADragPasteboard.carriesDragText(schemaPath: "mydb", delimiter: "\u{FFF8}"))
-        XCTAssertFalse(SADragPasteboard.carriesDragText(schemaPath: "", delimiter: "\u{FFF8}"))
-    }
-
-    func testAnEmptyDelimiterCarriesNoText() {
-        XCTAssertFalse(SADragPasteboard.carriesDragText(schemaPath: "mydb\u{FFF8}mytable", delimiter: ""))
-    }
 
     func testClickedColumnResolvesThroughItsStorageIndex() {
         // Visible column 1 carries storage index 2.

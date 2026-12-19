@@ -16,9 +16,6 @@
 "Duplicate the current connection tab" = "複製目前的連線標籤頁";
 "Open…" = "打開…";
 "Open a SQLite database, SQL script, connection file, or session" = "打開 SQLite 資料庫、SQL 指令稿、連線檔案或工作階段";
-
-/* Button in an unconnected database window. */
-"Open SQLite Database…" = "打開 SQLite 資料庫…";
 "Save Connection" = "儲存連線";
 "Save active connection" = "儲存目前連線";
 "Save all opened connection windows and tabs respectively" = "儲存所有已開啟的連線視窗和標籤頁";
@@ -384,9 +381,6 @@
 /* table content : editing : error message description when parsing as hex string failed */
 "A valid hex string may only contain the numbers 0-9 and letters A-F (a-f). It can optionally begin with „0x“ and spaces will be ignored.\nAlternatively the syntax X'val' is supported, too." = "有效的十六進位字串只能包含數字 0-9 與字母 A-F（a-f）。可以使用「0x」開頭且空格會被忽略。\n同時支援 X 加上十六進位值的寫法。";
 
-/* active connection window is busy. please wait and try again. tooltip */
-"Active connection window is busy. Please wait and try again." = "活動連線視窗忙碌中，請稍後重試。";
-
 /* header for activities pane */
 "ACTIVITIES" = "活動";
 
@@ -503,9 +497,6 @@
 
 /* error deleting relation informative message */
 "An error occurred while trying to delete the relation '%@'.\n\nSQLite said: %@" = "嘗試刪除關聯「%1$@」時發生錯誤\n\nSQLite 回應：%2$@";
-
-/* error importing table informative message */
-"An error occurred while trying to import a table via: \n%@\n\n\nSQLite said: %@" = "嘗試透過\n%1$@\n匯入資料表時發生錯誤。\n\nSQLite 回應：%2$@";
 
 /* error resetting auto_increment informative message */
 "An error occurred while trying to reset AUTO_INCREMENT of table '%@'.\n\nSQLite said: %@" = "重設資料表「%1$@」的 AUTO_INCREMENT 值時發生錯誤。\n\nSQLite 回應：%2$@";
@@ -729,9 +720,6 @@
 /* Close menu item */
 "Close" = "關閉";
 
-/* collation label (Navigator) */
-"Collation" = "編碼與排序";
-
 /* collation connection: %@ */
 "collation connection: %@" = "連線使用編碼與排序：%@";
 
@@ -930,9 +918,6 @@
 /* Query snippet default value placeholder */
 "default_value" = "預設值";
 
-/* definer label (Navigator) */
-"Definer" = "定義者";
-
 /* definer: %@ */
 "definer: %@" = "定義者：%@";
 
@@ -1011,9 +996,6 @@
 /* Document query favorite scope */
 "Document" = "文件";
 
-/* dtd identifier label (Navigator) */
-"DTD Identifier" = "DTD 標識符";
-
 /* text showing that app is writing dump */
 "Dumping..." = "正在傾印（Dump）…";
 
@@ -1046,9 +1028,6 @@
 
 /* empty query message */
 "Empty query" = "空查詢";
-
-/* encoding label (Navigator) */
-"Encoding" = "文字編碼";
 
 /* Table Info Section : $1 = table charset */
 "encoding: %1$@" = "文字編碼：%1$@";
@@ -1134,9 +1113,6 @@
 /* error while fetching the optimized field type message */
 "Error while fetching the optimized field type" = "取得最優欄位類型時發生錯誤";
 
-/* error while importing table message */
-"Error while importing table" = "匯入資料表時發生錯誤";
-
 /* Title of the alert when bundle installation fails. */
 "Error while installing Bundle" = "安裝擴充包時發生錯誤";
 
@@ -1161,9 +1137,6 @@
 /* Bundle Editor : BLOB dropdown : 'exclude BLOB' item */
 "exclude BLOB" = "排除 BLOB 檔案";
 
-/* execution privilege label (Navigator) */
-"Execution Privilege" = "執行權限";
-
 /* execution privilege: %@ */
 "execution privilege: %@" = "執行權限：%@";
 
@@ -1184,9 +1157,6 @@
 
 /* text showing that the application is exporting SQL */
 "Exporting SQL" = "正在匯出 SQL 檔案";
-
-/* extra label (Navigator) */
-"Extra" = "附加";
 
 /* table structure : indexes : delete index : no columns error : title */
 "Failed to remove index '%@'" = "無法移除索引「%@」";
@@ -1245,9 +1215,6 @@
 /* filter tables menu item */
 "Filter Tables" = "篩選資料表";
 
-/* filtering failed. please try again. tooltip */
-"Filtering failed. Please try again." = "篩選失敗，請重試。";
-
 /* Filtering table task description */
 "Filtering table..." = "正在篩選資料表…";
 
@@ -1298,9 +1265,6 @@
 
 /* hide console */
 "Hide Console" = "隱藏主控台";
-
-/* hide navigator */
-"Hide Navigator" = "隱藏導航器";
 
 /* Hide Toolbar menu item */
 "Hide Toolbar" = "隱藏工具列";
@@ -1407,12 +1371,6 @@
 /* table content : editing : error message title when parsing as hex string failed */
 "Invalid hexadecimal value" = "無效的十六進位值";
 
-/* is deterministic label (Navigator) */
-"Is Deterministic" = "可確定";
-
-/* is nullable label (Navigator) */
-"Is Nullable" = "可為空";
-
 /* is updatable: %@ */
 "is updatable: %@" = "可更新：%@";
 
@@ -1422,7 +1380,7 @@
 /* javascript exception */
 "JavaScript Exception" = "JavaScript 異常";
 
-/* key label (Navigator) */
+/* Key column in the PHP serialized editor */
 "Key" = "鍵";
 
 /* SQLite integer column type help */
@@ -1646,9 +1604,6 @@
 /* print page menu item title */
 "Print Page…" = "列印頁面…";
 
-/* privileges label (Navigator) */
-"Privileges" = "權限";
-
 /* procedure */
 "procedure" = "預存程式";
 
@@ -1771,9 +1726,6 @@
 
 /* Restoring session task description */
 "Restoring session..." = "正在復原工作階段…";
-
-/* return type label (Navigator) */
-"Return Type" = "返回值類型";
 
 /* return type: %@ */
 "return type: %@" = "返回值類型：%@";
@@ -1937,9 +1889,6 @@
 /* show create view syntax menu item */
 "Show Create View Syntax..." = "顯示 CREATE VIEW 語法…";
 
-/* show navigator */
-"Show Navigator" = "顯示導航器";
-
 /* tooltip for toolbar item for show console */
 "Show the console which shows all SQLite commands performed by RowPen" = "顯示主控台內 RowPen 執行的 SQLite 指令的紀錄";
 
@@ -1969,9 +1918,6 @@
 
 /* spatial index menu item title */
 "SPATIAL" = "空間";
-
-/* sql data access label (Navigator) */
-"SQL Data Access" = "SQL 資料存取";
 
 /* Connection Secured via SSL information text */
 "Connection Secured via SSL" = "透過SSL加密安全連線";
@@ -2110,12 +2056,6 @@
 /* table column list mismatch informative message */
 "The column list for '%@' did not match the data the server returned, and reloading the table did not settle it. This usually means the connection dropped while the table information was read.\n\nCheck the connection, then reload the table." = "資料表「%@」的資料行清單與伺服器傳回的資料不符，重新載入資料表也無法解決。這通常表示讀取資料表資訊時連線中斷。\n\n請檢查連線，然後重新載入資料表。";
 
-/* the connection is busy. please wait and try again tooltip */
-"The connection is busy. Please wait and try again." = "連線忙，請稍後重試。";
-
-/* the connection of the active connection window is not identical tooltip */
-"The connection of the active connection window is not identical." = "活動連線不一致。";
-
 /* Connection lost during import error message */
 "The connection to the server was lost during the import.  The import is only partially complete." = "由於匯入過程中連線遺失，只完成了一部分。";
 
@@ -2223,7 +2163,7 @@
 /* truncate tables menu item */
 "Truncate Tables" = "清空資料表";
 
-/* type label (Navigator) */
+/* Type column in the table structure and PHP serialized editor */
 "Type" = "類型";
 
 /* type declaration header */
@@ -2803,7 +2743,6 @@
 "Insert" = "插入";
 "Insert NULL value" = "插入 NULL 值";
 "Interface" = "介面";
-"Keyboard Shortcuts" = "鍵盤快速鍵";
 "Limit result to:" = "限制結果數量：";
 "Load Theme" = "載入主題";
 "Move" = "移動";
@@ -3162,12 +3101,6 @@
 "Remove Field" = "移除欄位";
 "Remove indexed field" = "移除索引欄位";
 "Storage Type:" = "存儲類型：";
-
-/* Navigator interface */
-"Navigator" = "導覽器";
-"Reload all (⌘R)" = "全部重新整理（⌘R）";
-"Synchronize connection window selection with Navigator (⌥⌘S)" = "在導覽器和連線視窗之間同步選擇（⌥⌘S）";
-"sync" = "同步";
 
 /* ProgressIndicatorLayer interface */
 "Query execution time label" = "查詢執行時間";

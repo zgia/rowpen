@@ -36,7 +36,6 @@
 #import "SPTooltip.h"
 #import "SPTablesList.h"
 #import "SPExtendedTableInfo.h"
-#import "SPNavigatorController.h"
 #import "RegexKitLite.h"
 #import "SPAppController.h"
 #import "SPDatabaseStructure.h"
@@ -417,7 +416,7 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 			connectionID = @"_";
 
 		// Try to get structure data
-		NSDictionary *dbs = [NSDictionary dictionaryWithDictionary:[[SPNavigatorController sharedNavigatorController] dbStructureForConnection:connectionID]];
+		NSDictionary *dbs = [NSDictionary dictionaryWithDictionary:[[[tableDocumentInstance databaseStructureRetrieval] structure] objectForKey:connectionID]];
 
 		if(dbs != nil && [dbs isKindOfClass:[NSDictionary class]] && [dbs count]) {
 			NSMutableArray *allDbs = [NSMutableArray array];
@@ -442,13 +441,6 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 				[sortedDbs insertObject:currentDb atIndex:0];
 			}
 
-			NSString* aTableName_id;
-			NSString* aDbName_id = [NSString stringWithFormat:@"%@%@%@", connectionID, SPUniqueSchemaDelimiter, aDbName];
-			if(aDbName && aTableName)
-				aTableName_id = [NSString stringWithFormat:@"%@%@%@", aDbName_id, SPUniqueSchemaDelimiter, aTableName];
-			else
-				aTableName_id = [NSString stringWithFormat:@"%@%@%@", currentDb, SPUniqueSchemaDelimiter, aTableName];
-
 			// Put information_schema and/or sqlite db at the end if not selected
 			// 5.5.3+ also has performance_schema
 			NSString* sqlite_id = [NSString stringWithFormat:@"%@%@%@", connectionID, SPUniqueSchemaDelimiter, SADatabaseDatabase];
@@ -468,42 +460,14 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 				[sortedDbs addObject:perf_id];
 			}
 
-			BOOL aTableNameExists = NO;
-			if(!aDbName) {
-
-				// Try to suggest only items which are uniquely valid for the parsed string
-				NSArray *uniqueSchema = [[SPNavigatorController sharedNavigatorController] getUniqueDbIdentifierFor:[aTableName lowercaseString] andConnection:[[self delegateDocument] connectionID] ignoreFields:YES];
-				NSInteger uniqueSchemaKind = [[uniqueSchema objectAtIndex:0] intValue];
-
-				// If no db name but table name check if table name is a valid name in the current selected db
-				if(uniqueSchemaKind == 2 && aTableName && [aTableName length]
-				   && [dbs objectForKey:currentDb] && [[dbs objectForKey:currentDb] isKindOfClass:[NSDictionary class]]
-				   && [[dbs objectForKey:currentDb] objectForKey:[NSString stringWithFormat:@"%@%@%@", currentDb, SPUniqueSchemaDelimiter, [uniqueSchema objectAtIndex:1]]] )
-				{
-					aTableNameExists = YES;
-					aTableName = [uniqueSchema objectAtIndex:1];
-					aTableName_id = [NSString stringWithFormat:@"%@%@%@", currentDb, SPUniqueSchemaDelimiter, aTableName];
-					aDbName_id = [NSString stringWithString:currentDb];
-				}
-
-				// If no db name but table name check if table name is a valid db name
-				if(uniqueSchemaKind == 1 && !aTableNameExists && aTableName && [aTableName length]) {
-					aDbName_id = [NSString stringWithFormat:@"%@%@%@", connectionID, SPUniqueSchemaDelimiter, [uniqueSchema objectAtIndex:1]];
-					aTableNameExists = NO;
-				}
-
-			} else if (aDbName && [aDbName length]) {
-				if(aTableName && [aTableName length]
-				   && [dbs objectForKey:aDbName_id]  && [[dbs objectForKey:aDbName_id] isKindOfClass:[NSDictionary class]]
-				   && [[dbs objectForKey:aDbName_id] objectForKey:[NSString stringWithFormat:@"%@%@%@", aDbName_id, SPUniqueSchemaDelimiter, aTableName]]) {
-					aTableNameExists = YES;
-				}
-			}
-
-			// If aDbName exist show only those table
-			if([allDbs containsObject:aDbName_id]) {
-				[sortedDbs removeAllObjects];
-				[sortedDbs addObject:aDbName_id];
+			SASQLCompletionScope *scope = [[SASQLCompletionScope alloc] initWithStructure:dbs
+			                                                               connectionID:connectionID
+			                                                          currentDatabaseKey:currentDb
+			                                                                    database:aDbName
+			                                                                       table:aTableName
+			                                                                   delimiter:SPUniqueSchemaDelimiter];
+			if (scope.databaseKey) {
+				[sortedDbs setArray:@[scope.databaseKey]];
 			}
 
 			for(id db in sortedDbs) {
@@ -517,8 +481,8 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 				}
 
 				NSMutableArray *sortedTables = [NSMutableArray array];
-				if(aTableNameExists) {
-					[sortedTables addObject:aTableName_id];
+				if (scope.tableKey) {
+					[sortedTables addObject:scope.tableKey];
 				} else {
 					[possibleCompletions addObject:[NSDictionary dictionaryWithObjectsAndKeys:[[db componentsSeparatedByString:SPUniqueSchemaDelimiter] lastObject], @"display", @"database-small", @"image", @"", @"isRef", nil]];
 
@@ -555,7 +519,7 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 					NSArray *allFields = [theTable allKeys];
 					SPTableType structtype = (SPTableType)[[theTable objectForKey:@"  struct_type  "] intValue];
 					BOOL breakFlag = NO;
-					if(!aTableNameExists)
+					if (!scope.tableKey)
 						switch(structtype) {
 							case SPTableTypeTable:
                                 // add type for tables.
@@ -580,8 +544,7 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 						for(id field in sortedFields) {
 							if(![field hasPrefix:@"  "]) {
 								NSString *fieldpath = [field substringFromIndex:[field rangeOfString:SPUniqueSchemaDelimiter].location];
-								NSArray *def = [theTable objectForKey:field];
-								NSString *typ = [NSString stringWithFormat:@"%@ %@ %@", [def firstObject], [def safeObjectAtIndex:3], [def safeObjectAtIndex:5]];
+								NSString *typ = [theTable objectForKey:field];
 								// Check if type definition contains a , if so replace the bracket content by … and add
 								// the bracket content as "list" key to prevend the token field to split them by ,
 								if(typ && [typ rangeOfString:@","].length) {
@@ -1586,39 +1549,12 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 
 	NSArray *arr = nil;
 	if([kind isEqualToString:@"$SP_ASLIST_ALL_TABLES"]) {
-		// TODO HansJB
-		// NSString *currentDb = nil;
-		//
-		// if (tablesListInstance && [tablesListInstance selectedDatabase])
-		// 	currentDb = [tablesListInstance selectedDatabase];
-		//
-		// NSDictionary *dbs = [NSDictionary dictionaryWithDictionary:[[sqliteConnection getDbStructure] objectForKey:connectionID]];
-		//
-		// if(currentDb != nil && dbs != nil && [dbs count] && [dbs objectForKey:currentDb]) {
-		// 	NSArray *allTables = [[dbs objectForKey:currentDb] allKeys];
-		// 	NSSortDescriptor *desc = [[NSSortDescriptor alloc] initWithKey:nil ascending:YES selector:@selector(localizedCompare:)];
-		// 	NSArray *sortedTables = [allTables sortedArrayUsingDescriptors:@[desc]];
-		// 	[desc release];
-		// 	for(id table in sortedTables) {
-		// 		NSDictionary * theTable = [[dbs objectForKey:currentDb] objectForKey:table];
-		// 		SPTableType structtype = (SPTableType)[[theTable objectForKey:@"  struct_type  "] intValue];
-		// 		switch(structtype) {
-		// 			case SPTableTypeTable:
-		// 			[possibleCompletions addObject:[NSDictionary dictionaryWithObjectsAndKeys:table, @"display", @"table-small-square", @"image", currentDb, @"path", @"", @"isRef", nil]];
-		// 			break;
-		// 			case SPTableTypeView:
-		// 			[possibleCompletions addObject:[NSDictionary dictionaryWithObjectsAndKeys:table, @"display", @"table-view-small-square", @"image", currentDb, @"path", @"", @"isRef", nil]];
-		// 			break;
-		// 		}
-		// 	}
-		// } else {
 		arr = [NSArray arrayWithArray:[[self delegateTablesList] allTableAndViewNames]];
 		if(arr == nil) {
 			arr = @[];
 		}
 		for(id w in arr)
 			[possibleCompletions addObject:[NSDictionary dictionaryWithObjectsAndKeys:w, @"display", @"table-small-square", @"image", @"", @"isRef", nil]];
-		// }
 	}
 	else if([kind isEqualToString:@"$SP_ASLIST_ALL_DATABASES"]) {
 		arr = [NSArray arrayWithArray:[[self delegateTablesList] allDatabaseNames]];
@@ -1652,8 +1588,7 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 			NSArray *sortedFields = [allFields sortedArrayUsingDescriptors:@[desc]];
 			for(id field in sortedFields) {
 				if(![field hasPrefix:@"  "]) {
-					NSArray *def = [theTable objectForKey:field];
-					NSString *typ = [NSString stringWithFormat:@"%@ %@ %@", [def objectAtIndex:0], [def objectAtIndex:1], [def objectAtIndex:2]];
+					NSString *typ = [theTable objectForKey:field];
 					// Check if type definition contains a , if so replace the bracket content by … and add
 					// the bracket content as "list" key to prevend the token field to split them by ,
 					if(typ && [typ rangeOfString:@","].length) {
@@ -3590,44 +3525,6 @@ static inline NSPoint SPPointOnLine(NSPoint a, NSPoint b, CGFloat t) { return NS
 					[self insertFileContentOfFile:filepath];
 			}
 		}
-		return YES;
-	}
-
-	// Insert selected items coming from the Navigator
-	if ( [[pboard types] containsObject:SADragPasteboard.navigatorSchemaPathsType] ) {
-		NSPoint draggingLocation = [sender draggingLocation];
-		draggingLocation = [self convertPoint:draggingLocation fromView:nil];
-		NSUInteger characterIndex = [self characterIndexOfPoint:draggingLocation];
-		[self setSelectedRange:NSMakeRange(characterIndex,0)];
-
-		NSArray *draggedItems = [NSKeyedUnarchiver unarchivedObjectOfClasses:[NSSet setWithObjects:[NSArray class], [NSString class], nil]
-		                                                             fromData:[pboard dataForType:SADragPasteboard.navigatorSchemaPathsType]
-		                                                                error:nil] ?: @[];
-
-		NSMutableString *dragString = [NSMutableString string];
-		NSMutableString *aPath = [NSMutableString string];
-
-		NSString *currentDb = nil;
-		NSString *currentTable = nil;
-
-		if (tablesListInstance && [tablesListInstance selectedDatabase])
-			currentDb = [tablesListInstance selectedDatabase];
-		if (tablesListInstance && [tablesListInstance tableName])
-			currentTable = [tablesListInstance tableName];
-
-		if(!currentDb) currentDb = @"";
-		if(!currentTable) currentTable = @"";
-
-		for(NSString* item in draggedItems) {
-			if([dragString length]) [dragString appendString:@", "];
-			[aPath setString:item];
-			// Insert path relative to the current selected db and table if any
-			[aPath replaceOccurrencesOfRegex:[NSString stringWithFormat:@"^%@%@", currentDb, SPUniqueSchemaDelimiter] withString:@""];
-			[aPath replaceOccurrencesOfRegex:[NSString stringWithFormat:@"^%@%@", currentTable, SPUniqueSchemaDelimiter] withString:@""];
-			[dragString appendString:[[aPath componentsSeparatedByString:SPUniqueSchemaDelimiter] componentsJoinedByPeriodAndBacktickQuoted]];
-		}
-		[self breakUndoCoalescing];
-        [self appendString: dragString];
 		return YES;
 	}
 

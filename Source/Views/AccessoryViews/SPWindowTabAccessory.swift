@@ -29,6 +29,7 @@
 //  More info at <https://github.com/Sequel-Ace/Sequel-Ace>
 
 import Cocoa
+import SnapKit
 
 final class SPWindowTabAccessory: NSView {
     // MARK: Initializers

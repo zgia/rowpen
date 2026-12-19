@@ -35,21 +35,11 @@ import AppKit
     @objc static let sslCipherType = "net-zgia.rowpen.pasteboard.ssl-cipher"
 
     /// Marker carrying the row index of one row of a *drag-out* selection —
-    /// result rows, content rows, navigator items. Nothing reads it for its
+    /// result rows and content rows. Nothing reads it for its
     /// value; it exists so each dragged row can be its own pasteboard item
     /// (which is what gives the drag its per-row image) without any of them
     /// contributing to the payload the receiver reads. See `attach(…)`.
     @objc static let dragRowType = "net-zgia.rowpen.pasteboard.drag-row"
-
-    /// Keyed-archived array of schema paths dragged out of the navigator.
-    /// Read by SPTextView. Renamed from the legacy non-UTI
-    /// "SPNavigatorPasteboardDragType" — see the UTI note above.
-    @objc static let navigatorSchemaPathsType = "net-zgia.rowpen.pasteboard.navigator-schema-paths"
-
-    /// `CREATE TABLE …` statement for a single navigator table.
-    /// Read by SPTablesList. Renamed from the legacy non-UTI
-    /// "SPNavigatorTableDataPasteboardDragType".
-    @objc static let navigatorTableDataType = "net-zgia.rowpen.pasteboard.navigator-table-data"
 
     // MARK: - Writing
 
@@ -86,10 +76,10 @@ import AppKit
 
     // MARK: - Whole-drag payloads
 
-    // The drag-*out* views (query results, table content, navigator) wrote one
+    // The drag-*out* views (query results and table content) wrote one
     // combined blob for the whole selection under the deprecated whole-drag
     // writer, and that blob leaves the app: it lands in TextEdit, the rule
-    // filter, the tables list, the query editor. Its shape therefore cannot
+    // filter and the query editor. Its shape therefore cannot
     // change, only where it is written from.
     //
     // The per-row/per-item writer cannot express it, so the drag is built in two
@@ -137,16 +127,6 @@ import AppKit
         return asString && asTabular
     }
 
-    /// Attaches `string` under a single `type`.
-    @discardableResult
-    @objc(attachString:forType:toPasteboard:)
-    static func attach(string: String, forType type: String, to pasteboard: NSPasteboard) -> Bool {
-        guard let item = payloadItem(on: pasteboard) else { return false }
-        let stored = item.setString(string, forType: NSPasteboard.PasteboardType(type))
-        assert(stored, "'\(type)' was rejected by NSPasteboardItem; pasteboard types must be valid UTIs")
-        return stored
-    }
-
     /// Attaches a property list under `type` — the rule-filter cell payload.
     @discardableResult
     @objc(attachPropertyList:forType:toPasteboard:)
@@ -157,53 +137,7 @@ import AppKit
         return stored
     }
 
-    /// Attaches raw data under `type` — the navigator's keyed-archived paths.
-    @discardableResult
-    @objc(attachData:forType:toPasteboard:)
-    static func attach(data: Data, forType type: String, to pasteboard: NSPasteboard) -> Bool {
-        guard let item = payloadItem(on: pasteboard) else { return false }
-        let stored = item.setData(data, forType: NSPasteboard.PasteboardType(type))
-        assert(stored, "'\(type)' was rejected by NSPasteboardItem; pasteboard types must be valid UTIs")
-        return stored
-    }
-
     // MARK: - Payload field resolution
-
-    // The two pure lookups the drag-out sites needed, lifted out of the
-    // delegate methods so they can be tested without an outline view or a
-    // live result set.
-
-    /// A navigator schema path with its leading connection ID stripped — the
-    /// part before and including the first delimiter.
-    ///
-    /// Replaces `stringByReplacingOccurrencesOfRegex:@"^.*?<delim>"`. Splitting
-    /// on the first occurrence rather than running the regex also drops the
-    /// pattern's newline caveat: `.` does not match newlines in ICU, so a key
-    /// containing one before its delimiter used to come back unstripped.
-    /// Returns the key unchanged when it holds no delimiter, as the regex did.
-    @objc(schemaPathFromKey:delimiter:)
-    static func schemaPath(fromKey key: String, delimiter: String) -> String {
-        guard !delimiter.isEmpty, let range = key.range(of: delimiter) else { return key }
-        return String(key[range.upperBound...])
-    }
-
-    /// Whether a navigator schema path contributes anything to the drag's text.
-    ///
-    /// The whole-drag writer joined paths with
-    /// `-componentsJoinedByPeriodAndBacktickQuotedAndIgnoreFirst`, which drops
-    /// the first component — so a single-component path (a connection, or a
-    /// database once its connection ID is stripped) produced an empty string,
-    /// and a drag containing only those was refused outright by the trailing
-    /// `if(![dragString length]) return NO;`.
-    ///
-    /// The per-item writer has to reconstruct that refusal, or dragging a
-    /// connection or database on its own starts a drag that drops the internal
-    /// connection key into the query editor.
-    @objc(carriesDragTextForSchemaPath:delimiter:)
-    static func carriesDragText(schemaPath: String, delimiter: String) -> Bool {
-        guard !delimiter.isEmpty else { return false }
-        return schemaPath.components(separatedBy: delimiter).count >= 2
-    }
 
     /// The schema column name behind a clicked table column, or nil when the
     /// click cannot be resolved to one.

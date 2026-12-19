@@ -537,13 +537,6 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="1194"/>
-                            <menuItem title="Show Navigator" keyEquivalent="n" id="1050">
-                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES" command="YES"/>
-                                <connections>
-                                    <action selector="toggleNavigator:" target="-1" id="1051"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem isSeparatorItem="YES" id="1061"/>
                             <menuItem title="Display Binary Data as Hex" id="78w-kO-LU2">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
@@ -682,14 +675,6 @@
                             <menuItem title="RowPen Help" hidden="YES" keyEquivalent="?" id="111">
                                 <connections>
                                     <action selector="showHelp:" target="-1" id="122"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem isSeparatorItem="YES" hidden="YES" id="ZLx-5a-0BY"/>
-                            <menuItem isSeparatorItem="YES" id="1048"/>
-                            <menuItem title="Keyboard Shortcuts" id="1047">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="viewKeyboardShortcuts:" target="213" id="1049"/>
                                 </connections>
                             </menuItem>
                         </items>
