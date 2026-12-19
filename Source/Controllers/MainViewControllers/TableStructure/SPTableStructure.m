@@ -767,18 +767,21 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 #pragma mark -
 #pragma mark Additional methods
 
-/**
- * Try table's auto_increment to a specific value
- *
- * @param valueAsString The new auto_increment integer as NSString
- */
+/// Set the next automatically assigned ID, subject to the table's current maximum.
 - (void)setAutoIncrementTo:(NSNumber *)value
 {
 	NSString *selTable = [tablesListInstance tableName];
 
 	if (selTable == nil || ![selTable length]) return;
 
-	if (value == nil) {
+	NSString *schema = [tableDocumentInstance database] ?: sqliteConnection.database;
+	NSString *sql = value ? [SAAutoIncrementRuleSupport resetSQLForTable:selTable inDatabase:schema nextValue:value] : nil;
+	if (!sql) {
+		if (value) {
+			[NSAlert createWarningAlertWithTitle:NSLocalizedString(@"Error", @"error")
+										 message:NSLocalizedString(@"Enter an integer from 1 to 9223372036854775807.", @"Valid range for the next SQLite AUTOINCREMENT value")
+										callback:nil];
+		}
 		// reload data and bail
 		[tableDataInstance resetAllData];
 		[extendedTableInfoInstance loadTable:selTable];
@@ -786,17 +789,14 @@ static void _BuildMenuWithPills(NSMenu *menu,struct _cmpMap *map,size_t mapEntri
 		return;
 	}
 
-	// SQLite keeps AUTOINCREMENT counters in the sqlite_sequence table, which
-	// only exists once the database has at least one AUTOINCREMENT column.
-	SADatabaseResult *sequenceTable = [sqliteConnection queryString:@"SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'sqlite_sequence'"];
-	if ([sequenceTable numberOfRows] == 0) {
+	if ([sqliteConnection tableHasAutoIncrement:selTable inDatabase:schema]) {
+		[sqliteConnection queryString:sql];
+	} else if (![sqliteConnection queryErrored]) {
 		[NSAlert createWarningAlertWithTitle:NSLocalizedString(@"No auto-increment counter", @"auto_increment reset unavailable title")
 									 message:[NSString stringWithFormat:NSLocalizedString(@"Table '%@' has no AUTOINCREMENT column, so there is no counter to reset.", @"auto_increment reset unavailable message"), selTable]
 									callback:nil];
 		return;
 	}
-
-	[sqliteConnection queryString:[NSString stringWithFormat:@"INSERT INTO sqlite_sequence(name, seq) VALUES(%@, %llu) ON CONFLICT(name) DO UPDATE SET seq = excluded.seq", [selTable tickQuotedString], [value unsignedLongLongValue]] assertingDatabase:[tableDocumentInstance database]];
 
 	if ([sqliteConnection queryErrored]) {
 		[NSAlert createWarningAlertWithTitle:NSLocalizedString(@"Error", @"error") message:[NSString stringWithFormat:NSLocalizedString(@"An error occurred while trying to reset AUTO_INCREMENT of table '%@'.\n\nSQLite said: %@", @"error resetting auto_increment informative message"),selTable, [sqliteConnection lastErrorMessage]] callback:nil];

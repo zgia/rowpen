@@ -131,6 +131,8 @@ typedef NS_OPTIONS(NSUInteger, SADatabaseClientFlags) {
 - (SADatabaseResult *)definitionForObject:(NSString *)object inDatabase:(NSString *)databaseName;
 /// Visible columns, including generated columns, with the owning table's strict flag.
 - (SADatabaseResult *)columnMetadataForTable:(NSString *)table inDatabase:(NSString *)databaseName;
+/// True only for an explicit AUTOINCREMENT primary key, even before the first insert.
+- (BOOL)tableHasAutoIncrement:(NSString *)table inDatabase:(NSString *)databaseName;
 
 #pragma mark - Queries
 

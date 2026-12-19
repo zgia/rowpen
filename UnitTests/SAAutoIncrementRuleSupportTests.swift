@@ -1,6 +1,26 @@
 import XCTest
 
 final class SAAutoIncrementRuleSupportTests: XCTestCase {
+    func testResetTargetsSequenceRowIDAndStoresPreviousValue() throws {
+        let sql = try XCTUnwrap(SAAutoIncrementRuleSupport.resetSQL(forTable: "comment", inDatabase: "main", nextValue: 1))
+        XCTAssertTrue(sql.contains(#"VALUES ((SELECT rowid FROM "main".sqlite_sequence WHERE name = 'comment'), 'comment', 0)"#))
+        XCTAssertTrue(sql.contains("ON CONFLICT(rowid) DO UPDATE SET seq = excluded.seq"))
+    }
+
+    func testResetQuotesSchemaAndTableAndPreservesLargeIDs() throws {
+        let sql = try XCTUnwrap(SAAutoIncrementRuleSupport.resetSQL(
+            forTable: "it's", inDatabase: "a\"b", nextValue: NSNumber(value: Int64.max)
+        ))
+        XCTAssertTrue(sql.contains(#"INSERT INTO "a""b".sqlite_sequence"#))
+        XCTAssertTrue(sql.contains(#"FROM "a""b".sqlite_sequence WHERE name = 'it''s'), 'it''s', 9223372036854775806"#))
+    }
+
+    func testResetRejectsInvalidNextIDs() {
+        for value: NSNumber in [0, -1, 1.5, NSNumber(value: UInt64.max)] {
+            XCTAssertNil(SAAutoIncrementRuleSupport.resetSQL(forTable: "comment", inDatabase: "main", nextValue: value))
+        }
+    }
+
     func testRecognizesAutoIncrementExtraValueForIndexPrompt() {
         XCTAssertTrue(SAAutoIncrementRuleSupport.isAutoIncrementExtraValue("AUTO_INCREMENT"))
         XCTAssertTrue(SAAutoIncrementRuleSupport.isAutoIncrementExtraValue(" auto_increment\n"))

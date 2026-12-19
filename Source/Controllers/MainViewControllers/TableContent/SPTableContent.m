@@ -2210,8 +2210,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
 	[[alert suppressionButton] setState:NSControlStateValueOff];
 
 	if (allowDeletingAllRows) {
-		// If table has PRIMARY KEY ask for resetting the auto increment after deletion if given
-		if(![[tableDataInstance statusValueForKey:@"Auto_increment"] isNSNull]) {
+		if ([sqliteConnection tableHasAutoIncrement:selectedTable inDatabase:[tableDocumentInstance database]]) {
 			[alert setShowsSuppressionButton:YES];
 			[[alert suppressionButton] setState:([prefs boolForKey:SPResetAutoIncrementAfterDeletionOfAllRows]) ? NSControlStateValueOn : NSControlStateValueOff];
 			[[[alert suppressionButton] cell] setControlSize:NSControlSizeSmall];
@@ -2268,7 +2267,7 @@ static id configureDataCell(SPTableContent *tc, NSDictionary *colDefs, NSString 
         // consistent state if deletion fails.
         if (isEditingRow) [self cancelRowEditing];
 
-		[sqliteConnection queryString:[NSString stringWithFormat:@"DELETE FROM %@", [selectedTable backtickQuotedString]] assertingDatabase:databaseName];
+		[sqliteConnection queryString:[NSString stringWithFormat:@"DELETE FROM %@.%@", [(databaseName ?: sqliteConnection.database) backtickQuotedString], [selectedTable backtickQuotedString]] assertingDatabase:databaseName];
         if ( ![sqliteConnection queryErrored] ) {
             maxNumRows = 0;
             tableRowsCount = 0;

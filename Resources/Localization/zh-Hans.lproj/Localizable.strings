@@ -3230,6 +3230,8 @@
 "Copy %@ Values" = "复制 %@ 值";
 "Copy %@ Values as SQL" = "将 %@ 值复制为 SQL";
 "SQLite only supports AUTO_INCREMENT on integer columns. The %@ column type cannot use AUTO_INCREMENT." = "SQLite 只允许整数字段自增。%@ 类型的列无法使用 AUTO_INCREMENT。";
+/* Valid range for the next SQLite AUTOINCREMENT value */
+"Enter an integer from 1 to 9223372036854775807." = "请输入 1 到 9223372036854775807 之间的整数。";
 "No auto-increment counter" = "没有自增计数器";
 "Table '%@' has no AUTOINCREMENT column, so there is no counter to reset." = "表“%@”没有 AUTOINCREMENT 列，无需重置计数器。";
 "This is the default encoding of table “%@”." = "这是表“%@”的默认编码。";

@@ -1008,6 +1008,30 @@ static NSString *const SADatabaseStatusKeyComment = @"Comment";
     return [self queryString:sql];
 }
 
+- (BOOL)tableHasAutoIncrement:(NSString *)table inDatabase:(NSString *)databaseName
+{
+    [_connectionLock lock];
+    @try {
+        NSString *schema = databaseName ?: _database ?: @"main";
+        // Use the actual primary key name since a user column can shadow rowid.
+        NSString *column = [self getFirstFieldFromQuery:[NSString stringWithFormat:
+            @"SELECT name FROM pragma_table_info(%@, %@) WHERE pk = 1",
+            [self escapeAndQuoteString:table], [self escapeAndQuoteString:schema]]];
+        if (!column) return NO;
+
+        int autoIncrement = 0;
+        int rc = sqlite3_table_column_metadata(_db, schema.UTF8String, table.UTF8String, column.UTF8String,
+                                               NULL, NULL, NULL, NULL, &autoIncrement);
+        if (rc != SQLITE_OK) {
+            [self _setErrorWithMessage:[NSString stringWithUTF8String:sqlite3_errmsg(_db)] code:rc];
+            return NO;
+        }
+        return autoIncrement != 0;
+    } @finally {
+        [_connectionLock unlock];
+    }
+}
+
 - (SADatabaseResult *)definitionForObject:(NSString *)object inDatabase:(NSString *)databaseName
 {
     return [self queryString:[NSString stringWithFormat:
